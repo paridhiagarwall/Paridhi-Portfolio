@@ -102,3 +102,11 @@ const SceneIntro: React.FC = () => {
 // ---- Scene 2: Stats ----
 const SceneStats: React.FC = () => {
   const frame = useCurrentFrame();
+  const statStyle = (start: number, end: number): React.CSSProperties => {
+    const o = interpolate(frame, [start, start + 20, end - 20, end], [0, 1, 1, 0], {
+      extrapolateLeft: 'clamp',
+      extrapolateRight: 'clamp',
+    });
+    const y = interpolate(frame, [start, start + 20], [16, 0], {
+      extrapolateLeft: 'clamp',
+      extrapolateRight: 'clamp',
