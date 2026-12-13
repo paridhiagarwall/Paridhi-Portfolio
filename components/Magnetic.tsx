@@ -1,5 +1,7 @@
+'use client';
+
 import { useRef, type ReactNode, type MouseEvent } from 'react';
-import { gsap } from '../lib/gsap';
+import { gsap } from '@/lib/gsap';
 
 const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -33,7 +35,7 @@ export default function Magnetic({ children, strength = 0.35 }: { children: Reac
   }
 
   return (
-    <span className="magnetic" ref={ref} onMouseMove={handleMove} onMouseLeave={handleLeave}>
+    <span className="inline-block will-change-transform" ref={ref} onMouseMove={handleMove} onMouseLeave={handleLeave}>
       {children}
     </span>
   );

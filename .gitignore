@@ -9,3 +9,5 @@ dist/
 *.tsbuildinfo
 .vercel
 .env*
+.next/
+next-env.d.ts
