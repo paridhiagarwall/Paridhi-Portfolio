@@ -214,3 +214,11 @@ const ProductScene: React.FC<{
         </div>
         <div style={{fontSize: 30, color: ACCENT, marginTop: 20, ...fadeRise(frame, 65, 22)}}>
           {line1}
+        </div>
+        <div style={{fontSize: 24, color: MUTED, marginTop: 10, ...fadeRise(frame, 85, 22)}}>
+          {line2}
+        </div>
+      </div>
+    </SceneWrapper>
+  );
+};
