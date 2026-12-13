@@ -230,3 +230,11 @@ const SceneClosing: React.FC = () => {
     <SceneWrapper fadeOut={false}>
       <div style={{textAlign: 'center', fontFamily: 'Helvetica, Arial, sans-serif'}}>
         <div
+          style={{
+            fontFamily: 'Georgia, serif',
+            fontSize: 72,
+            color: TEXT,
+            ...fadeRise(frame, 10, 24),
+          }}
+        >
+          Paridhi Agarwal
