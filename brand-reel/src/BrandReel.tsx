@@ -238,3 +238,11 @@ const SceneClosing: React.FC = () => {
           }}
         >
           Paridhi Agarwal
+        </div>
+        <div style={{fontSize: 26, color: ACCENT, marginTop: 24, ...fadeRise(frame, 40, 22)}}>
+          paridhi.pm.agarwal@gmail.com
+        </div>
+        <div style={{fontSize: 22, color: MUTED, marginTop: 10, ...fadeRise(frame, 55, 22)}}>
+          linkedin.com/in/paridhiagarwall
+        </div>
+      </div>
