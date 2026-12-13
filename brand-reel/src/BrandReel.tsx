@@ -142,3 +142,11 @@ const SceneWord: React.FC<{text: string; start: number; color?: string}> = ({
   text,
   start,
   color = TEXT,
+}) => {
+  const frame = useCurrentFrame();
+  const o = interpolate(frame, [start, start + 18], [0, 1], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+    easing: easeOut,
+  });
+  const x = interpolate(frame, [start, start + 18], [-16, 0], {
