@@ -70,3 +70,11 @@ const SceneIntro: React.FC = () => {
     <SceneWrapper fadeIn={false}>
       <div style={{textAlign: 'center'}}>
         <div
+          style={{
+            fontFamily: 'Georgia, serif',
+            fontSize: 112,
+            color: TEXT,
+            letterSpacing: '-0.01em',
+            ...fadeRise(frame, 10, 28),
+          }}
+        >
