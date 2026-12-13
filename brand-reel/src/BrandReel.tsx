@@ -62,3 +62,11 @@ const SceneWrapper: React.FC<{
     </AbsoluteFill>
   );
 };
+
+// ---- Scene 1: Intro ----
+const SceneIntro: React.FC = () => {
+  const frame = useCurrentFrame();
+  return (
+    <SceneWrapper fadeIn={false}>
+      <div style={{textAlign: 'center'}}>
+        <div
