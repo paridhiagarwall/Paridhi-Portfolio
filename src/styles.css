@@ -17,6 +17,19 @@
 
 .magnetic { display: inline-block; will-change: transform; }
 
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--accent);
+  transform-origin: left;
+  transform: scaleX(0);
+  z-index: 1001;
+  pointer-events: none;
+}
+
 .cursor-dot, .cursor-ring {
   position: fixed;
   top: 0;
@@ -174,23 +187,6 @@ h1, h2, h3 { font-family: var(--font); font-weight: 600; margin: 0; }
 }
 .hero-3d { position: absolute; inset: 0; cursor: grab; }
 .hero-3d:active { cursor: grabbing; }
-.hero-3d-labels {
-  position: absolute;
-  top: 28px;
-  left: 0;
-  right: 0;
-  display: flex;
-  justify-content: space-around;
-  padding: 0 24px;
-  pointer-events: none;
-}
-.hero-3d-labels span {
-  font-family: system-ui, -apple-system, sans-serif;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--ink);
-}
-.hero-3d-labels span.accent { color: var(--accent); }
 .hero-stage-caption {
   position: absolute;
   left: 16px;
@@ -246,8 +242,17 @@ h1, h2, h3 { font-family: var(--font); font-weight: 600; margin: 0; }
 .timeline-content li::before { content: ''; position: absolute; left: 0; top: 10px; width: 4px; height: 4px; border-radius: 50%; background: var(--muted); }
 
 /* ---------- WORK ---------- */
-.work-list { display: flex; flex-direction: column; }
-.work-row { display: grid; grid-template-columns: 96px 1fr; gap: 28px; padding: 36px 0; border-top: 1px solid var(--line); align-items: start; }
+.work-list { display: flex; flex-direction: column; perspective: 1200px; }
+.work-row {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 28px;
+  padding: 36px 0;
+  border-top: 1px solid var(--line);
+  align-items: start;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
 .work-row:first-child { border-top: none; }
 .work-mark {
   height: 72px;
@@ -299,8 +304,24 @@ h1, h2, h3 { font-family: var(--font); font-weight: 600; margin: 0; }
 .awards li span { color: var(--muted); font-size: 14px; white-space: nowrap; }
 
 /* ---------- CONTACT ---------- */
-.contact { background: var(--ink); }
-.contact-inner { text-align: center; }
+.contact { background: var(--ink); position: relative; overflow: hidden; }
+.contact-orb {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 420px;
+  height: 420px;
+  background: radial-gradient(circle, rgba(140, 59, 46, 0.35), transparent 70%);
+  filter: blur(40px);
+  transform: translate(-50%, -50%);
+  animation: orb-pulse 6s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes orb-pulse {
+  0%, 100% { opacity: 0.5; transform: translate(-50%, -50%) scale(1); }
+  50% { opacity: 0.8; transform: translate(-50%, -50%) scale(1.15); }
+}
+.contact-inner { text-align: center; position: relative; }
 .contact-lead { color: rgba(255,255,255,0.7); font-size: 17px; margin: -16px 0 36px; }
 .contact-list { display: flex; flex-direction: column; gap: 4px; max-width: 420px; margin: 0 auto; }
 .contact-list a { display: block; padding: 14px 0; font-size: 18px; color: #fff; border-top: 1px solid rgba(255,255,255,0.14); transition: color var(--dur-fast) var(--ease); }

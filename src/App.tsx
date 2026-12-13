@@ -9,6 +9,35 @@ function useYear() {
   return new Date().getFullYear();
 }
 
+function useTilt(maxDeg = 7) {
+  const ref = useRef<HTMLElement>(null);
+  const quick = useRef<{ rx: ReturnType<typeof gsap.quickTo>; ry: ReturnType<typeof gsap.quickTo> } | null>(null);
+
+  function onMouseMove(e: MouseEvent) {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const el = ref.current;
+    if (!el) return;
+    if (!quick.current) {
+      quick.current = {
+        rx: gsap.quickTo(el, 'rotationX', { duration: 0.4, ease: 'power3.out' }),
+        ry: gsap.quickTo(el, 'rotationY', { duration: 0.4, ease: 'power3.out' }),
+      };
+    }
+    const rect = el.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width - 0.5;
+    const py = (e.clientY - rect.top) / rect.height - 0.5;
+    quick.current.ry(px * maxDeg);
+    quick.current.rx(-py * maxDeg);
+  }
+
+  function onMouseLeave() {
+    quick.current?.rx(0);
+    quick.current?.ry(0);
+  }
+
+  return { ref, onMouseMove, onMouseLeave };
+}
+
 function TaglineReveal() {
   const text = "Good products are not luck. They come from clear requirements, fast prototypes and teams that trust the plan.";
   const words = text.split(' ');
@@ -53,6 +82,9 @@ function TaglineReveal() {
 export default function App() {
   const [navOpen, setNavOpen] = useState(false);
   const year = useYear();
+  const progressBarRef = useRef<HTMLDivElement>(null);
+  const tilt1 = useTilt();
+  const tilt2 = useTilt();
 
   useEffect(() => {
     const cleanupScroll = initSmoothScroll();
@@ -115,6 +147,19 @@ export default function App() {
         stagger: 0.1,
         scrollTrigger: { trigger: '.contact-list', start: 'top 85%' },
       });
+
+      if (progressBarRef.current) {
+        ScrollTrigger.create({
+          trigger: document.documentElement,
+          start: 'top top',
+          end: 'bottom bottom',
+          onUpdate: (self) => {
+            if (progressBarRef.current) {
+              progressBarRef.current.style.transform = `scaleX(${self.progress})`;
+            }
+          },
+        });
+      }
     });
 
     const refreshId = requestAnimationFrame(() => ScrollTrigger.refresh());
@@ -137,6 +182,7 @@ export default function App() {
   return (
     <>
       <Cursor />
+      <div className="scroll-progress" ref={progressBarRef} aria-hidden="true" />
       <header className="nav">
         <div className="nav-inner">
           <a href="#top" className="nav-logo" onClick={navTo('#top')}>PA</a>
@@ -185,11 +231,6 @@ export default function App() {
             </div>
             <div className="hero-stage">
               <Hero3D />
-              <div className="hero-3d-labels">
-                <span>PRD</span>
-                <span>Prototype</span>
-                <span className="accent">Shipped</span>
-              </div>
               <p className="hero-stage-caption">Drag to look around.</p>
             </div>
           </div>
@@ -278,7 +319,7 @@ export default function App() {
             <h2>Work</h2>
             <p className="section-intro">Two projects I've built. I'll add more as I create them.</p>
             <div className="work-list">
-              <article className="work-row">
+              <article className="work-row" ref={tilt1.ref} onMouseMove={tilt1.onMouseMove} onMouseLeave={tilt1.onMouseLeave}>
                 <div className="work-mark">
                   <img src="assets/logos/signalprompt-logo.png" alt="SignalPrompt logo" />
                 </div>
@@ -291,7 +332,7 @@ export default function App() {
                   </a>
                 </div>
               </article>
-              <article className="work-row">
+              <article className="work-row" ref={tilt2.ref} onMouseMove={tilt2.onMouseMove} onMouseLeave={tilt2.onMouseLeave}>
                 <div className="work-mark">
                   <img src="assets/logos/converse-ai-logo.svg" alt="Converse AI logo" />
                 </div>
@@ -348,6 +389,7 @@ export default function App() {
         </section>
 
         <section className="section contact" id="contact">
+          <div className="contact-orb" aria-hidden="true" />
           <div className="section-inner contact-inner">
             <h2 className="light">Let's talk</h2>
             <p className="contact-lead">Open to Product Manager roles in AI and SaaS, across industries. Reach out directly.</p>
