@@ -198,3 +198,13 @@ export default function App() {
                 <div className="work-content">
                   <span className="work-pill">Frontend prototype</span>
                   <h3 className="work-title">Converse AI</h3>
+                  <p className="work-desc">Conversational AI product. Frontend prototype, backend not yet built.</p>
+                  <a href="https://converseai-vercelapp.vercel.app/" className="work-link" target="_blank" rel="noopener">
+                    View prototype
+                  </a>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
