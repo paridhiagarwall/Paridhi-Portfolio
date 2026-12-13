@@ -1,13 +1,15 @@
-import { publications, publicationsPending } from '@/content/publications';
+import { newsletters, publicationsPending } from '@/content/publications';
 import { facts } from '@/content/education';
 
 export default function EditorialInsights() {
+  const hasContent = !publicationsPending && newsletters.some((n) => n.articles.length > 0);
+
   return (
     <section id="insights" className="border-t border-ivory/10 bg-obsidian px-6 py-28 md:px-10">
       <div className="mx-auto max-w-5xl">
-        <h2 className="font-grotesk text-4xl font-bold text-ivory md:text-6xl">Beyond the Title</h2>
+        <h2 className="font-grotesk text-4xl font-bold text-ivory md:text-6xl">Essays and newsletters.</h2>
 
-        {publicationsPending || publications.length === 0 ? (
+        {!hasContent ? (
           <>
             <p className="mt-4 max-w-xl border-l-2 border-dashed border-ivory/20 pl-4 text-sm italic text-muted">
               Essays and LinkedIn posts will appear here once real titles and links are added — nothing fabricated
@@ -24,24 +26,37 @@ export default function EditorialInsights() {
             </a>
           </>
         ) : (
-          <div className="mt-12">
-            <p className="font-mono text-xs uppercase tracking-wider text-muted">
-              From &ldquo;Leveling Up Your Money Game&rdquo;, my LinkedIn newsletter
-            </p>
-            <div className="mt-6 grid gap-8 md:grid-cols-2">
-              {publications.map((p) => (
+          <div className="mt-12 space-y-16">
+            {newsletters.map((newsletter) => (
+              <div key={newsletter.name}>
                 <a
-                  key={p.link}
-                  href={p.link}
+                  href={newsletter.url}
                   target="_blank"
                   rel="noopener"
-                  className="block border border-ivory/10 p-6 transition-colors hover:border-champagne/50"
+                  data-cursor="External Link"
+                  className="font-grotesk text-2xl font-semibold text-ivory hover:text-champagne"
                 >
-                  <h3 className="font-grotesk text-xl font-semibold text-ivory">{p.title}</h3>
-                  <p className="mt-2 text-sm text-muted">{p.summary}</p>
+                  {newsletter.name}
                 </a>
-              ))}
-            </div>
+                <p className="mt-1 font-mono text-xs uppercase tracking-wider text-muted">
+                  LinkedIn newsletter &middot; {newsletter.subscribers.toLocaleString()} subscribers
+                </p>
+                <div className="mt-6 grid gap-8 md:grid-cols-2">
+                  {newsletter.articles.map((p) => (
+                    <a
+                      key={p.link}
+                      href={p.link}
+                      target="_blank"
+                      rel="noopener"
+                      className="block border border-ivory/10 p-6 transition-colors hover:border-champagne/50"
+                    >
+                      <h3 className="font-grotesk text-xl font-semibold text-ivory">{p.title}</h3>
+                      <p className="mt-2 text-sm text-muted">{p.summary}</p>
+                    </a>
+                  ))}
+                </div>
+              </div>
+            ))}
           </div>
         )}
       </div>
