@@ -38,3 +38,13 @@ function TaglineReveal() {
               style={{ transitionDelay: `${i * 45}ms` }}
             >
               {w}{' '}
+            </span>
+          ))}
+        </p>
+      </div>
+    </section>
+  );
+}
+
+export default function App() {
+  const [navOpen, setNavOpen] = useState(false);
