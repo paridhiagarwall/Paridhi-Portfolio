@@ -36,7 +36,7 @@ export default function ProductThinkingScene() {
     <section
       id="product-thinking"
       ref={rootRef}
-      className="border-t border-ivory/10 bg-graphite px-6 py-28 md:px-10"
+      className="border-t border-ivory/10 bg-graphite px-6 py-20 md:px-10"
     >
       <div className="mx-auto max-w-5xl">
         <h2 className="font-grotesk text-4xl font-bold text-ivory md:text-6xl">How I think about products.</h2>

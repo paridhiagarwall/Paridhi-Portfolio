@@ -4,7 +4,7 @@ import { awards } from '@/content/awards';
 
 export default function About() {
   return (
-    <section id="about" className="border-t border-ivory/10 bg-graphite px-6 py-28 md:px-10">
+    <section id="about" className="border-t border-ivory/10 bg-graphite px-6 py-20 md:px-10">
       <div className="mx-auto grid max-w-5xl gap-14 md:grid-cols-[280px_1fr]">
         <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl border border-ivory/10">
           <Image

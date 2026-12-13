@@ -207,7 +207,7 @@ export default function SpatialProjectGallery() {
   }
 
   return (
-    <div ref={ref} className="relative h-[640px] w-full">
+    <div ref={ref} className="relative h-[420px] w-full">
       {near ? (
         <WebGLFallback fallback={<GalleryFallback />}>
           <Canvas camera={{ position: [0, 0, 5.2], fov: 45 }} dpr={[1, 2]} gl={{ antialias: true, alpha: true }}>

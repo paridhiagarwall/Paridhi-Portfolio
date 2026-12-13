@@ -142,7 +142,7 @@ export default function LocationGlobe() {
   const { ref, near } = useNearViewport();
 
   return (
-    <section id="journey" className="border-t border-ivory/10 bg-obsidian px-6 py-28 md:px-10">
+    <section id="journey" className="border-t border-ivory/10 bg-obsidian px-6 py-20 md:px-10">
       <div className="mx-auto grid max-w-5xl gap-16 md:grid-cols-2 md:items-center">
         <div>
           <h2 className="font-grotesk text-4xl font-bold text-ivory md:text-5xl">Where I&rsquo;ve been. Where I&rsquo;d go next.</h2>
