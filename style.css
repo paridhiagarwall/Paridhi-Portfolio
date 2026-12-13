@@ -230,3 +230,11 @@ h1, h2, h3 { font-family: var(--font); font-weight: 600; margin: 0; }
 .timeline-item:first-child { border-top: none; }
 .timeline-marker {
   position: relative;
+  display: flex;
+  justify-content: center;
+}
+.timeline-marker::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
