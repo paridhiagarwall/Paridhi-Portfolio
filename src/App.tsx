@@ -88,3 +88,13 @@ export default function App() {
               </div>
               <dl className="hero-facts">
                 <div><dt>Experience</dt><dd>4.5+ years in product</dd></div>
+                <div><dt>Based in</dt><dd>Pune, India</dd></div>
+                <div><dt>Education</dt><dd>MBA, University of Delhi</dd></div>
+              </dl>
+            </div>
+            <div className="hero-stage">
+              <Hero3D />
+              <p className="hero-stage-caption">PRD → prototype → shipped. Drag to look around.</p>
+            </div>
+          </div>
+        </section>
