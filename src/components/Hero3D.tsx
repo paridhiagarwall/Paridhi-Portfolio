@@ -54,3 +54,11 @@ export default function Hero3D() {
             global
             snap
             rotation={[0, 0, 0]}
+            polar={[-0.2, 0.2]}
+            azimuth={[-0.35, 0.35]}
+            config={{ mass: 2, tension: 170, friction: 26 }}
+          >
+            <Pipeline />
+          </PresentationControls>
+          <Sparkles count={40} scale={[8, 4, 4]} size={1.4} speed={0.25} color="#8c3b2e" opacity={0.35} />
+          <Environment preset="studio" />
