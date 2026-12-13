@@ -95,8 +95,8 @@ export default function CinematicHero() {
           <div className="hero-foot max-w-sm">
             <p className="font-grotesk text-sm font-semibold uppercase tracking-wide text-ivory">Paridhi Agarwal</p>
             <p className="mt-1 font-mono text-xs leading-relaxed text-muted">
-              Product management professional connecting technology, strategy and human needs to build meaningful
-              products.
+              Product Manager leading AI agent development for my team at Geta AI Labs — PRDs to shipped features,
+              prototyping time cut 40%.
             </p>
           </div>
 

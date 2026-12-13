@@ -46,11 +46,11 @@ export const metadata: Metadata = {
     template: '%s | Paridhi Agarwal',
   },
   description:
-    "Explore Paridhi Agarwal's work across product management, artificial intelligence, SaaS innovation, product discovery and strategic execution.",
+    "Product Manager who cuts prototyping time 40% and feature turnaround 58% using Claude Code and AI coding tools — 4.5+ years building AI products across SaaS and CRM.",
   openGraph: {
     title: 'Paridhi Agarwal | Product Strategy, AI & Innovation',
     description:
-      "Explore Paridhi Agarwal's work across product management, artificial intelligence, SaaS innovation, product discovery and strategic execution.",
+      "Product Manager who cuts prototyping time 40% and feature turnaround 58% using Claude Code and AI coding tools — 4.5+ years building AI products across SaaS and CRM.",
     url: SITE_URL,
     siteName: 'Paridhi Agarwal',
     type: 'website',
@@ -59,7 +59,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Paridhi Agarwal | Product Strategy, AI & Innovation',
     description:
-      "Explore Paridhi Agarwal's work across product management, artificial intelligence, SaaS innovation, product discovery and strategic execution.",
+      "Product Manager who cuts prototyping time 40% and feature turnaround 58% using Claude Code and AI coding tools — 4.5+ years building AI products across SaaS and CRM.",
   },
 };
 

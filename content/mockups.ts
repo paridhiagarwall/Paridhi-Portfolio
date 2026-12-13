@@ -8,15 +8,14 @@ export interface MockupEntry {
 
 /**
  * A visual mockup, not a built project — shown with its own badge and no
- * case-study link. Description drawn from the live page's own metadata
- * (title, meta description), not fabricated.
+ * case-study link.
  */
 export const mockups: MockupEntry[] = [
   {
     name: 'Converse.ai',
     category: 'Intelligent agent platform',
     description:
-      'Build, deploy, and manage intelligent agents across all messaging channels. Automate customer conversations and scale support effortlessly.',
+      'A mockup for an AI agent platform: deploying and managing conversational agents across WhatsApp and other messaging channels to automate customer support.',
     link: 'https://converseai-vercelapp.vercel.app/',
     linkLabel: 'View mockup',
   },
