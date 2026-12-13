@@ -8,3 +8,13 @@ function useYear() {
 function TaglineReveal() {
   const text = "Good products are not luck. They come from clear requirements, fast prototypes and teams that trust the plan.";
   const words = text.split(' ');
+  const ref = useRef<HTMLParagraphElement>(null);
+  const [active, setActive] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setActive(true);
