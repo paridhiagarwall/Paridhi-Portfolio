@@ -14,3 +14,11 @@ function Node({ position, color }: { position: readonly [number, number, number]
   useFrame((state) => {
     if (!ref.current) return;
     ref.current.rotation.y = state.clock.elapsedTime * 0.3;
+  });
+  return (
+    <Float speed={1.4} rotationIntensity={0.4} floatIntensity={0.9}>
+      <mesh ref={ref} position={position as unknown as THREE.Vector3}>
+        <icosahedronGeometry args={[0.46, 1]} />
+        <meshStandardMaterial color={color} roughness={0.25} metalness={0.15} />
+      </mesh>
+    </Float>
