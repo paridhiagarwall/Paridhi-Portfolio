@@ -228,3 +228,13 @@ export default function App() {
                 <h3>Automation and APIs</h3>
                 <p>n8n, Zapier, webhooks, REST APIs, Postman, Playwright, CRM integration, system architecture diagrams, WhatsApp API.</p>
               </div>
+              <div className="skills-row">
+                <h3>Data and analytics</h3>
+                <p>SQL, Power BI, advanced Excel, product analytics.</p>
+              </div>
+              <div className="skills-row">
+                <h3>Tools</h3>
+                <p>Jira, Confluence, Azure DevOps, GitHub, Miro.</p>
+              </div>
+            </div>
+            <div className="awards">
