@@ -278,3 +278,11 @@ export const BrandReel: React.FC = () => {
 
       <Sequence from={495} durationInFrames={180}>
         <ProductScene
+          logo={<Img src={staticFile('converse-ai-logo.svg')} style={{width: 140, height: 140}} />}
+          name="Converse AI"
+          line1="Conversational AI product"
+          line2="Frontend prototype — backend in progress"
+        />
+      </Sequence>
+
+      <Sequence from={645} durationInFrames={105}>
