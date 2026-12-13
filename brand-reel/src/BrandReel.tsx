@@ -94,3 +94,11 @@ const SceneIntro: React.FC = () => {
         >
           Product Manager · AI Products · Cross-Industry
         </div>
+      </div>
+    </SceneWrapper>
+  );
+};
+
+// ---- Scene 2: Stats ----
+const SceneStats: React.FC = () => {
+  const frame = useCurrentFrame();
