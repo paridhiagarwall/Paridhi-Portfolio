@@ -168,3 +168,13 @@ export default function App() {
                   <ul>
                     <li>Managed implementation of lending platforms (LMS and LOS) for 5+ enterprise clients.</li>
                     <li>Wrote BRDs, product specs and user stories that cut development rework by 60%.</li>
+                    <li>Ran client discovery and competitive analysis, driving a 57% KPI improvement.</li>
+                    <li>Held CSAT at 92%+ across clients; won the On-time LMS Delivery Award, 2023.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="section" id="work">
