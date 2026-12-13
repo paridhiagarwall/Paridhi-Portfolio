@@ -23,3 +23,6 @@ if (tagline) {
         taglineObserver.unobserve(entry.target);
       }
     });
+  }, { threshold: 0.4 });
+  taglineObserver.observe(tagline);
+}
