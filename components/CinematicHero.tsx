@@ -5,7 +5,17 @@ import { gsap } from '@/lib/gsap';
 import Magnetic from './Magnetic';
 import WebGLFallback from './WebGLFallback';
 import DecisionFold from './DecisionFold';
+import Marquee from './Marquee';
 import { facts } from '@/content/education';
+
+const HERO_TAGS = [
+  'Product Strategy',
+  'AI Agents',
+  'Conversational AI',
+  'B2B Platforms',
+  'Full-Stack Prototyping',
+  'Prompt Engineering',
+];
 
 export default function CinematicHero() {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -49,6 +59,17 @@ export default function CinematicHero() {
       {/* Top row */}
       <div className="hero-nav-label absolute top-24 left-1/2 -translate-x-1/2 text-center font-mono text-[11px] uppercase tracking-[0.25em] text-muted md:top-28">
         Product Strategy / AI / Innovation
+      </div>
+
+      {/* Right-side ambient tag strip, fills the otherwise empty half of the frame */}
+      <div className="hero-foot absolute top-1/2 right-6 z-0 hidden w-[32vw] max-w-sm -translate-y-1/2 md:right-10 md:block">
+        <Marquee duration={24} className="opacity-50">
+          {HERO_TAGS.map((tag) => (
+            <span key={tag} className="font-mono text-xs uppercase tracking-[0.2em] text-muted whitespace-nowrap">
+              {tag}
+            </span>
+          ))}
+        </Marquee>
       </div>
 
       {/* Headline */}
@@ -98,12 +119,6 @@ export default function CinematicHero() {
               </a>
             </div>
           </div>
-        </div>
-
-        <div className="hero-foot flex justify-center">
-          <span className="flex h-9 w-5 items-start justify-center rounded-full border border-ivory/30 p-1">
-            <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-champagne" />
-          </span>
         </div>
       </div>
     </section>
