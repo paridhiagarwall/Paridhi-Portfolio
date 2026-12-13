@@ -238,3 +238,11 @@ h1, h2, h3 { font-family: var(--font); font-weight: 600; margin: 0; }
   width: 8px;
   height: 8px;
   border-radius: 50%;
+  background: var(--accent);
+  margin-top: 8px;
+}
+.timeline-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
