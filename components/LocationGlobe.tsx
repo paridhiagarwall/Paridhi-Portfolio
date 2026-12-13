@@ -87,8 +87,8 @@ function DotGlobe() {
     reducedMotion.current = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   }, []);
 
-  const landPositions = useMemo(() => sphereDotPositions(2.1, 2.2, true), []);
-  const oceanPositions = useMemo(() => sphereDotPositions(2.1, 4, false), []);
+  const landPositions = useMemo(() => sphereDotPositions(1.5, 2.2, true), []);
+  const oceanPositions = useMemo(() => sphereDotPositions(1.5, 4, false), []);
 
   useFrame((_, delta) => {
     if (reducedMotion.current) return;
