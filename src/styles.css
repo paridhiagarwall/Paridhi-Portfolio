@@ -168,3 +168,13 @@ h1, h2, h3 { font-family: var(--font); font-weight: 600; margin: 0; }
 .hero-main > *:nth-child(3) { animation-delay: 180ms; }
 .hero-main > *:nth-child(4) { animation-delay: 270ms; }
 .hero-main > *:nth-child(5) { animation-delay: 360ms; }
+.hero-stage { opacity: 0; animation: hero-in var(--dur-slow) var(--ease) forwards; animation-delay: 220ms; }
+@keyframes hero-in { to { opacity: 1; transform: translateY(0); } }
+
+/* ---------- SECTIONS ---------- */
+.section { padding: 84px 24px; }
+.section-alt { background: var(--paper-alt); }
+.section-inner { max-width: 960px; margin: 0 auto; }
+.section-inner h2 { font-size: 30px; margin: 0 0 32px; }
+.section-inner h2.light { color: #fff; }
+.section-intro { color: var(--muted); margin: -16px 0 28px; font-size: 15.5px; }
