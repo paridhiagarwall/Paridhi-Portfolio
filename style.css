@@ -206,3 +206,11 @@ h1, h2, h3 { font-family: var(--font); font-weight: 600; margin: 0; }
 .tagline-text {
   font-size: clamp(26px, 4vw, 38px);
   line-height: 1.35;
+  font-weight: 600;
+  color: var(--ink);
+  text-wrap: balance;
+  margin: 0;
+}
+.tword {
+  color: rgba(33,30,26,0.25);
+  transition: color var(--dur-slow) var(--ease);
