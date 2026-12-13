@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
-import Link from 'next/link';
 import { Canvas, useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { projects } from '@/content/projects';
@@ -90,9 +89,6 @@ function GalleryCards() {
             ))}
           </div>
           <div className="mt-1 flex items-center gap-4 font-mono text-[11px] uppercase tracking-wider">
-            <Link href={`/work/${project.slug}`} data-cursor="View Project" className="text-ivory underline decoration-champagne/60 underline-offset-4">
-              Case study
-            </Link>
             {project.link && (
               <a
                 href={project.link}
@@ -143,9 +139,6 @@ function GalleryFallback() {
           <h3 className="mt-2 font-grotesk text-2xl font-semibold text-ivory">{project.name}</h3>
           <p className="mt-2 text-sm text-muted">{project.description}</p>
           <div className="mt-4 flex items-center gap-4 font-mono text-xs uppercase tracking-wider">
-            <Link href={`/work/${project.slug}`} className="text-ivory underline decoration-champagne/60 underline-offset-4">
-              Case study
-            </Link>
             {project.link && (
               <a href={project.link} target="_blank" rel="noopener" className="text-muted hover:text-champagne">
                 {project.linkLabel}

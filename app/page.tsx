@@ -23,7 +23,7 @@ export default function Home() {
           <div className="mx-auto max-w-5xl">
             <h2 className="font-grotesk text-4xl font-bold text-ivory md:text-6xl">Ideas made tangible.</h2>
             <p className="mt-4 max-w-xl font-mono text-xs uppercase tracking-wider text-muted">
-              Two verified projects. Open a case study for the full story.
+              Two verified projects, live in production.
             </p>
           </div>
           <div className="mt-8">
