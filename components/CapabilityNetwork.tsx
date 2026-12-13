@@ -2,7 +2,7 @@ import { capabilities } from '@/content/skills';
 
 export default function CapabilityNetwork() {
   return (
-    <section className="border-t border-ivory/10 bg-obsidian px-6 py-28 md:px-10">
+    <section id="capabilities" data-narrate="capabilities" className="border-t border-ivory/10 bg-obsidian px-6 py-28 md:px-10">
       <div className="mx-auto max-w-5xl">
         <h2 className="font-grotesk text-4xl font-bold text-ivory md:text-6xl">Connecting what matters.</h2>
         <p className="mt-4 max-w-xl font-mono text-xs uppercase tracking-wider text-muted">

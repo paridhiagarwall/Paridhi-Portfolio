@@ -9,16 +9,18 @@ import CapabilityNetwork from '@/components/CapabilityNetwork';
 import ProductLabs from '@/components/ProductLabs';
 import EditorialInsights from '@/components/EditorialInsights';
 import ContactScene from '@/components/ContactScene';
+import VoiceNarrator from '@/components/VoiceNarrator';
 
 export default function Home() {
   return (
     <>
       <Nav />
+      <VoiceNarrator />
       <main>
         <CinematicHero />
         <About />
 
-        <section id="work" className="border-t border-ivory/10 bg-graphite px-6 py-28 md:px-10">
+        <section id="work" data-narrate="work" className="border-t border-ivory/10 bg-graphite px-6 py-28 md:px-10">
           <div className="mx-auto max-w-5xl">
             <h2 className="font-grotesk text-4xl font-bold text-ivory md:text-6xl">Ideas made tangible.</h2>
             <p className="mt-4 max-w-xl font-mono text-xs uppercase tracking-wider text-muted">

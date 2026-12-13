@@ -35,6 +35,7 @@ export default function ProductThinkingScene() {
   return (
     <section
       id="product-thinking"
+      data-narrate="product-thinking"
       ref={rootRef}
       className="border-t border-ivory/10 bg-graphite px-6 py-28 md:px-10"
     >
