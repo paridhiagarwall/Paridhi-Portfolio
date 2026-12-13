@@ -150,3 +150,11 @@ const SceneWord: React.FC<{text: string; start: number; color?: string}> = ({
     easing: easeOut,
   });
   const x = interpolate(frame, [start, start + 18], [-16, 0], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+    easing: easeOut,
+  });
+  return (
+    <span style={{opacity: o, transform: `translateX(${x}px)`, color, display: 'inline-block'}}>
+      {text}
+    </span>
