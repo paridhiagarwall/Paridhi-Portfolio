@@ -18,3 +18,8 @@ if (tagline) {
   });
   const taglineObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.querySelectorAll('.tword').forEach(w => w.classList.add('active'));
+        taglineObserver.unobserve(entry.target);
+      }
+    });
