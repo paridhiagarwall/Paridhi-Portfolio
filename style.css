@@ -54,3 +54,11 @@ h1, h2, h3 { font-family: var(--font); font-weight: 600; margin: 0; }
   border-bottom: 1px solid var(--line);
 }
 .nav-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 18px 24px;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+.nav-logo {
