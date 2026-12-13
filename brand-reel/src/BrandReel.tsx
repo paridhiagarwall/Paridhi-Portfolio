@@ -262,3 +262,11 @@ export const BrandReel: React.FC = () => {
       </Sequence>
 
       <Sequence from={225} durationInFrames={150}>
+        <ScenePipeline />
+      </Sequence>
+
+      <Sequence from={345} durationInFrames={180}>
+        <ProductScene
+          logo={
+            <Img src={staticFile('signalprompt-logo.png')} style={{width: 140, height: 140, borderRadius: 28}} />
+          }
