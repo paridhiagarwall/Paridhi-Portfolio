@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import Image from 'next/image';
 import { gsap } from '@/lib/gsap';
 import Magnetic from './Magnetic';
 import WebGLFallback from './WebGLFallback';
@@ -30,7 +29,7 @@ export default function CinematicHero() {
 
   return (
     <section id="top" ref={rootRef} className="hero-scene relative flex h-screen min-h-[720px] w-full items-center overflow-hidden bg-obsidian">
-      {/* Sculpture layer — behind the portrait */}
+      {/* Sculpture layer */}
       <div className="hero-scene-layer absolute inset-0">
         <WebGLFallback
           fallback={
@@ -45,28 +44,6 @@ export default function CinematicHero() {
         >
           <DecisionFold />
         </WebGLFallback>
-      </div>
-
-      {/* Portrait layer */}
-      <div className="hero-scene-layer pointer-events-none absolute inset-y-0 right-0 flex w-[62%] items-end justify-end md:w-[52%]">
-        <div
-          className="relative h-[60%] w-[92%] md:h-[88%] md:w-[72%]"
-          style={{
-            maskImage:
-              'radial-gradient(ellipse 60% 75% at 50% 42%, black 55%, transparent 88%)',
-            WebkitMaskImage:
-              'radial-gradient(ellipse 60% 75% at 50% 42%, black 55%, transparent 88%)',
-          }}
-        >
-          <Image
-            src="/images/paridhi-portrait.png"
-            alt="Paridhi Agarwal"
-            fill
-            priority
-            sizes="(min-width: 768px) 40vw, 80vw"
-            className="object-cover object-top grayscale-[15%]"
-          />
-        </div>
       </div>
 
       {/* Top row */}
