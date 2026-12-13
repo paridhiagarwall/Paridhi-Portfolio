@@ -254,3 +254,11 @@ h1, h2, h3 { font-family: var(--font); font-weight: 600; margin: 0; }
   font-family: system-ui, -apple-system, sans-serif;
   font-size: 13px;
   font-weight: 600;
+  color: var(--accent);
+}
+.timeline-company { margin: 0 0 16px; font-size: 15px; color: var(--muted); }
+.timeline-content ul { display: flex; flex-direction: column; gap: 10px; }
+.timeline-content li {
+  position: relative;
+  padding-left: 18px;
+  font-size: 15.5px;
