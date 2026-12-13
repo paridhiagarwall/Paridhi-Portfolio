@@ -222,3 +222,11 @@ const ProductScene: React.FC<{
     </SceneWrapper>
   );
 };
+
+// ---- Scene 6: Closing ----
+const SceneClosing: React.FC = () => {
+  const frame = useCurrentFrame();
+  return (
+    <SceneWrapper fadeOut={false}>
+      <div style={{textAlign: 'center', fontFamily: 'Helvetica, Arial, sans-serif'}}>
+        <div
