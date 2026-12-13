@@ -22,3 +22,11 @@ const OVERLAP = 15; // frames, crossfade between scenes
 
 const easeOut = Easing.bezier(0.16, 1, 0.3, 1);
 
+const fadeRise = (frame: number, start: number, dur = 24, rise = 18) => {
+  const o = interpolate(frame, [start, start + dur], [0, 1], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+    easing: easeOut,
+  });
+  const y = interpolate(frame, [start, start + dur], [rise, 0], {
+    extrapolateLeft: 'clamp',
