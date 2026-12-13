@@ -28,3 +28,13 @@ function TaglineReveal() {
   }, []);
 
   return (
+    <section className="tagline-section">
+      <div className="tagline-inner">
+        <p className="tagline-text" ref={ref}>
+          {words.map((w, i) => (
+            <span
+              key={i}
+              className={`tword${active ? ' active' : ''}`}
+              style={{ transitionDelay: `${i * 45}ms` }}
+            >
+              {w}{' '}
