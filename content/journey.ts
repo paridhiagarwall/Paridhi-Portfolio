@@ -13,3 +13,5 @@ export const journeyPoints: JourneyPoint[] = [
 export const relocationPreference = ['Pune', 'Mumbai', 'Hyderabad', 'Bengaluru', 'Noida', 'Gurugram'];
 
 export const relocationNote = "Open to relocating anywhere — the list above is just a preference, not a limit.";
+
+export const remoteNote = 'Also open to remote work.';
