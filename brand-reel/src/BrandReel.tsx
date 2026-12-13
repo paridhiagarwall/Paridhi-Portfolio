@@ -206,3 +206,11 @@ const ProductScene: React.FC<{
             transform: `scale(${0.85 + logoScale * 0.15})`,
             marginBottom: 36,
           }}
+        >
+          {logo}
+        </div>
+        <div style={{fontSize: 48, color: TEXT, fontWeight: 600, ...fadeRise(frame, 45, 22)}}>
+          {name}
+        </div>
+        <div style={{fontSize: 30, color: ACCENT, marginTop: 20, ...fadeRise(frame, 65, 22)}}>
+          {line1}
