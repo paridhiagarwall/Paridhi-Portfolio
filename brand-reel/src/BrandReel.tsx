@@ -166,3 +166,11 @@ const ScenePipeline: React.FC = () => {
     <SceneWrapper>
       <div
         style={{
+          fontFamily: 'Helvetica, Arial, sans-serif',
+          fontSize: 56,
+          fontWeight: 600,
+          display: 'flex',
+          gap: 28,
+          alignItems: 'center',
+        }}
+      >
