@@ -98,3 +98,13 @@ export default function App() {
             </div>
           </div>
         </section>
+
+        <section className="section" id="about">
+          <div className="section-inner">
+            <h2>About</h2>
+            <p className="about-text">
+              I'm a Product Manager with 4.5+ years building AI products across SaaS and CRM. I currently lead a
+              team of seven at <strong>Geta AI Labs</strong>, writing PRDs and user stories for AI agent products and
+              taking <strong>15+ features</strong> from mockup to release with engineering. I use{' '}
+              <strong>Claude Code, Codex and other AI coding tools</strong> for prototyping, cutting prototyping time
+              by <strong>40%</strong> and feature turnaround by <strong>58%</strong>, and <strong>n8n</strong> for
