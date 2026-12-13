@@ -78,3 +78,11 @@ h1, h2, h3 { font-family: var(--font); font-weight: 600; margin: 0; }
   transition: color var(--dur-fast) var(--ease);
 }
 .nav-links a:hover { color: var(--ink); }
+.nav-cta { white-space: nowrap; }
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+  background: none;
+  border: none;
+  cursor: pointer;
