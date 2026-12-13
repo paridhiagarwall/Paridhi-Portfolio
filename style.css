@@ -166,3 +166,11 @@ h1, h2, h3 { font-family: var(--font); font-weight: 600; margin: 0; }
   font-family: system-ui, -apple-system, sans-serif;
   font-size: 12.5px;
   color: var(--muted);
+}
+.hero-facts dd { margin: 0; font-size: 15px; color: var(--ink); }
+
+/* Hero entrance — single page-load choreography, not a recurring pattern */
+.hero-main > *, .hero-facts {
+  opacity: 0;
+  transform: translateY(14px);
+  animation: hero-in var(--dur-slow) var(--ease) forwards;
