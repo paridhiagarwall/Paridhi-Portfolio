@@ -218,7 +218,7 @@ export default function App() {
             <div className="skills-list">
               <div className="skills-row">
                 <h3>Product management</h3>
-                <p>Product strategy, product discovery, roadmapping, PRD/BRD, feature prioritization, stakeholder management, cross functional alignment, change management, enterprise SaaS.</p>
+                <p>Product strategy, product discovery, roadmapping, PRD/BRD, feature prioritization, A/B testing, stakeholder management, cross functional alignment, change management, enterprise SaaS.</p>
               </div>
               <div className="skills-row">
                 <h3>Business analysis and agile</h3>
@@ -266,7 +266,7 @@ export default function App() {
       </main>
 
       <footer className="footer">
-        <p>© {year} Paridhi Agarwal. Built for recruiters, by me.</p>
+        <p>© {year} Paridhi Agarwal. Built by me.</p>
       </footer>
     </>
   );
