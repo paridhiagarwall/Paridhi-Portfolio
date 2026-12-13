@@ -188,3 +188,13 @@ export default function App() {
                   <span className="work-pill">Full-stack, live product</span>
                   <h3 className="work-title">SignalPrompt</h3>
                   <p className="work-desc">AI SaaS platform. Frontend and backend fully built, with recurring billing live.</p>
+                  <a href="https://signal-prompt.vercel.app/" className="work-link" target="_blank" rel="noopener">
+                    View live product
+                  </a>
+                </div>
+              </article>
+              <article className="work-row">
+                <div className="work-mark" aria-hidden="true">CA</div>
+                <div className="work-content">
+                  <span className="work-pill">Frontend prototype</span>
+                  <h3 className="work-title">Converse AI</h3>
