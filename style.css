@@ -350,3 +350,11 @@ h1, h2, h3 { font-family: var(--font); font-weight: 600; margin: 0; }
   gap: 16px;
   flex-wrap: wrap;
   font-size: 15.5px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+.awards li:first-child { border-top: none; }
+.awards li span { color: var(--muted); font-size: 14px; white-space: nowrap; }
+
+/* ---------- CONTACT ---------- */
+.contact { background: var(--ink); }
