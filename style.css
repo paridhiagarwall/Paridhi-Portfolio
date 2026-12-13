@@ -214,3 +214,11 @@ h1, h2, h3 { font-family: var(--font); font-weight: 600; margin: 0; }
 .tword {
   color: rgba(33,30,26,0.25);
   transition: color var(--dur-slow) var(--ease);
+}
+.tword.active { color: var(--ink); }
+
+/* ---------- TIMELINE ---------- */
+.timeline { display: flex; flex-direction: column; }
+.timeline-item {
+  position: relative;
+  display: grid;
