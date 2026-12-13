@@ -248,3 +248,13 @@ h1, h2, h3 { font-family: var(--font); font-weight: 600; margin: 0; }
 /* ---------- CONTACT ---------- */
 .contact { background: var(--ink); }
 .contact-inner { text-align: center; }
+.contact-lead { color: rgba(255,255,255,0.7); font-size: 17px; margin: -16px 0 36px; }
+.contact-list { display: flex; flex-direction: column; gap: 4px; max-width: 420px; margin: 0 auto; }
+.contact-list a { display: block; padding: 14px 0; font-size: 18px; color: #fff; border-top: 1px solid rgba(255,255,255,0.14); transition: color var(--dur-fast) var(--ease); }
+.contact-list li:first-child a { border-top: none; }
+.contact-list a:hover { color: var(--accent); }
+
+/* ---------- FOOTER ---------- */
+.footer { text-align: center; padding: 28px 24px; color: var(--muted); font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+
+/* ---------- RESPONSIVE ---------- */
