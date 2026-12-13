@@ -262,3 +262,11 @@ h1, h2, h3 { font-family: var(--font); font-weight: 600; margin: 0; }
   position: relative;
   padding-left: 18px;
   font-size: 15.5px;
+  color: #3a352c;
+  text-wrap: pretty;
+}
+.timeline-content li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 10px;
