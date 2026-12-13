@@ -22,3 +22,11 @@ function Node({ position, color }: { position: readonly [number, number, number]
         <meshStandardMaterial color={color} roughness={0.25} metalness={0.15} />
       </mesh>
     </Float>
+  );
+}
+
+function Pipeline() {
+  const points = useMemo(
+    () => STAGES.map((s) => new THREE.Vector3(...s.pos)),
+    []
+  );
