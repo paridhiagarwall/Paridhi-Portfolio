@@ -13,3 +13,8 @@ const tagline = document.querySelector('.tagline-text');
 if (tagline) {
   const words = tagline.textContent.trim().split(/\s+/);
   tagline.innerHTML = words.map(w => `<span class="tword">${w}</span>`).join(' ');
+  tagline.querySelectorAll('.tword').forEach((w, i) => {
+    w.style.transitionDelay = `${i * 45}ms`;
+  });
+  const taglineObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
