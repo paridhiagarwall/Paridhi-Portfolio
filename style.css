@@ -182,3 +182,11 @@ h1, h2, h3 { font-family: var(--font); font-weight: 600; margin: 0; }
 .hero-facts { animation-delay: 220ms; }
 @keyframes hero-in {
   to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- SECTIONS ---------- */
+.section { padding: 84px 24px; }
+.section-alt { background: var(--paper-alt); }
+.section-inner { max-width: 960px; margin: 0 auto; }
+.section-inner h2 {
+  font-size: 30px;
