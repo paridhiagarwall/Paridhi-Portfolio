@@ -382,3 +382,11 @@ h1, h2, h3 { font-family: var(--font); font-weight: 600; margin: 0; }
 .footer {
   text-align: center;
   padding: 28px 24px;
+  color: var(--muted);
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 13px;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 860px) {
+  .hero-grid { grid-template-columns: 1fr; gap: 36px; }
