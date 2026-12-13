@@ -178,3 +178,13 @@ export default function App() {
         </section>
 
         <section className="section" id="work">
+          <div className="section-inner">
+            <h2>Work</h2>
+            <p className="section-intro">Two projects I've built. I'll add more as I create them.</p>
+            <div className="work-list">
+              <article className="work-row">
+                <div className="work-mark" aria-hidden="true">SP</div>
+                <div className="work-content">
+                  <span className="work-pill">Full-stack, live product</span>
+                  <h3 className="work-title">SignalPrompt</h3>
+                  <p className="work-desc">AI SaaS platform. Frontend and backend fully built, with recurring billing live.</p>
