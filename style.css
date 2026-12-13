@@ -246,3 +246,11 @@ h1, h2, h3 { font-family: var(--font); font-weight: 600; margin: 0; }
   justify-content: space-between;
   align-items: baseline;
   flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.timeline-head h3 { font-size: 21px; }
+.timeline-date {
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
