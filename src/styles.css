@@ -188,3 +188,13 @@ h1, h2, h3 { font-family: var(--font); font-weight: 600; margin: 0; }
 .tagline-inner { max-width: 680px; margin: 0 auto; text-align: center; }
 .tagline-text { font-size: clamp(26px, 4vw, 38px); line-height: 1.35; font-weight: 600; color: var(--ink); margin: 0; }
 .tword { color: rgba(33,30,26,0.25); transition: color var(--dur-slow) var(--ease); }
+.tword.active { color: var(--ink); }
+
+/* ---------- TIMELINE ---------- */
+.timeline { display: flex; flex-direction: column; }
+.timeline-item { position: relative; display: grid; grid-template-columns: 24px 1fr; gap: 24px; padding: 32px 0; border-top: 1px solid var(--line); }
+.timeline-item:first-child { border-top: none; }
+.timeline-marker { position: relative; display: flex; justify-content: center; }
+.timeline-marker::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); margin-top: 8px; }
+.timeline-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 4px; }
+.timeline-head h3 { font-size: 21px; }
