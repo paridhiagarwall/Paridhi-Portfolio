@@ -18,3 +18,13 @@ function TaglineReveal() {
       ([entry]) => {
         if (entry.isIntersecting) {
           setActive(true);
+          observer.unobserve(el);
+        }
+      },
+      { threshold: 0.4 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
