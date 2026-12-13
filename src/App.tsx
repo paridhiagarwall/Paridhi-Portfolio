@@ -183,7 +183,9 @@ export default function App() {
             <p className="section-intro">Two projects I've built. I'll add more as I create them.</p>
             <div className="work-list">
               <article className="work-row">
-                <div className="work-mark" aria-hidden="true">SP</div>
+                <div className="work-mark">
+                  <img src="assets/logos/signalprompt-logo.png" alt="SignalPrompt logo" />
+                </div>
                 <div className="work-content">
                   <span className="work-pill">Full-stack, live product</span>
                   <h3 className="work-title">SignalPrompt</h3>
@@ -194,7 +196,9 @@ export default function App() {
                 </div>
               </article>
               <article className="work-row">
-                <div className="work-mark" aria-hidden="true">CA</div>
+                <div className="work-mark">
+                  <img src="assets/logos/converse-ai-logo.svg" alt="Converse AI logo" />
+                </div>
                 <div className="work-content">
                   <span className="work-pill">Frontend prototype</span>
                   <h3 className="work-title">Converse AI</h3>
