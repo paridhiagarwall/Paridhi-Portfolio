@@ -118,3 +118,11 @@ const SceneStats: React.FC = () => {
     <SceneWrapper>
       <div
         style={{
+          display: 'grid',
+          justifyItems: 'center',
+          textAlign: 'center',
+          fontFamily: 'Helvetica, Arial, sans-serif',
+        }}
+      >
+        <div style={statStyle(15, 75)}>
+          <div style={{fontSize: 140, color: ACCENT, fontWeight: 700}}>4.5+</div>
