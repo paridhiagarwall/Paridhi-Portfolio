@@ -68,3 +68,13 @@ export default function App() {
           </button>
         </div>
       </header>
+
+      <main id="top">
+        <section className="hero">
+          <div className="hero-grid">
+            <div className="hero-main">
+              <h1>Paridhi Agarwal</h1>
+              <p className="hero-role">Product Manager building AI products across industries.</p>
+              <p className="hero-sub">
+                I turn product ideas into shipped features. I write PRDs, prototype with Claude Code,
+                Codex and other AI coding tools, and lead teams from mockup to release.
