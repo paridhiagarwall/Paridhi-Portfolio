@@ -286,3 +286,8 @@ export const BrandReel: React.FC = () => {
       </Sequence>
 
       <Sequence from={645} durationInFrames={105}>
+        <SceneClosing />
+      </Sequence>
+    </AbsoluteFill>
+  );
+};
