@@ -13,3 +13,7 @@ export const RemotionRoot: React.FC = () => {
       durationInFrames={FPS * DURATION_SECONDS}
       fps={FPS}
       width={1920}
+      height={1080}
+    />
+  );
+};
