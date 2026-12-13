@@ -62,3 +62,8 @@ export default function Hero3D() {
           </PresentationControls>
           <Sparkles count={40} scale={[8, 4, 4]} size={1.4} speed={0.25} color="#8c3b2e" opacity={0.35} />
           <Environment preset="studio" />
+        </Suspense>
+      </Canvas>
+    </div>
+  );
+}
