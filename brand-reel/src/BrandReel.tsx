@@ -30,3 +30,11 @@ const fadeRise = (frame: number, start: number, dur = 24, rise = 18) => {
   });
   const y = interpolate(frame, [start, start + dur], [rise, 0], {
     extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+    easing: easeOut,
+  });
+  return {opacity: o, transform: `translateY(${y}px)`};
+};
+
+const SceneWrapper: React.FC<{
+  children: React.ReactNode;
