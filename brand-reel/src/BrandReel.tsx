@@ -78,3 +78,11 @@ const SceneIntro: React.FC = () => {
             ...fadeRise(frame, 10, 28),
           }}
         >
+          Paridhi Agarwal
+        </div>
+        <div
+          style={{
+            marginTop: 28,
+            fontFamily: 'Helvetica, Arial, sans-serif',
+            fontSize: 34,
+            fontWeight: 500,
