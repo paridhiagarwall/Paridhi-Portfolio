@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { Html } from '@react-three/drei';
@@ -138,17 +138,68 @@ function GalleryFallback() {
   );
 }
 
+function subscribeNarrow(callback: () => void) {
+  const mq = window.matchMedia('(max-width: 767px)');
+  mq.addEventListener('change', callback);
+  return () => mq.removeEventListener('change', callback);
+}
+
+function useIsNarrowViewport() {
+  return useSyncExternalStore(
+    subscribeNarrow,
+    () => window.matchMedia('(max-width: 767px)').matches,
+    () => false
+  );
+}
+
+function useNearViewport() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [near, setNear] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setNear(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '300px' }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  return { ref, near };
+}
+
 export default function SpatialProjectGallery() {
+  const isNarrow = useIsNarrowViewport();
+  const { ref, near } = useNearViewport();
+
+  // Below md, the 3D gallery's world-space card layout has no room to
+  // breathe — show the accessible DOM grid directly instead of a
+  // cramped canvas, regardless of WebGL support.
+  if (isNarrow) {
+    return <GalleryFallback />;
+  }
+
   return (
-    <div className="relative h-[640px] w-full">
-      <WebGLFallback fallback={<GalleryFallback />}>
-        <Canvas camera={{ position: [0, 0, 5.2], fov: 45 }} dpr={[1, 2]} gl={{ antialias: true, alpha: true }}>
-          <ambientLight intensity={0.5} />
-          <directionalLight position={[3, 4, 4]} intensity={1.2} />
-          <pointLight position={[-3, -2, 2]} intensity={0.5} color="#c6a477" />
-          <GalleryRig />
-        </Canvas>
-      </WebGLFallback>
+    <div ref={ref} className="relative h-[640px] w-full">
+      {near ? (
+        <WebGLFallback fallback={<GalleryFallback />}>
+          <Canvas camera={{ position: [0, 0, 5.2], fov: 45 }} dpr={[1, 2]} gl={{ antialias: true, alpha: true }}>
+            <ambientLight intensity={0.5} />
+            <directionalLight position={[3, 4, 4]} intensity={1.2} />
+            <pointLight position={[-3, -2, 2]} intensity={0.5} color="#c6a477" />
+            <GalleryRig />
+          </Canvas>
+        </WebGLFallback>
+      ) : (
+        <GalleryFallback />
+      )}
     </div>
   );
 }

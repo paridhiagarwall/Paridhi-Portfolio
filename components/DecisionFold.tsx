@@ -2,7 +2,6 @@
 
 import { useEffect, useMemo, useRef } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
-import { Environment } from '@react-three/drei';
 import * as THREE from 'three';
 import { ScrollTrigger } from '@/lib/gsap';
 
@@ -133,13 +132,13 @@ export default function DecisionFold() {
 
   return (
     <Canvas camera={{ position: [0, 0.2, 7.2], fov: 42 }} dpr={[1, 2]} gl={{ antialias: true, alpha: true }}>
-      <ambientLight intensity={0.35} />
-      <directionalLight position={[4, 5, 3]} intensity={1.6} color="#ffffff" />
-      <directionalLight position={[-4, -2, -2]} intensity={0.6} color="#c6a477" />
-      <pointLight position={[2, -2, 3]} intensity={0.8} color="#c8cdd2" />
+      <ambientLight intensity={0.4} />
+      <directionalLight position={[4, 5, 3]} intensity={1.8} color="#ffffff" />
+      <directionalLight position={[-4, -2, -2]} intensity={0.8} color="#c6a477" />
+      <pointLight position={[2, -2, 3]} intensity={1} color="#c8cdd2" />
+      <pointLight position={[-3, 3, -2]} intensity={0.5} color="#ffffff" />
       <CameraRig progressRef={progressRef} />
       <Sculpture />
-      <Environment preset="night" />
     </Canvas>
   );
 }

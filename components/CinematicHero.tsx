@@ -48,9 +48,9 @@ export default function CinematicHero() {
       </div>
 
       {/* Portrait layer */}
-      <div className="hero-scene-layer pointer-events-none absolute inset-y-0 right-0 flex w-full items-end justify-center md:w-[52%] md:justify-end">
+      <div className="hero-scene-layer pointer-events-none absolute inset-y-0 right-0 flex w-[62%] items-end justify-end md:w-[52%]">
         <div
-          className="relative h-[78%] w-[82%] md:h-[88%] md:w-[72%]"
+          className="relative h-[60%] w-[92%] md:h-[88%] md:w-[72%]"
           style={{
             maskImage:
               'radial-gradient(ellipse 60% 75% at 50% 42%, black 55%, transparent 88%)',

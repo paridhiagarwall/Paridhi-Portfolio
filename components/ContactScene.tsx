@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import WebGLFallback from './WebGLFallback';
@@ -56,17 +56,38 @@ function Monogram() {
 }
 
 export default function ContactScene() {
+  const sceneRef = useRef<HTMLDivElement>(null);
+  const [near, setNear] = useState(false);
+
+  useEffect(() => {
+    const el = sceneRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setNear(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '300px' }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <section id="contact" className="relative border-t border-ivory/10 bg-obsidian px-6 py-32 text-center">
+    <section id="contact" ref={sceneRef} className="relative border-t border-ivory/10 bg-obsidian px-6 py-32 text-center">
       <div className="pointer-events-none absolute inset-0 opacity-70">
-        <WebGLFallback fallback={<div />}>
-          <Canvas camera={{ position: [0, 0, 4.2], fov: 42 }} dpr={[1, 2]} gl={{ antialias: true, alpha: true }}>
-            <ambientLight intensity={0.4} />
-            <directionalLight position={[3, 3, 3]} intensity={1.3} />
-            <pointLight position={[-2, -1, 2]} intensity={0.8} color="#c6a477" />
-            <Monogram />
-          </Canvas>
-        </WebGLFallback>
+        {near && (
+          <WebGLFallback fallback={<div />}>
+            <Canvas camera={{ position: [0, 0, 4.2], fov: 42 }} dpr={[1, 2]} gl={{ antialias: true, alpha: true }}>
+              <ambientLight intensity={0.4} />
+              <directionalLight position={[3, 3, 3]} intensity={1.3} />
+              <pointLight position={[-2, -1, 2]} intensity={0.8} color="#c6a477" />
+              <Monogram />
+            </Canvas>
+          </WebGLFallback>
+        )}
       </div>
 
       <div className="relative z-10">
