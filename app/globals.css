@@ -13,20 +13,6 @@
   --font-mono: var(--font-plex-mono), 'IBM Plex Mono', monospace;
 
   --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
-
-  --animate-logo-flip: logo-flip 7.2s ease-in-out infinite;
-}
-
-@keyframes logo-flip {
-  0%, 40% {
-    transform: rotateY(0deg);
-  }
-  50%, 90% {
-    transform: rotateY(180deg);
-  }
-  100% {
-    transform: rotateY(360deg);
-  }
 }
 
 * {

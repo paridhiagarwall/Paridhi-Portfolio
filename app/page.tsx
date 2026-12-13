@@ -4,7 +4,6 @@ import SpatialProjectGallery from '@/components/SpatialProjectGallery';
 import About from '@/components/About';
 import ProductThinkingScene from '@/components/ProductThinkingScene';
 import ProfessionalTimeline from '@/components/ProfessionalTimeline';
-import LogoStrip from '@/components/LogoStrip';
 import LocationGlobe from '@/components/LocationGlobe';
 import CapabilityNetwork from '@/components/CapabilityNetwork';
 import ProductLabs from '@/components/ProductLabs';
@@ -33,7 +32,6 @@ export default function Home() {
 
         <ProductThinkingScene />
         <ProfessionalTimeline />
-        <LogoStrip />
         <LocationGlobe />
         <ProductLabs />
         <CapabilityNetwork />
