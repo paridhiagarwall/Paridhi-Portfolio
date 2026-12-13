@@ -134,3 +134,11 @@ const SceneStats: React.FC = () => {
         </div>
       </div>
     </SceneWrapper>
+  );
+};
+
+// ---- Scene 3: Pipeline ----
+const SceneWord: React.FC<{text: string; start: number; color?: string}> = ({
+  text,
+  start,
+  color = TEXT,
