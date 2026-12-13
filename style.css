@@ -142,3 +142,11 @@ h1, h2, h3 { font-family: var(--font); font-weight: 600; margin: 0; }
   margin: 0 0 16px;
 }
 .hero-sub {
+  font-size: 18px;
+  color: var(--muted);
+  max-width: 480px;
+  margin: 0 0 32px;
+  text-wrap: pretty;
+}
+.hero-actions {
+  display: flex;
