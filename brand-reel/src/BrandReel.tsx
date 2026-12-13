@@ -38,3 +38,11 @@ const fadeRise = (frame: number, start: number, dur = 24, rise = 18) => {
 
 const SceneWrapper: React.FC<{
   children: React.ReactNode;
+  fadeIn?: boolean;
+  fadeOut?: boolean;
+}> = ({children, fadeIn = true, fadeOut = true}) => {
+  const frame = useCurrentFrame();
+  const {durationInFrames} = useVideoConfig();
+  const inOp = fadeIn
+    ? interpolate(frame, [0, OVERLAP], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})
+    : 1;
