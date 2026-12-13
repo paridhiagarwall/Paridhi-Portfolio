@@ -65,14 +65,13 @@ function latLonToVector3(lat: number, lon: number, radius: number) {
   ];
 }
 
-function worldDotPositions(radius: number) {
+function sphereDotPositions(radius: number, step: number, onlyLand: boolean) {
   const points: number[] = [];
-  const step = 2.2;
   for (let lat = -88; lat <= 88; lat += step) {
     // Fewer samples near the poles, proportional to circle circumference at that latitude.
     const lonStep = step / Math.max(Math.cos((lat * Math.PI) / 180), 0.12);
     for (let lon = -180; lon <= 180; lon += lonStep) {
-      if (!isLand(lat, lon)) continue;
+      if (onlyLand !== isLand(lat, lon)) continue;
       const [x, y, z] = latLonToVector3(lat, lon, radius);
       points.push(x, y, z);
     }
@@ -88,7 +87,8 @@ function DotGlobe() {
     reducedMotion.current = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   }, []);
 
-  const positions = useMemo(() => worldDotPositions(2.1), []);
+  const landPositions = useMemo(() => sphereDotPositions(2.1, 2.2, true), []);
+  const oceanPositions = useMemo(() => sphereDotPositions(2.1, 4, false), []);
 
   useFrame((_, delta) => {
     if (reducedMotion.current) return;
@@ -101,14 +101,16 @@ function DotGlobe() {
     <group ref={groupRef} rotation={[0.3, 0, 0]}>
       <points>
         <bufferGeometry>
-          <bufferAttribute attach="attributes-position" args={[positions, 3]} />
+          <bufferAttribute attach="attributes-position" args={[oceanPositions, 3]} />
+        </bufferGeometry>
+        <pointsMaterial color="#c8cdd2" size={0.016} sizeAttenuation transparent opacity={0.22} />
+      </points>
+      <points>
+        <bufferGeometry>
+          <bufferAttribute attach="attributes-position" args={[landPositions, 3]} />
         </bufferGeometry>
         <pointsMaterial color="#c6a477" size={0.028} sizeAttenuation transparent opacity={0.85} />
       </points>
-      <mesh>
-        <sphereGeometry args={[2.08, 32, 32]} />
-        <meshBasicMaterial color="#0d0d0f" transparent opacity={0.4} />
-      </mesh>
     </group>
   );
 }
