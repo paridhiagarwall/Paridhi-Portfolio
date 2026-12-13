@@ -8,3 +8,8 @@ navLinks.querySelectorAll('a').forEach(a =>
   a.addEventListener('click', () => navLinks.classList.remove('open'))
 );
 
+// Tagline reveal — words transition from muted to full color one at a time on scroll
+const tagline = document.querySelector('.tagline-text');
+if (tagline) {
+  const words = tagline.textContent.trim().split(/\s+/);
+  tagline.innerHTML = words.map(w => `<span class="tword">${w}</span>`).join(' ');
