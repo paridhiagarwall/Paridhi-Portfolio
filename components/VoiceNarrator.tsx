@@ -10,9 +10,12 @@ function hasSpeechSynthesis(): boolean {
 const noopSubscribe = () => () => {};
 
 function pickFemaleVoice(voices: SpeechSynthesisVoice[]) {
-  const femaleNames = /female|zira|samantha|victoria|moira|tessa|susan|karen|fiona|aria/i;
+  const femaleNames = /female|zira|samantha|victoria|moira|tessa|susan|karen|fiona|aria|veena|heera|lekha|neerja|priya/i;
+  const indianEnglish = voices.filter((v) => v.lang.toLowerCase() === 'en-in');
   return (
+    indianEnglish.find((v) => femaleNames.test(v.name)) ||
     voices.find((v) => femaleNames.test(v.name) && v.lang.startsWith('en')) ||
+    indianEnglish[0] ||
     voices.find((v) => v.lang.startsWith('en')) ||
     voices[0]
   );
@@ -60,6 +63,7 @@ export default function VoiceNarrator() {
       lastSpokenRef.current = id;
       window.speechSynthesis.cancel();
       const utterance = new SpeechSynthesisUtterance(line);
+      utterance.lang = 'en-IN';
       if (voiceRef.current) utterance.voice = voiceRef.current;
       window.speechSynthesis.speak(utterance);
     }
@@ -97,6 +101,7 @@ export default function VoiceNarrator() {
         lastSpokenRef.current = id;
         window.speechSynthesis.cancel();
         const utterance = new SpeechSynthesisUtterance(line);
+        utterance.lang = 'en-IN';
         if (voiceRef.current) utterance.voice = voiceRef.current;
         window.speechSynthesis.speak(utterance);
       }
