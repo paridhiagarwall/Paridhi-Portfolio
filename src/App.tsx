@@ -78,3 +78,13 @@ export default function App() {
               <p className="hero-sub">
                 I turn product ideas into shipped features. I write PRDs, prototype with Claude Code,
                 Codex and other AI coding tools, and lead teams from mockup to release.
+              </p>
+              <div className="hero-actions">
+                <a href="#work" className="btn btn-primary">View my work</a>
+                <a href="#contact" className="btn btn-ghost">Get in touch</a>
+                <a href="Paridhi_Agarwal_PM.pdf" className="btn btn-text" target="_blank" rel="noopener">
+                  Download resume
+                </a>
+              </div>
+              <dl className="hero-facts">
+                <div><dt>Experience</dt><dd>4.5+ years in product</dd></div>
