@@ -258,3 +258,12 @@ export default function App() {
               <li><a href="https://github.com/paridhiagarwall" target="_blank" rel="noopener">github.com/paridhiagarwall</a></li>
             </ul>
           </div>
+        </section>
+      </main>
+
+      <footer className="footer">
+        <p>© {year} Paridhi Agarwal. Built for recruiters, by me.</p>
+      </footer>
+    </>
+  );
+}
