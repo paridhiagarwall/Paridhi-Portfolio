@@ -198,3 +198,11 @@ h1, h2, h3 { font-family: var(--font); font-weight: 600; margin: 0; }
 
 /* ---------- ABOUT ---------- */
 .about-text { font-size: 18px; color: var(--ink); max-width: 740px; text-wrap: pretty; }
+.about-text strong { font-weight: 600; }
+
+/* ---------- TAGLINE ---------- */
+.tagline-section { padding: 72px 24px; }
+.tagline-inner { max-width: 680px; margin: 0 auto; text-align: center; }
+.tagline-text {
+  font-size: clamp(26px, 4vw, 38px);
+  line-height: 1.35;
