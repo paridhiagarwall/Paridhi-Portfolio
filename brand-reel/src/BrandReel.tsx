@@ -246,3 +246,11 @@ const SceneClosing: React.FC = () => {
           linkedin.com/in/paridhiagarwall
         </div>
       </div>
+    </SceneWrapper>
+  );
+};
+
+export const BrandReel: React.FC = () => {
+  return (
+    <AbsoluteFill style={{backgroundColor: BG}}>
+      <Sequence from={0} durationInFrames={135}>
