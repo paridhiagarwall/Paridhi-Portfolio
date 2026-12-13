@@ -148,3 +148,13 @@ export default function App() {
                     <span className="timeline-date">Dec 2024 — Aug 2025</span>
                   </div>
                   <p className="timeline-company">LiaPlus AI, New Delhi, India</p>
+                  <ul>
+                    <li>Owned product vision and roadmap for a multilingual AI Voice solution spanning five languages for enterprise clients.</li>
+                    <li>Converted 100+ support tickets and customer conversations into user stories and acceptance criteria.</li>
+                    <li>Contributed to the MeitY Mitra launch (2025), improving citizen query resolution by 60%.</li>
+                    <li>Collected user feedback through surveys and interviews, lifting NPS by 58% within 45 days.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div className="timeline-item">
