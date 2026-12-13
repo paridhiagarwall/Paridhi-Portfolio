@@ -138,3 +138,13 @@ export default function App() {
                     <li>Build 6+ Power BI dashboards and success metrics that guide roadmap decisions.</li>
                   </ul>
                 </div>
+              </div>
+
+              <div className="timeline-item">
+                <div className="timeline-marker"></div>
+                <div className="timeline-content">
+                  <div className="timeline-head">
+                    <h3>Associate Product Manager</h3>
+                    <span className="timeline-date">Dec 2024 — Aug 2025</span>
+                  </div>
+                  <p className="timeline-company">LiaPlus AI, New Delhi, India</p>
