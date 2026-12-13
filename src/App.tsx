@@ -158,3 +158,13 @@ export default function App() {
               </div>
 
               <div className="timeline-item">
+                <div className="timeline-marker"></div>
+                <div className="timeline-content">
+                  <div className="timeline-head">
+                    <h3>Associate Product Manager</h3>
+                    <span className="timeline-date">May 2022 — Dec 2024</span>
+                  </div>
+                  <p className="timeline-company">Synoriq, Jaipur, India</p>
+                  <ul>
+                    <li>Managed implementation of lending platforms (LMS and LOS) for 5+ enterprise clients.</li>
+                    <li>Wrote BRDs, product specs and user stories that cut development rework by 60%.</li>
