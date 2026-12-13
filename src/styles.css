@@ -150,6 +150,23 @@ h1, h2, h3 { font-family: var(--font); font-weight: 600; margin: 0; }
 }
 .hero-3d { position: absolute; inset: 0; cursor: grab; }
 .hero-3d:active { cursor: grabbing; }
+.hero-3d-labels {
+  position: absolute;
+  top: 28px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-around;
+  padding: 0 24px;
+  pointer-events: none;
+}
+.hero-3d-labels span {
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.hero-3d-labels span.accent { color: var(--accent); }
 .hero-stage-caption {
   position: absolute;
   left: 16px;

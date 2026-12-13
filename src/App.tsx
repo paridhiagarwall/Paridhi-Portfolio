@@ -94,7 +94,12 @@ export default function App() {
             </div>
             <div className="hero-stage">
               <Hero3D />
-              <p className="hero-stage-caption">PRD → prototype → shipped. Drag to look around.</p>
+              <div className="hero-3d-labels">
+                <span>PRD</span>
+                <span>Prototype</span>
+                <span className="accent">Shipped</span>
+              </div>
+              <p className="hero-stage-caption">Drag to look around.</p>
             </div>
           </div>
         </section>
