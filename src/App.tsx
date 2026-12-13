@@ -238,3 +238,13 @@ export default function App() {
               </div>
             </div>
             <div className="awards">
+              <h3>Awards and recognition</h3>
+              <ul>
+                <li><strong>MeitY Mitra launch contributor</strong> <span>60% lift in query resolution, 2025</span></li>
+                <li><strong>On-time LMS Delivery Award</strong> <span>On-time client rollouts, 2023</span></li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section className="section contact" id="contact">
