@@ -270,3 +270,11 @@ h1, h2, h3 { font-family: var(--font); font-weight: 600; margin: 0; }
   position: absolute;
   left: 0;
   top: 10px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--muted);
+}
+
+/* ---------- WORK ---------- */
+.work-list { display: flex; flex-direction: column; }
