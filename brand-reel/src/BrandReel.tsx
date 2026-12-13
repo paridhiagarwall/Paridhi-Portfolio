@@ -190,3 +190,11 @@ const ProductScene: React.FC<{
   name: string;
   line1: string;
   line2: string;
+}> = ({logo, name, line1, line2}) => {
+  const frame = useCurrentFrame();
+  const logoScale = spring({frame: frame - 15, fps: 30, config: {damping: 200, mass: 0.6}});
+  const logoOpacity = interpolate(frame, [15, 35], [0, 1], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
+  return (
