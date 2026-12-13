@@ -182,3 +182,11 @@ const ScenePipeline: React.FC = () => {
       </div>
     </SceneWrapper>
   );
+};
+
+// ---- Shared: product scene (logo + two-line brief) ----
+const ProductScene: React.FC<{
+  logo: React.ReactNode;
+  name: string;
+  line1: string;
+  line2: string;
