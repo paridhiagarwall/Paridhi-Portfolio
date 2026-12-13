@@ -8,3 +8,8 @@ const DURATION_SECONDS = 25;
 export const RemotionRoot: React.FC = () => {
   return (
     <Composition
+      id="BrandReel"
+      component={BrandReel}
+      durationInFrames={FPS * DURATION_SECONDS}
+      fps={FPS}
+      width={1920}
