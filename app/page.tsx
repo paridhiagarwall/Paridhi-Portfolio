@@ -4,6 +4,7 @@ import SpatialProjectGallery from '@/components/SpatialProjectGallery';
 import About from '@/components/About';
 import ProductThinkingScene from '@/components/ProductThinkingScene';
 import ProfessionalTimeline from '@/components/ProfessionalTimeline';
+import LocationGlobe from '@/components/LocationGlobe';
 import CapabilityNetwork from '@/components/CapabilityNetwork';
 import ProductLabs from '@/components/ProductLabs';
 import EditorialInsights from '@/components/EditorialInsights';
@@ -31,6 +32,7 @@ export default function Home() {
 
         <ProductThinkingScene />
         <ProfessionalTimeline />
+        <LocationGlobe />
         <ProductLabs />
         <CapabilityNetwork />
         <EditorialInsights />

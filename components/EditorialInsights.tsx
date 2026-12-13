@@ -24,19 +24,24 @@ export default function EditorialInsights() {
             </a>
           </>
         ) : (
-          <div className="mt-12 grid gap-8 md:grid-cols-2">
-            {publications.map((p) => (
-              <a
-                key={p.link}
-                href={p.link}
-                target="_blank"
-                rel="noopener"
-                className="block border border-ivory/10 p-6 transition-colors hover:border-champagne/50"
-              >
-                <h3 className="font-grotesk text-xl font-semibold text-ivory">{p.title}</h3>
-                <p className="mt-2 text-sm text-muted">{p.summary}</p>
-              </a>
-            ))}
+          <div className="mt-12">
+            <p className="font-mono text-xs uppercase tracking-wider text-muted">
+              From &ldquo;Leveling Up Your Money Game&rdquo;, my LinkedIn newsletter
+            </p>
+            <div className="mt-6 grid gap-8 md:grid-cols-2">
+              {publications.map((p) => (
+                <a
+                  key={p.link}
+                  href={p.link}
+                  target="_blank"
+                  rel="noopener"
+                  className="block border border-ivory/10 p-6 transition-colors hover:border-champagne/50"
+                >
+                  <h3 className="font-grotesk text-xl font-semibold text-ivory">{p.title}</h3>
+                  <p className="mt-2 text-sm text-muted">{p.summary}</p>
+                </a>
+              ))}
+            </div>
           </div>
         )}
       </div>
