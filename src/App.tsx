@@ -58,3 +58,13 @@ export default function App() {
           <nav className={`nav-links${navOpen ? ' open' : ''}`}>
             <a href="#about" onClick={() => setNavOpen(false)}>About</a>
             <a href="#experience" onClick={() => setNavOpen(false)}>Experience</a>
+            <a href="#work" onClick={() => setNavOpen(false)}>Work</a>
+            <a href="#skills" onClick={() => setNavOpen(false)}>Skills</a>
+            <a href="#contact" onClick={() => setNavOpen(false)}>Contact</a>
+          </nav>
+          <a href="#contact" className="btn btn-small btn-primary nav-cta">Hire me</a>
+          <button className="nav-toggle" aria-label="Open menu" onClick={() => setNavOpen((o) => !o)}>
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </header>
