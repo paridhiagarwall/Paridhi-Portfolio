@@ -208,3 +208,13 @@ export default function App() {
           </div>
         </section>
 
+        <section className="section section-alt" id="skills">
+          <div className="section-inner">
+            <h2>Skills</h2>
+            <div className="skills-list">
+              <div className="skills-row">
+                <h3>Product management</h3>
+                <p>Product strategy, product discovery, roadmapping, PRD/BRD, feature prioritization, stakeholder management, cross functional alignment, change management, enterprise SaaS.</p>
+              </div>
+              <div className="skills-row">
+                <h3>Business analysis and agile</h3>
