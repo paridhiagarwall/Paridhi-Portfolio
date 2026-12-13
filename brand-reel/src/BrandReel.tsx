@@ -174,3 +174,11 @@ const ScenePipeline: React.FC = () => {
           alignItems: 'center',
         }}
       >
+        <SceneWord text="PRD" start={18} />
+        <SceneWord text="→" start={48} color={ACCENT} />
+        <SceneWord text="Prototype" start={66} />
+        <SceneWord text="→" start={96} color={ACCENT} />
+        <SceneWord text="Release" start={114} />
+      </div>
+    </SceneWrapper>
+  );
