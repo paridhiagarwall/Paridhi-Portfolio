@@ -270,3 +270,11 @@ export const BrandReel: React.FC = () => {
           logo={
             <Img src={staticFile('signalprompt-logo.png')} style={{width: 140, height: 140, borderRadius: 28}} />
           }
+          name="SignalPrompt"
+          line1="Full-stack AI SaaS platform"
+          line2="Frontend, backend and recurring billing — fully live"
+        />
+      </Sequence>
+
+      <Sequence from={495} durationInFrames={180}>
+        <ProductScene
