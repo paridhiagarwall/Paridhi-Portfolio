@@ -14,7 +14,31 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+
+.magnetic { display: inline-block; will-change: transform; }
+
+.cursor-dot, .cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 9999;
+  border-radius: 50%;
+  opacity: 0;
+}
+.cursor-dot { width: 6px; height: 6px; background: var(--ink); }
+.cursor-ring {
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--ink);
+  transition: width 0.25s var(--ease), height 0.25s var(--ease), border-color 0.25s var(--ease);
+}
+.cursor-ring.cursor-ring-active { width: 48px; height: 48px; border-color: var(--accent); }
+html.has-custom-cursor .cursor-dot,
+html.has-custom-cursor .cursor-ring { opacity: 1; }
+html.has-custom-cursor,
+html.has-custom-cursor a,
+html.has-custom-cursor button { cursor: none; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

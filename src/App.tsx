@@ -1,5 +1,9 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import Hero3D from './components/Hero3D';
+import Cursor from './components/Cursor';
+import Magnetic from './components/Magnetic';
+import { gsap, ScrollTrigger } from './lib/gsap';
+import { initSmoothScroll, scrollToHash } from './lib/smoothScroll';
 
 function useYear() {
   return new Date().getFullYear();
@@ -50,19 +54,102 @@ export default function App() {
   const [navOpen, setNavOpen] = useState(false);
   const year = useYear();
 
+  useEffect(() => {
+    const cleanupScroll = initSmoothScroll();
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (reduced) {
+      return cleanupScroll;
+    }
+
+    const ctx = gsap.context(() => {
+      gsap.utils.toArray<HTMLElement>('.about-text').forEach((el) => {
+        gsap.fromTo(
+          el,
+          { opacity: 0, y: 24 },
+          { opacity: 1, y: 0, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 80%' } }
+        );
+      });
+
+      gsap.utils.toArray<HTMLElement>('.timeline-item').forEach((el) => {
+        const marker = el.querySelector('.timeline-marker');
+        const content = el.querySelector('.timeline-content');
+        gsap
+          .timeline({ scrollTrigger: { trigger: el, start: 'top 82%' } })
+          .fromTo(marker, { scale: 0 }, { scale: 1, duration: 0.4, ease: 'back.out(2)' })
+          .fromTo(content, { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.6, ease: 'power3.out' }, '-=0.2');
+      });
+
+      gsap.utils.toArray<HTMLElement>('.work-row').forEach((el) => {
+        const mark = el.querySelector('.work-mark');
+        const content = el.querySelector('.work-content');
+        gsap
+          .timeline({ scrollTrigger: { trigger: el, start: 'top 82%' } })
+          .fromTo(mark, { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.5, ease: 'power3.out' })
+          .fromTo(content, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' }, '-=0.3');
+      });
+
+      gsap.from('.skills-row', {
+        opacity: 0,
+        y: 20,
+        duration: 0.6,
+        ease: 'power3.out',
+        stagger: 0.08,
+        scrollTrigger: { trigger: '.skills-list', start: 'top 80%' },
+      });
+
+      gsap.from('.awards li', {
+        opacity: 0,
+        y: 16,
+        duration: 0.5,
+        ease: 'power3.out',
+        stagger: 0.12,
+        scrollTrigger: { trigger: '.awards', start: 'top 85%' },
+      });
+
+      gsap.from('.contact-list li', {
+        opacity: 0,
+        y: 16,
+        duration: 0.5,
+        ease: 'power3.out',
+        stagger: 0.1,
+        scrollTrigger: { trigger: '.contact-list', start: 'top 85%' },
+      });
+    });
+
+    const refreshId = requestAnimationFrame(() => ScrollTrigger.refresh());
+
+    return () => {
+      cancelAnimationFrame(refreshId);
+      ctx.revert();
+      cleanupScroll();
+    };
+  }, []);
+
+  function navTo(hash: string) {
+    return (e: MouseEvent) => {
+      e.preventDefault();
+      setNavOpen(false);
+      scrollToHash(hash);
+    };
+  }
+
   return (
     <>
+      <Cursor />
       <header className="nav">
         <div className="nav-inner">
-          <a href="#top" className="nav-logo">PA</a>
+          <a href="#top" className="nav-logo" onClick={navTo('#top')}>PA</a>
           <nav className={`nav-links${navOpen ? ' open' : ''}`}>
-            <a href="#about" onClick={() => setNavOpen(false)}>About</a>
-            <a href="#experience" onClick={() => setNavOpen(false)}>Experience</a>
-            <a href="#work" onClick={() => setNavOpen(false)}>Work</a>
-            <a href="#skills" onClick={() => setNavOpen(false)}>Skills</a>
-            <a href="#contact" onClick={() => setNavOpen(false)}>Contact</a>
+            <a href="#about" onClick={navTo('#about')}>About</a>
+            <a href="#experience" onClick={navTo('#experience')}>Experience</a>
+            <a href="#work" onClick={navTo('#work')}>Work</a>
+            <a href="#skills" onClick={navTo('#skills')}>Skills</a>
+            <a href="#contact" onClick={navTo('#contact')}>Contact</a>
           </nav>
-          <a href="#contact" className="btn btn-small btn-primary nav-cta">Hire me</a>
+          <Magnetic strength={0.4}>
+            <a href="#contact" className="btn btn-small btn-primary nav-cta" onClick={navTo('#contact')}>Hire me</a>
+          </Magnetic>
           <button className="nav-toggle" aria-label="Open menu" onClick={() => setNavOpen((o) => !o)}>
             <span></span><span></span><span></span>
           </button>
@@ -80,8 +167,12 @@ export default function App() {
                 Codex and other AI coding tools, and lead teams from mockup to release.
               </p>
               <div className="hero-actions">
-                <a href="#work" className="btn btn-primary">View my work</a>
-                <a href="#contact" className="btn btn-ghost">Get in touch</a>
+                <Magnetic>
+                  <a href="#work" className="btn btn-primary" onClick={navTo('#work')}>View my work</a>
+                </Magnetic>
+                <Magnetic>
+                  <a href="#contact" className="btn btn-ghost" onClick={navTo('#contact')}>Get in touch</a>
+                </Magnetic>
                 <a href="Paridhi_Agarwal_PM.pdf" className="btn btn-text" target="_blank" rel="noopener">
                   Download resume
                 </a>
