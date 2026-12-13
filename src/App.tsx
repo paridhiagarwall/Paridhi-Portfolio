@@ -48,3 +48,13 @@ function TaglineReveal() {
 
 export default function App() {
   const [navOpen, setNavOpen] = useState(false);
+  const year = useYear();
+
+  return (
+    <>
+      <header className="nav">
+        <div className="nav-inner">
+          <a href="#top" className="nav-logo">PA</a>
+          <nav className={`nav-links${navOpen ? ' open' : ''}`}>
+            <a href="#about" onClick={() => setNavOpen(false)}>About</a>
+            <a href="#experience" onClick={() => setNavOpen(false)}>Experience</a>
