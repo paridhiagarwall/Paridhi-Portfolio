@@ -46,3 +46,11 @@ function Pipeline() {
 export default function Hero3D() {
   return (
     <div className="hero-3d" aria-hidden="true">
+      <Canvas camera={{ position: [0, 0.6, 7.8], fov: 40 }} dpr={[1, 2]}>
+        <Suspense fallback={null}>
+          <ambientLight intensity={0.7} />
+          <directionalLight position={[4, 4, 4]} intensity={1.1} />
+          <PresentationControls
+            global
+            snap
+            rotation={[0, 0, 0]}
