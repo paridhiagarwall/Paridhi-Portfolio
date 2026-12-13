@@ -358,3 +358,11 @@ h1, h2, h3 { font-family: var(--font); font-weight: 600; margin: 0; }
 
 /* ---------- CONTACT ---------- */
 .contact { background: var(--ink); }
+.contact-inner { text-align: center; }
+.contact-lead { color: rgba(255,255,255,0.7); font-size: 17px; margin: -16px 0 36px; text-wrap: pretty; }
+.contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-width: 420px;
+  margin: 0 auto;
