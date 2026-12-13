@@ -218,3 +218,13 @@ h1, h2, h3 { font-family: var(--font); font-weight: 600; margin: 0; }
   font-weight: 600;
   color: var(--ink);
   display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-bottom: 1px solid var(--accent);
+  padding-bottom: 2px;
+}
+.work-link::after {
+  content: '';
+  width: 10px;
+  height: 10px;
+  background-color: var(--ink);
