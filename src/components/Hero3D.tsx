@@ -6,3 +6,11 @@ import * as THREE from 'three';
 const STAGES = [
   { label: 'PRD', pos: [-2.1, 0.5, 0] },
   { label: 'Prototype', pos: [0, -0.35, 0.5] },
+  { label: 'Shipped', pos: [2.1, 0.45, -0.25] },
+] as const;
+
+function Node({ position, color }: { position: readonly [number, number, number]; color: string }) {
+  const ref = useRef<THREE.Mesh>(null);
+  useFrame((state) => {
+    if (!ref.current) return;
+    ref.current.rotation.y = state.clock.elapsedTime * 0.3;
