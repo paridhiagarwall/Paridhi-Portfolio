@@ -342,3 +342,11 @@ h1, h2, h3 { font-family: var(--font); font-weight: 600; margin: 0; }
 .skills-row h3 { font-size: 16.5px; }
 .skills-row p { margin: 0; font-size: 15px; color: var(--muted); }
 
+.awards { border-top: 1px solid var(--ink); padding-top: 24px; }
+.awards h3 { font-size: 17px; margin: 0 0 16px; }
+.awards li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 15.5px;
