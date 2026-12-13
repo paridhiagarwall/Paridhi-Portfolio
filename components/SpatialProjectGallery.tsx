@@ -3,9 +3,8 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import { Canvas, useFrame } from '@react-three/fiber';
-import { Html } from '@react-three/drei';
 import * as THREE from 'three';
-import { projects, type ProjectEntry } from '@/content/projects';
+import { projects } from '@/content/projects';
 import WebGLFallback from './WebGLFallback';
 
 const LAYOUT: { position: [number, number, number]; rotationY: number }[] = [
@@ -26,7 +25,7 @@ function usePointer() {
   return target;
 }
 
-function Panel({ project, index }: { project: ProjectEntry; index: number }) {
+function Panel({ index }: { index: number }) {
   const { position, rotationY } = LAYOUT[index];
   const meshRef = useRef<THREE.Mesh>(null);
   const hovered = useRef(false);
@@ -57,8 +56,29 @@ function Panel({ project, index }: { project: ProjectEntry; index: number }) {
           side={THREE.DoubleSide}
         />
       </mesh>
-      <Html center position={[0, 0, 0.02]} occlude={false}>
-        <div className="flex w-[220px] flex-col gap-3 rounded-2xl border border-ivory/10 bg-graphite/90 p-5 text-left shadow-[0_30px_60px_rgba(0,0,0,0.45)] backdrop-blur-sm">
+    </group>
+  );
+}
+
+// Card content is plain DOM, positioned over each panel's projected
+// screen location. Drei's <Html> portal was dropped here after it
+// intermittently rendered one card's children as an empty shell with
+// no thrown error (reproducible in production, root cause undetermined) —
+// a plain overlay is simpler and cannot silently drop content.
+const CARD_SCREEN_POSITION = [
+  { left: '34%', top: '48%' },
+  { left: '65%', top: '52%' },
+];
+
+function GalleryCards() {
+  return (
+    <div className="pointer-events-none absolute inset-0">
+      {projects.map((project, i) => (
+        <div
+          key={project.slug}
+          className="pointer-events-auto absolute flex w-[220px] -translate-x-1/2 -translate-y-1/2 flex-col gap-3 rounded-2xl border border-ivory/10 bg-graphite/90 p-5 text-left shadow-[0_30px_60px_rgba(0,0,0,0.45)] backdrop-blur-sm"
+          style={CARD_SCREEN_POSITION[i]}
+        >
           <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-champagne">{project.category}</span>
           <h3 className="font-grotesk text-xl font-semibold text-ivory">{project.name}</h3>
           <p className="text-sm text-muted">{project.description}</p>
@@ -86,8 +106,8 @@ function Panel({ project, index }: { project: ProjectEntry; index: number }) {
             )}
           </div>
         </div>
-      </Html>
-    </group>
+      ))}
+    </div>
   );
 }
 
@@ -108,7 +128,7 @@ function GalleryRig() {
   return (
     <group ref={groupRef}>
       {projects.map((project, i) => (
-        <Panel key={project.slug} project={project} index={i} />
+        <Panel key={project.slug} index={i} />
       ))}
     </group>
   );
@@ -196,6 +216,7 @@ export default function SpatialProjectGallery() {
             <pointLight position={[-3, -2, 2]} intensity={0.5} color="#c6a477" />
             <GalleryRig />
           </Canvas>
+          <GalleryCards />
         </WebGLFallback>
       ) : (
         <GalleryFallback />
