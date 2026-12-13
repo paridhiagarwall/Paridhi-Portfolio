@@ -46,3 +46,11 @@ const SceneWrapper: React.FC<{
   const inOp = fadeIn
     ? interpolate(frame, [0, OVERLAP], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})
     : 1;
+  const outOp = fadeOut
+    ? interpolate(
+        frame,
+        [durationInFrames - OVERLAP, durationInFrames],
+        [1, 0],
+        {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}
+      )
+    : 1;
