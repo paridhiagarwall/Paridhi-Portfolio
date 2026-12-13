@@ -118,3 +118,13 @@ export default function App() {
         <TaglineReveal />
 
         <section className="section section-alt" id="experience">
+          <div className="section-inner">
+            <h2>Experience</h2>
+            <div className="timeline">
+              <div className="timeline-item">
+                <div className="timeline-marker"></div>
+                <div className="timeline-content">
+                  <div className="timeline-head">
+                    <h3>Product Manager</h3>
+                    <span className="timeline-date">Sep 2025 — Present</span>
+                  </div>
