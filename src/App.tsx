@@ -248,3 +248,13 @@ export default function App() {
         </section>
 
         <section className="section contact" id="contact">
+          <div className="section-inner contact-inner">
+            <h2 className="light">Let's talk</h2>
+            <p className="contact-lead">Open to Product Manager roles in AI and SaaS, across industries. Reach out directly.</p>
+            <ul className="contact-list">
+              <li><a href="mailto:paridhi.pm.agarwal@gmail.com">paridhi.pm.agarwal@gmail.com</a></li>
+              <li><a href="tel:+918875137569">+91 8875137569</a></li>
+              <li><a href="https://linkedin.com/in/paridhiagarwall" target="_blank" rel="noopener">linkedin.com/in/paridhiagarwall</a></li>
+              <li><a href="https://github.com/paridhiagarwall" target="_blank" rel="noopener">github.com/paridhiagarwall</a></li>
+            </ul>
+          </div>
