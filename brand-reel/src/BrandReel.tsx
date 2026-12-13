@@ -198,3 +198,11 @@ const ProductScene: React.FC<{
     extrapolateRight: 'clamp',
   });
   return (
+    <SceneWrapper>
+      <div style={{textAlign: 'center', fontFamily: 'Helvetica, Arial, sans-serif'}}>
+        <div
+          style={{
+            opacity: logoOpacity,
+            transform: `scale(${0.85 + logoScale * 0.15})`,
+            marginBottom: 36,
+          }}
