@@ -1,4 +1,5 @@
 import { capabilities } from '@/content/skills';
+import Marquee from './Marquee';
 
 export default function CapabilityNetwork() {
   return (
@@ -8,12 +9,14 @@ export default function CapabilityNetwork() {
         <p className="mt-4 max-w-xl font-mono text-xs uppercase tracking-wider text-muted">
           Five capabilities that work together, not a skill bar in sight.
         </p>
+      </div>
 
-        <div className="mt-14 grid gap-5 md:grid-cols-2">
+      <div className="mt-14">
+        <Marquee duration={capabilities.length * 8}>
           {capabilities.map((c) => (
             <div
               key={c.id}
-              className="group rounded-2xl border border-ivory/10 p-6 transition-colors hover:border-champagne/50"
+              className="group w-[280px] shrink-0 rounded-2xl border border-ivory/10 p-6 transition-colors hover:border-champagne/50"
             >
               <h3 className="font-grotesk text-xl font-semibold text-ivory transition-colors group-hover:text-champagne">
                 {c.title}
@@ -21,7 +24,7 @@ export default function CapabilityNetwork() {
               <p className="mt-3 text-sm leading-relaxed text-muted">{c.summary}</p>
             </div>
           ))}
-        </div>
+        </Marquee>
       </div>
     </section>
   );
