@@ -158,3 +158,11 @@ const SceneWord: React.FC<{text: string; start: number; color?: string}> = ({
     <span style={{opacity: o, transform: `translateX(${x}px)`, color, display: 'inline-block'}}>
       {text}
     </span>
+  );
+};
+
+const ScenePipeline: React.FC = () => {
+  return (
+    <SceneWrapper>
+      <div
+        style={{
