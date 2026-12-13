@@ -302,3 +302,11 @@ h1, h2, h3 { font-family: var(--font); font-weight: 600; margin: 0; }
 .work-pill {
   display: inline-block;
   font-family: system-ui, -apple-system, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+.work-title { font-size: 22px; margin: 0 0 8px; }
+.work-desc { margin: 0 0 14px; font-size: 15.5px; color: var(--muted); text-wrap: pretty; max-width: 560px; }
+.work-link {
