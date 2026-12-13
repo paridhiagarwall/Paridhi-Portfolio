@@ -38,3 +38,11 @@ function Pipeline() {
       <Line points={curvePoints} color="#8c3b2e" lineWidth={1.4} transparent opacity={0.55} />
       {STAGES.map((s, i) => (
         <Node key={s.label} position={s.pos} color={i === 1 ? '#8c3b2e' : '#211e1a'} />
+      ))}
+    </group>
+  );
+}
+
+export default function Hero3D() {
+  return (
+    <div className="hero-3d" aria-hidden="true">
