@@ -150,3 +150,11 @@ h1, h2, h3 { font-family: var(--font); font-weight: 600; margin: 0; }
 }
 .hero-actions {
   display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.hero-facts {
+  border-top: 1px solid var(--line);
