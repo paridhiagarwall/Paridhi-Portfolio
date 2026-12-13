@@ -268,3 +268,13 @@ h1, h2, h3 { font-family: var(--font); font-weight: 600; margin: 0; }
 @media (max-width: 680px) {
   .nav-links { display: none; }
   .nav-toggle { display: flex; }
+  .nav-cta { display: none; }
+  .nav-links.open {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 64px;
+    left: 0;
+    right: 0;
+    background: #fff;
+    padding: 20px 24px;
