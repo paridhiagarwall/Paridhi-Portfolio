@@ -54,3 +54,11 @@ const SceneWrapper: React.FC<{
         {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}
       )
     : 1;
+  return (
+    <AbsoluteFill style={{backgroundColor: BG, opacity: Math.min(inOp, outOp)}}>
+      <AbsoluteFill style={{alignItems: 'center', justifyContent: 'center'}}>
+        {children}
+      </AbsoluteFill>
+    </AbsoluteFill>
+  );
+};
