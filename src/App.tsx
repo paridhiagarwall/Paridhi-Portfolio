@@ -218,3 +218,13 @@ export default function App() {
               </div>
               <div className="skills-row">
                 <h3>Business analysis and agile</h3>
+                <p>Requirement gathering, user stories, functional specifications, process mapping, gap analysis, UAT, backlog grooming, agile/scrum.</p>
+              </div>
+              <div className="skills-row">
+                <h3>AI and prototyping</h3>
+                <p>Claude Code, Codex, prototyping, wireframing, UI/UX, Figma, generative AI, conversational AI, AI agents, prompt engineering, LLMs (ChatGPT, Claude, Gemini).</p>
+              </div>
+              <div className="skills-row">
+                <h3>Automation and APIs</h3>
+                <p>n8n, Zapier, webhooks, REST APIs, Postman, Playwright, CRM integration, system architecture diagrams, WhatsApp API.</p>
+              </div>
