@@ -390,3 +390,11 @@ h1, h2, h3 { font-family: var(--font); font-weight: 600; margin: 0; }
 /* ---------- RESPONSIVE ---------- */
 @media (max-width: 860px) {
   .hero-grid { grid-template-columns: 1fr; gap: 36px; }
+  .hero-facts { border-top: 1px solid var(--line); padding-top: 24px; max-width: 420px; }
+  .skills-row { grid-template-columns: 1fr; gap: 6px; }
+  .work-row { grid-template-columns: 56px 1fr; gap: 18px; }
+  .work-mark { height: 56px; width: 56px; font-size: 17px; }
+}
+@media (max-width: 680px) {
+  .nav-links { display: none; }
+  .nav-toggle { display: flex; }
