@@ -110,3 +110,11 @@ const SceneStats: React.FC = () => {
     const y = interpolate(frame, [start, start + 20], [16, 0], {
       extrapolateLeft: 'clamp',
       extrapolateRight: 'clamp',
+      easing: easeOut,
+    });
+    return {opacity: o, transform: `translateY(${y}px)`, gridArea: '1 / 1'};
+  };
+  return (
+    <SceneWrapper>
+      <div
+        style={{
