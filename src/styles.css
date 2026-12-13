@@ -68,3 +68,13 @@ h1, h2, h3 { font-family: var(--font); font-weight: 600; margin: 0; }
 .nav-cta { white-space: nowrap; }
 .nav-toggle {
   display: none;
+  flex-direction: column;
+  gap: 4px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+}
+.nav-toggle span { width: 22px; height: 2px; background: var(--ink); display: block; }
+
+/* ---------- BUTTONS ---------- */
