@@ -86,3 +86,11 @@ const SceneIntro: React.FC = () => {
             fontFamily: 'Helvetica, Arial, sans-serif',
             fontSize: 34,
             fontWeight: 500,
+            letterSpacing: '0.04em',
+            textTransform: 'uppercase',
+            color: ACCENT,
+            ...fadeRise(frame, 42, 28),
+          }}
+        >
+          Product Manager · AI Products · Cross-Industry
+        </div>
