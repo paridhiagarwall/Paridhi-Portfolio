@@ -198,3 +198,13 @@ h1, h2, h3 { font-family: var(--font); font-weight: 600; margin: 0; }
 .timeline-marker::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); margin-top: 8px; }
 .timeline-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 4px; }
 .timeline-head h3 { font-size: 21px; }
+.timeline-date { font-family: system-ui, -apple-system, sans-serif; font-size: 13px; font-weight: 600; color: var(--accent); }
+.timeline-company { margin: 0 0 16px; font-size: 15px; color: var(--muted); }
+.timeline-content ul { display: flex; flex-direction: column; gap: 10px; }
+.timeline-content li { position: relative; padding-left: 18px; font-size: 15.5px; color: #3a352c; }
+.timeline-content li::before { content: ''; position: absolute; left: 0; top: 10px; width: 4px; height: 4px; border-radius: 50%; background: var(--muted); }
+
+/* ---------- WORK ---------- */
+.work-list { display: flex; flex-direction: column; }
+.work-row { display: grid; grid-template-columns: 96px 1fr; gap: 28px; padding: 36px 0; border-top: 1px solid var(--line); align-items: start; }
+.work-row:first-child { border-top: none; }
