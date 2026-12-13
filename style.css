@@ -158,3 +158,11 @@ h1, h2, h3 { font-family: var(--font); font-weight: 600; margin: 0; }
 
 .hero-facts {
   border-top: 1px solid var(--line);
+  padding-top: 20px;
+}
+.hero-facts dl { margin: 0; display: flex; flex-direction: column; gap: 16px; }
+.hero-facts dl > div { display: flex; flex-direction: column; gap: 2px; }
+.hero-facts dt {
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 12.5px;
+  color: var(--muted);
