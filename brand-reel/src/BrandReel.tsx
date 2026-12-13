@@ -126,3 +126,11 @@ const SceneStats: React.FC = () => {
       >
         <div style={statStyle(15, 75)}>
           <div style={{fontSize: 140, color: ACCENT, fontWeight: 700}}>4.5+</div>
+          <div style={{fontSize: 36, color: MUTED, marginTop: 12}}>years in Product</div>
+        </div>
+        <div style={statStyle(75, 150)}>
+          <div style={{fontSize: 140, color: ACCENT, fontWeight: 700}}>15+</div>
+          <div style={{fontSize: 36, color: MUTED, marginTop: 12}}>features shipped, mockup to release</div>
+        </div>
+      </div>
+    </SceneWrapper>
