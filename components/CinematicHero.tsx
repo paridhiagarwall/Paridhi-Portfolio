@@ -28,7 +28,7 @@ export default function CinematicHero() {
   }, []);
 
   return (
-    <section id="top" data-narrate="top" ref={rootRef} className="hero-scene relative flex h-screen min-h-[720px] w-full items-center overflow-hidden bg-obsidian">
+    <section id="top" ref={rootRef} className="hero-scene relative flex h-screen min-h-[720px] w-full items-center overflow-hidden bg-obsidian">
       {/* Sculpture layer */}
       <div className="hero-scene-layer absolute inset-0">
         <WebGLFallback

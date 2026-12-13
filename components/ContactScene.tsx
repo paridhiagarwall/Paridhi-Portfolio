@@ -76,7 +76,7 @@ export default function ContactScene() {
   }, []);
 
   return (
-    <section id="contact" data-narrate="contact" ref={sceneRef} className="relative border-t border-ivory/10 bg-obsidian px-6 py-32 text-center">
+    <section id="contact" ref={sceneRef} className="relative border-t border-ivory/10 bg-obsidian px-6 py-32 text-center">
       <div className="pointer-events-none absolute inset-0 opacity-70">
         {near && (
           <WebGLFallback fallback={<div />}>
