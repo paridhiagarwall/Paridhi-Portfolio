@@ -14,3 +14,11 @@ import {
 // ---- Palette (dark theme, color-motion: 1 primary + 1 accent + neutrals) ----
 const BG = '#16151C';
 const SURFACE = '#211F2B';
+const TEXT = '#F4F3F7';
+const MUTED = '#9A96A8';
+const ACCENT = '#FFA68C';
+
+const OVERLAP = 15; // frames, crossfade between scenes
+
+const easeOut = Easing.bezier(0.16, 1, 0.3, 1);
+
