@@ -222,3 +222,11 @@ h1, h2, h3 { font-family: var(--font); font-weight: 600; margin: 0; }
 .timeline-item {
   position: relative;
   display: grid;
+  grid-template-columns: 24px 1fr;
+  gap: 24px;
+  padding: 32px 0;
+  border-top: 1px solid var(--line);
+}
+.timeline-item:first-child { border-top: none; }
+.timeline-marker {
+  position: relative;
