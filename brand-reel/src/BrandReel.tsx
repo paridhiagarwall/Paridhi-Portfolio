@@ -254,3 +254,11 @@ export const BrandReel: React.FC = () => {
   return (
     <AbsoluteFill style={{backgroundColor: BG}}>
       <Sequence from={0} durationInFrames={135}>
+        <SceneIntro />
+      </Sequence>
+
+      <Sequence from={105} durationInFrames={150}>
+        <SceneStats />
+      </Sequence>
+
+      <Sequence from={225} durationInFrames={150}>
