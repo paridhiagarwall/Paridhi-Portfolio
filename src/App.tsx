@@ -108,3 +108,13 @@ export default function App() {
               taking <strong>15+ features</strong> from mockup to release with engineering. I use{' '}
               <strong>Claude Code, Codex and other AI coding tools</strong> for prototyping, cutting prototyping time
               by <strong>40%</strong> and feature turnaround by <strong>58%</strong>, and <strong>n8n</strong> for
+              workflow automation. Before this, I was an Associate Product Manager at <strong>LiaPlus AI</strong> and{' '}
+              <strong>Synoriq</strong>, delivering voice AI and enterprise platforms for{' '}
+              <strong>5+ enterprise clients</strong>.
+            </p>
+          </div>
+        </section>
+
+        <TaglineReveal />
+
+        <section className="section section-alt" id="experience">
