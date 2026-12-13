@@ -30,3 +30,11 @@ function Pipeline() {
     () => STAGES.map((s) => new THREE.Vector3(...s.pos)),
     []
   );
+  const curve = useMemo(() => new THREE.CatmullRomCurve3(points), [points]);
+  const curvePoints = useMemo(() => curve.getPoints(60), [curve]);
+
+  return (
+    <group>
+      <Line points={curvePoints} color="#8c3b2e" lineWidth={1.4} transparent opacity={0.55} />
+      {STAGES.map((s, i) => (
+        <Node key={s.label} position={s.pos} color={i === 1 ? '#8c3b2e' : '#211e1a'} />
