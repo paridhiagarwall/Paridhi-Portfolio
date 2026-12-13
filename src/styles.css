@@ -158,3 +158,13 @@ h1, h2, h3 { font-family: var(--font); font-weight: 600; margin: 0; }
   font-family: system-ui, -apple-system, sans-serif;
   font-size: 12.5px;
   color: var(--muted);
+  pointer-events: none;
+}
+
+/* Hero entrance — single page-load choreography */
+.hero-main > * { opacity: 0; transform: translateY(14px); animation: hero-in var(--dur-slow) var(--ease) forwards; }
+.hero-main > *:nth-child(1) { animation-delay: 0ms; }
+.hero-main > *:nth-child(2) { animation-delay: 90ms; }
+.hero-main > *:nth-child(3) { animation-delay: 180ms; }
+.hero-main > *:nth-child(4) { animation-delay: 270ms; }
+.hero-main > *:nth-child(5) { animation-delay: 360ms; }
