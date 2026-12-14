@@ -24,13 +24,16 @@ export default function Home() {
           <div className="mx-auto max-w-5xl">
             <h2 className="font-grotesk text-4xl font-bold text-ivory md:text-6xl">Ideas made tangible.</h2>
             <p className="mt-4 max-w-xl font-mono text-xs uppercase tracking-wider text-muted">
-              Two verified projects, live in production.
+              One verified project, live in production.
             </p>
           </div>
-          <div className="mx-auto mt-8 grid max-w-5xl gap-6 md:grid-cols-3">
-            {projects.map((project) => (
-              <ProjectCard key={project.slug} project={project} />
-            ))}
+          <div className="mx-auto mt-8 grid max-w-5xl gap-6 md:grid-cols-2">
+            {/* SNE Platform card hidden for now, per request — content/projects.ts entry untouched */}
+            {projects
+              .filter((project) => project.slug !== 'sne-platform')
+              .map((project) => (
+                <ProjectCard key={project.slug} project={project} />
+              ))}
             {mockups.map((m) => (
               <a
                 key={m.name}
