@@ -42,22 +42,39 @@ export default function EditorialInsights() {
                 <p className="mt-1 font-mono text-xs uppercase tracking-wider text-muted">
                   LinkedIn newsletter &middot; {newsletter.subscribers.toLocaleString()} subscribers
                 </p>
-                <div className="mt-6">
-                  <Marquee duration={newsletter.articles.length * 8}>
-                    {newsletter.articles.map((p) => (
-                      <a
-                        key={p.link}
-                        href={p.link}
-                        target="_blank"
-                        rel="noopener"
-                        className="block w-[320px] shrink-0 border border-ivory/10 p-6 transition-colors hover:border-champagne/50"
-                      >
-                        <h3 className="font-grotesk text-xl font-semibold text-ivory">{p.title}</h3>
-                        <p className="mt-2 text-sm text-muted">{p.summary}</p>
-                      </a>
-                    ))}
-                  </Marquee>
-                </div>
+                {newsletter.name === 'Beyond the Title' ? (
+                  <div className="mt-6">
+                    <Marquee duration={newsletter.articles.length * 8}>
+                      {newsletter.articles.map((p) => (
+                        <a
+                          key={p.link}
+                          href={p.link}
+                          target="_blank"
+                          rel="noopener"
+                          className="block w-[320px] shrink-0 border border-ivory/10 p-6 transition-colors hover:border-champagne/50"
+                        >
+                          <h3 className="font-grotesk text-xl font-semibold text-ivory">{p.title}</h3>
+                          <p className="mt-2 text-sm text-muted">{p.summary}</p>
+                        </a>
+                      ))}
+                    </Marquee>
+                  </div>
+                ) : (
+                  <a
+                    href={newsletter.url}
+                    target="_blank"
+                    rel="noopener"
+                    data-cursor="External Link"
+                    className="mt-6 block max-w-md border border-ivory/10 p-6 transition-colors hover:border-champagne/50"
+                  >
+                    <p className="text-sm text-muted">
+                      {newsletter.articles.length} editions on budgeting, cash flow, and financial literacy.
+                    </p>
+                    <span className="mt-3 inline-block font-mono text-xs uppercase tracking-wider text-ivory underline decoration-champagne/60 underline-offset-4">
+                      Read on LinkedIn
+                    </span>
+                  </a>
+                )}
               </div>
             ))}
           </div>

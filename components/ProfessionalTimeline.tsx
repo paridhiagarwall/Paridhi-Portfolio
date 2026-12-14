@@ -31,7 +31,7 @@ export default function ProfessionalTimeline() {
     <section id="experience" ref={rootRef} className="border-t border-ivory/10 bg-obsidian px-6 py-20 md:px-10">
       <div className="mx-auto max-w-5xl">
         <h2 className="font-grotesk text-4xl font-bold text-ivory md:text-6xl">
-          Experience is cumulative. So is perspective.
+          Where I&rsquo;ve shipped.
         </h2>
 
         <div className="mt-16 flex flex-col gap-12">

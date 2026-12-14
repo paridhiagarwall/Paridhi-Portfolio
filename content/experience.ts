@@ -13,9 +13,8 @@ export const experience: ExperienceEntry[] = [
     location: 'Pune, India',
     dates: 'Sep 2025 — Present',
     points: [
-      'Write PRDs and user stories for 6+ AI product modules spanning Web, WhatsApp, Voice Agents and automation.',
+      'Own PRDs, sprint scope, and module delivery across 6+ AI product modules spanning Web, WhatsApp, Voice Agents, and automation.',
       'Lead requirements discovery across teams for 10+ AI features, boosting delivery predictability by 20%.',
-      'Manage a team of seven, assigning module ownership and sprint scope for each release.',
       'Take 15+ features from mockup and wireframe to release, working with engineering through build and validation.',
       'Use Claude Code, Codex and other AI coding tools to turn requirements into working interfaces, cutting prototyping time by 40%.',
       'Build 6+ Power BI dashboards and success metrics that guide roadmap decisions.',

@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { facts, education } from '@/content/education';
+import { facts } from '@/content/education';
 import { awards } from '@/content/awards';
 
 export default function About() {
@@ -17,31 +17,27 @@ export default function About() {
         </div>
 
         <div>
-          <h2 className="font-grotesk text-4xl font-bold text-ivory md:text-5xl">More than a designation.</h2>
+          <h2 className="font-grotesk text-4xl font-bold text-ivory md:text-5xl">How I work.</h2>
 
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-chrome">
-            I&rsquo;m a Product Manager with 4.5+ years building AI products across SaaS and CRM. I currently lead a
-            team of seven at Geta AI Labs, writing PRDs and user stories for AI agent products and taking 15+
-            features from mockup to release with engineering. I use Claude Code, Codex and other AI coding tools
-            for prototyping, cutting prototyping time by 40% and feature turnaround by 58%, and n8n for workflow
-            automation. Before this, I was an Associate Product Manager at LiaPlus AI and Synoriq, delivering
-            voice AI and enterprise platforms for 5+ enterprise clients.
+            I&rsquo;m a Product Manager with 4.5+ years across AI, SaaS, and enterprise lending. At Geta AI Labs, I
+            lead a team of seven and use Claude Code, Codex, and n8n to turn rough specs into working prototypes
+            before engineering touches a sprint—cutting feature turnaround by 58%. Before this, I built
+            multilingual voice AI at LiaPlus AI and enterprise lending platforms at Synoriq.
           </p>
 
-          <dl className="mt-10 grid grid-cols-2 gap-6 border-t border-ivory/10 pt-8 sm:grid-cols-3">
+          <dl className="mt-10 grid grid-cols-3 gap-6 border-t border-ivory/10 pt-8">
             <div>
-              <dt className="font-mono text-[11px] uppercase tracking-wider text-muted">Experience</dt>
+              <dt className="font-mono text-[11px] uppercase tracking-wider text-muted">Years in product</dt>
               <dd className="mt-1 text-ivory">{facts.experience}</dd>
             </div>
             <div>
-              <dt className="font-mono text-[11px] uppercase tracking-wider text-muted">Based in</dt>
-              <dd className="mt-1 text-ivory">{facts.basedIn}</dd>
+              <dt className="font-mono text-[11px] uppercase tracking-wider text-muted">Features shipped</dt>
+              <dd className="mt-1 text-ivory">15+ AI features</dd>
             </div>
             <div>
-              <dt className="font-mono text-[11px] uppercase tracking-wider text-muted">Education</dt>
-              <dd className="mt-1 text-ivory">
-                {education.map((e) => `${e.credential}, ${e.institution}`).join(' · ')}
-              </dd>
+              <dt className="font-mono text-[11px] uppercase tracking-wider text-muted">Client CSAT</dt>
+              <dd className="mt-1 text-ivory">92%+</dd>
             </div>
           </dl>
 

@@ -93,7 +93,7 @@ export default function ContactScene() {
       <div className="relative z-10">
         <h2 className="font-grotesk text-4xl font-bold text-ivory md:text-6xl">The next idea starts here.</h2>
         <p className="mx-auto mt-4 max-w-md text-sm text-muted">
-          Open to a conversation — no agenda required.
+          Open to PM roles, AI product consulting, or a quick conversation. Email is fastest.
         </p>
         <div className="mt-8 flex flex-col items-center gap-2 font-mono text-sm text-chrome">
           <a href={`mailto:${facts.email}`} data-cursor="External Link">

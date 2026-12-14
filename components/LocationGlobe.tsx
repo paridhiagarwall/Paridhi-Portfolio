@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import WebGLFallback from './WebGLFallback';
@@ -79,6 +79,11 @@ function sphereDotPositions(radius: number, step: number, onlyLand: boolean) {
   return new Float32Array(points);
 }
 
+// Computed once at module load, off the mount/scroll timeline entirely —
+// point-in-polygon land sampling never runs during a render or a scroll frame.
+const LAND_POSITIONS = sphereDotPositions(1.5, 2.2, true);
+const OCEAN_POSITIONS = sphereDotPositions(1.5, 4, false);
+
 function DotGlobe() {
   const groupRef = useRef<THREE.Group>(null);
   const reducedMotion = useRef(false);
@@ -86,9 +91,6 @@ function DotGlobe() {
   useEffect(() => {
     reducedMotion.current = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   }, []);
-
-  const landPositions = useMemo(() => sphereDotPositions(1.5, 2.2, true), []);
-  const oceanPositions = useMemo(() => sphereDotPositions(1.5, 4, false), []);
 
   useFrame((_, delta) => {
     if (reducedMotion.current) return;
@@ -101,13 +103,13 @@ function DotGlobe() {
     <group ref={groupRef} rotation={[0.3, 0, 0]}>
       <points>
         <bufferGeometry>
-          <bufferAttribute attach="attributes-position" args={[oceanPositions, 3]} />
+          <bufferAttribute attach="attributes-position" args={[OCEAN_POSITIONS, 3]} />
         </bufferGeometry>
         <pointsMaterial color="#c8cdd2" size={0.016} sizeAttenuation transparent opacity={0.22} />
       </points>
       <points>
         <bufferGeometry>
-          <bufferAttribute attach="attributes-position" args={[landPositions, 3]} />
+          <bufferAttribute attach="attributes-position" args={[LAND_POSITIONS, 3]} />
         </bufferGeometry>
         <pointsMaterial color="#c6a477" size={0.028} sizeAttenuation transparent opacity={0.85} />
       </points>
@@ -115,31 +117,58 @@ function DotGlobe() {
   );
 }
 
-function useNearViewport() {
+function useGlobeVisibility() {
   const ref = useRef<HTMLDivElement>(null);
+  // Mounts the Canvas well before the section is on screen, so WebGL has
+  // already initialized by the time scrolling gets here.
   const [near, setNear] = useState(false);
+  // Toggles frameloop between "demand" (mounted but not yet seen — no
+  // wasted render cycles) and "always" (actually visible — rotation runs).
+  const [visible, setVisible] = useState(false);
+  // Fires once, drives the opacity/scale reveal — never resets on scroll-away.
+  const [revealed, setRevealed] = useState(false);
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const observer = new IntersectionObserver(
+
+    const nearObserver = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
           setNear(true);
-          observer.disconnect();
+          nearObserver.disconnect();
         }
       },
-      { rootMargin: '300px' }
+      { rootMargin: '600px 0px' }
     );
-    observer.observe(el);
-    return () => observer.disconnect();
+    const visibleObserver = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), {
+      rootMargin: '0px',
+    });
+    const revealObserver = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setRevealed(true);
+          revealObserver.disconnect();
+        }
+      },
+      { rootMargin: '0px' }
+    );
+
+    nearObserver.observe(el);
+    visibleObserver.observe(el);
+    revealObserver.observe(el);
+    return () => {
+      nearObserver.disconnect();
+      visibleObserver.disconnect();
+      revealObserver.disconnect();
+    };
   }, []);
 
-  return { ref, near };
+  return { ref, near, visible, revealed };
 }
 
 export default function LocationGlobe() {
-  const { ref, near } = useNearViewport();
+  const { ref, near, visible, revealed } = useGlobeVisibility();
 
   return (
     <section id="journey" className="border-t border-ivory/10 bg-obsidian px-6 py-20 md:px-10">
@@ -170,7 +199,12 @@ export default function LocationGlobe() {
           </div>
         </div>
 
-        <div ref={ref} className="relative h-[360px] w-full md:h-[440px]">
+        <div
+          ref={ref}
+          className={`relative h-[360px] w-full transition-all duration-700 ease-out md:h-[440px] ${
+            revealed ? 'scale-100 opacity-100' : 'scale-95 opacity-0'
+          }`}
+        >
           {near ? (
             <WebGLFallback
               fallback={
@@ -180,7 +214,12 @@ export default function LocationGlobe() {
                 />
               }
             >
-              <Canvas camera={{ position: [0, 0, 5.5], fov: 40 }} dpr={[1, 2]} gl={{ antialias: true, alpha: true }}>
+              <Canvas
+                frameloop={visible ? 'always' : 'demand'}
+                camera={{ position: [0, 0, 5.5], fov: 40 }}
+                dpr={[1, 2]}
+                gl={{ antialias: true, alpha: true }}
+              >
                 <ambientLight intensity={0.6} />
                 <pointLight position={[3, 2, 4]} intensity={0.8} color="#c6a477" />
                 <DotGlobe />
