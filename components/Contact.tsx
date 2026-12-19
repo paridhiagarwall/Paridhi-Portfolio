@@ -80,49 +80,47 @@ export default function Contact() {
   const mailto = `mailto:${facts.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message.replaceAll('\n', '\r\n'))}`;
 
   return (
-    <section id="contact" className="px-6 py-20 md:px-10 md:py-28">
-      <div className="mx-auto grid max-w-6xl gap-14 lg:grid-cols-2 lg:gap-20">
-        <div>
-          <h2 className="text-4xl font-semibold tracking-tight md:text-6xl">The next idea starts here.</h2>
-          <ul className="mt-10 divide-y divide-line border-y border-line text-lg">
-            <li>
-              <a href={`mailto:${facts.email}`} className="block py-4 break-all hover:underline">
-                {facts.email}
-              </a>
-            </li>
-            <li>
-              <a href={facts.linkedin} target="_blank" rel="noopener" className="block py-4 hover:underline">
-                {facts.linkedin.replace('https://', '')}
-              </a>
-            </li>
-            <li>
-              <a href={facts.github} target="_blank" rel="noopener" className="block py-4 hover:underline">
-                {facts.github.replace('https://', '')}
-              </a>
-            </li>
-          </ul>
-        </div>
+    <section id="contact" className="px-6 py-20 md:px-10 md:pt-24 md:pb-12">
+      <div className="mx-auto max-w-6xl">
+        <h2 className="text-4xl font-semibold tracking-tight md:text-6xl">The next idea starts here.</h2>
 
-        <div className="space-y-8 rounded-3xl border border-line bg-surface p-7 transition-colors duration-400 md:p-10">
-          <Choice legend="What is it about?" options={REASONS} value={reason} onChange={setReason} />
-          <Choice legend="How soon?" options={TIMING} value={timing} onChange={setTiming} />
-          <div>
-            <h3 className="text-lg font-semibold">Your email</h3>
-            <div aria-live="polite" className="mt-3 rounded-2xl border border-line bg-paper p-5 text-sm leading-relaxed">
-              <p className="border-b border-line pb-3 font-semibold">{subject}</p>
-              <p className="pt-3 whitespace-pre-line">{message}</p>
-            </div>
+        <div className="mt-10 grid gap-8 rounded-3xl border border-line bg-surface p-6 transition-colors duration-400 md:p-10 lg:grid-cols-[1fr_1.15fr] lg:grid-rows-[1fr_auto] lg:gap-x-14">
+          <div className="space-y-8">
+            <Choice legend="What is it about?" options={REASONS} value={reason} onChange={setReason} />
+            <Choice legend="How soon?" options={TIMING} value={timing} onChange={setTiming} />
+          </div>
+          <div
+            aria-live="polite"
+            className="rounded-2xl border border-line bg-paper p-6 text-sm leading-relaxed lg:row-span-2 lg:min-h-[29rem]"
+          >
+            <p className="border-b border-line pb-3 font-semibold">{subject}</p>
+            <p className="pt-3 whitespace-pre-line">{message}</p>
           </div>
           <div>
-            <a
-              href={mailto}
-              className="inline-block rounded-full bg-ink px-7 py-3.5 font-medium text-paper"
-            >
+            <a href={mailto} className="inline-block rounded-full bg-ink px-7 py-3.5 font-medium text-paper">
               Open in my mail app
             </a>
             <p className="mt-3 text-sm text-soft">Fill in the [brackets], then send.</p>
           </div>
         </div>
+
+        <ul className="mt-8 flex flex-col gap-x-10 gap-y-3 text-lg md:flex-row md:justify-between">
+          <li>
+            <a href={`mailto:${facts.email}`} className="break-all hover:underline">
+              {facts.email}
+            </a>
+          </li>
+          <li>
+            <a href={facts.linkedin} target="_blank" rel="noopener" className="hover:underline">
+              {facts.linkedin.replace('https://', '')}
+            </a>
+          </li>
+          <li>
+            <a href={facts.github} target="_blank" rel="noopener" className="hover:underline">
+              {facts.github.replace('https://', '')}
+            </a>
+          </li>
+        </ul>
       </div>
     </section>
   );
