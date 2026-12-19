@@ -152,6 +152,13 @@ export const capabilities: CapabilityDimension[] = [
         tags: ['Sprint planning', 'Module ownership'],
         visual: { stat: '7', label: 'people on the team' },
       },
+      {
+        title: 'Lending platforms, on time',
+        where: 'Synoriq, 2022 to 2024',
+        text: 'I managed LMS and LOS implementation for enterprise clients and won the On-time LMS Delivery Award in 2023.',
+        tags: ['LMS', 'LOS', 'Enterprise'],
+        visual: { stat: '5+', label: 'enterprise clients' },
+      },
     ],
   },
   {
