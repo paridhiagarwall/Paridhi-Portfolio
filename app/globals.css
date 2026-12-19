@@ -88,3 +88,15 @@ html.has-custom-cursor button {
   --color-line: var(--line);
   --color-wall: var(--wall);
 }
+
+:root[data-theme='dark'] {
+  --paper: #181614;
+  --surface: #24211e;
+  --ink: #f2ede8;
+  --soft: #b0a8a1;
+  --line: rgb(242 237 232 / 0.16);
+  --wall: #2b2724;
+  --glow-a: #5f3524;
+  --glow-b: #2c3550;
+  color-scheme: dark;
+}
