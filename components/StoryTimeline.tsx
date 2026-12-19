@@ -1,0 +1,68 @@
+'use client';
+
+import { useEffect, useRef, useState } from 'react';
+import { experience } from '@/content/experience';
+
+export default function StoryTimeline() {
+  const [active, setActive] = useState(0);
+  const rows = useRef<(HTMLLIElement | null)[]>([]);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) setActive(rows.current.indexOf(entry.target as HTMLLIElement));
+        }
+      },
+      { rootMargin: '-45% 0px -50% 0px' }
+    );
+    rows.current.forEach((el) => el && observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <section
+      id="experience"
+      className="bg-surface px-6 py-20 transition-colors duration-400 md:px-10 md:py-28"
+      style={{
+        backgroundImage:
+          'radial-gradient(38rem 30rem at 0% 12%, color-mix(in srgb, var(--glow-a) 55%, transparent), transparent), radial-gradient(40rem 34rem at 100% 88%, color-mix(in srgb, var(--glow-b) 60%, transparent), transparent)',
+      }}
+    >
+      <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-2 lg:gap-16">
+        <div className="lg:sticky lg:top-32 lg:self-start">
+          <h2 className="text-4xl font-semibold tracking-tight md:text-6xl">Let&rsquo;s rewind.</h2>
+        </div>
+
+        <ol className="border-l-2 border-line">
+          {experience.map((job, i) => (
+            <li
+              key={job.company}
+              ref={(el) => {
+                rows.current[i] = el;
+              }}
+              className="relative pb-16 pl-8 last:pb-0 lg:pb-28 lg:last:pb-24"
+            >
+              <span
+                aria-hidden
+                className={`absolute top-2.5 -left-[9px] h-4 w-4 rounded-full border-2 border-ink transition-colors duration-500 ${
+                  i <= active ? 'bg-ink' : 'bg-surface'
+                }`}
+              />
+              <p className="text-sm text-soft">{job.dates.replace('—', 'to')}</p>
+              <h3 className="mt-1 text-2xl font-semibold tracking-tight md:text-3xl">{job.role}</h3>
+              <p className="mt-1 font-medium">
+                {job.company}, {job.location}
+              </p>
+              <ul className="mt-5 list-disc space-y-3 pl-5 leading-relaxed text-soft marker:text-ink">
+                {job.points.map((point) => (
+                  <li key={point}>{point}</li>
+                ))}
+              </ul>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
