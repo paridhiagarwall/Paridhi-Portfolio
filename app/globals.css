@@ -130,3 +130,16 @@ html.has-custom-cursor button {
   backface-visibility: hidden;
   animation: page-flip 0.65s cubic-bezier(0.5, 0, 0.3, 1) forwards;
 }
+
+.door-leaf {
+  transform-origin: left;
+  transition: transform 0.9s cubic-bezier(0.3, 0.9, 0.3, 1);
+}
+
+[data-open='true'] .door-leaf {
+  transform: rotateY(68deg);
+}
+
+a:is(:hover, :focus-visible):not([data-open='true']) > * > .door-leaf {
+  transform: rotateY(24deg);
+}
