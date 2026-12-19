@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import { scrollToHash } from '@/lib/smoothScroll';
 import { facts } from '@/content/education';
@@ -15,9 +15,18 @@ const LINKS = [
   { href: '#contact', label: 'Contact' },
 ];
 
+function subscribeMinute(onChange: () => void) {
+  const id = setInterval(onChange, 1000);
+  return () => clearInterval(id);
+}
+
+const puneTime = () =>
+  new Date().toLocaleTimeString('en-IN', { timeZone: 'Asia/Kolkata', hour: 'numeric', minute: '2-digit' });
+
 export default function Nav() {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState('#top');
+  const time = useSyncExternalStore(subscribeMinute, puneTime, () => '');
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -63,6 +72,9 @@ export default function Nav() {
           </Link>
 
           <div className="hidden items-center gap-3 lg:flex">
+            <p className="min-w-36 rounded-xl border border-line px-3.5 py-1.5 text-center text-sm text-soft">
+              Pune <span className="ml-1 font-medium text-ink tabular-nums">{time}</span>
+            </p>
             <a
               href={facts.resumeHref}
               target="_blank"
