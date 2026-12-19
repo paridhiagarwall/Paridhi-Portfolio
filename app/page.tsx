@@ -6,7 +6,6 @@ import ProductThinkingScene from '@/components/ProductThinkingScene';
 import ProfessionalTimeline from '@/components/ProfessionalTimeline';
 import LocationGlobe from '@/components/LocationGlobe';
 import SkillDoors from '@/components/SkillDoors';
-import ProductLabs from '@/components/ProductLabs';
 import EditorialInsights from '@/components/EditorialInsights';
 import ContactScene from '@/components/ContactScene';
 
@@ -25,7 +24,6 @@ export default function Home() {
         <ProductThinkingScene />
         <ProfessionalTimeline />
         <LocationGlobe />
-        <ProductLabs />
         <EditorialInsights />
         <ContactScene />
       </main>
