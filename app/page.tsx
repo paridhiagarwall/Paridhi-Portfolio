@@ -1,11 +1,11 @@
 import Nav from '@/components/Nav';
 import Hero from '@/components/Hero';
-import Work from '@/components/Work';
 import About from '@/components/About';
-import ProductThinkingScene from '@/components/ProductThinkingScene';
-import StoryTimeline from '@/components/StoryTimeline';
-import LocationGlobe from '@/components/LocationGlobe';
 import SkillDoors from '@/components/SkillDoors';
+import Work from '@/components/Work';
+import StoryTimeline from '@/components/StoryTimeline';
+import ProductThinkingScene from '@/components/ProductThinkingScene';
+import LocationGlobe from '@/components/LocationGlobe';
 import EditorialInsights from '@/components/EditorialInsights';
 import Contact from '@/components/Contact';
 
@@ -16,11 +16,8 @@ export default function Home() {
       <main>
         <Hero />
         <About />
-
         <SkillDoors />
-
         <Work />
-
         <StoryTimeline />
         <ProductThinkingScene />
         <LocationGlobe />
