@@ -21,13 +21,17 @@ function subscribeMinute(onChange: () => void) {
   return () => clearInterval(id);
 }
 
-const puneTime = () =>
-  new Date().toLocaleTimeString('en-IN', { timeZone: 'Asia/Kolkata', hour: 'numeric', minute: '2-digit' });
+const inPune = (options: Intl.DateTimeFormatOptions) =>
+  new Date().toLocaleString('en-GB', { timeZone: 'Asia/Kolkata', ...options });
+
+const puneTime = () => inPune({ hour: 'numeric', minute: '2-digit', hour12: true }).replace(' ', '');
+const puneDate = () => inPune({ day: 'numeric', month: 'long', year: 'numeric' }).replace(/ (\d{4})$/, ', $1');
 
 export default function Nav({ initial = '#top' }: { initial?: string }) {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(initial);
   const time = useSyncExternalStore(subscribeMinute, puneTime, () => '');
+  const date = useSyncExternalStore(subscribeMinute, puneDate, () => '');
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -75,8 +79,14 @@ export default function Nav({ initial = '#top' }: { initial?: string }) {
           </Link>
 
           <div className="hidden items-center gap-3 lg:flex">
-            <p className="min-w-36 rounded-xl border border-line px-3.5 py-1.5 text-center text-sm text-soft">
-              Pune <span className="ml-1 font-medium text-ink tabular-nums">{time}</span>
+            <p
+              title="Time in Pune, India"
+              className="flex items-center gap-2.5 rounded-xl border border-line px-4 py-1.5 text-sm whitespace-nowrap text-soft"
+            >
+              Local time
+              <span className="min-w-16 font-medium text-ink tabular-nums">{time}</span>
+              <span aria-hidden className="hidden h-1 w-1 rounded-full bg-soft min-[1160px]:block" />
+              <span className="hidden min-[1160px]:block">{date}</span>
             </p>
             <a
               href={facts.resumeHref}
@@ -86,7 +96,7 @@ export default function Nav({ initial = '#top' }: { initial?: string }) {
             >
               Resume
             </a>
-            <ThemeButton className="rounded-full border border-line px-3 py-2 text-sm xl:hidden" />
+            <ThemeButton className="rounded-full border border-line px-3 py-2 text-sm whitespace-nowrap xl:hidden" />
           </div>
 
           <button
@@ -110,7 +120,10 @@ export default function Nav({ initial = '#top' }: { initial?: string }) {
             <a href={facts.resumeHref} target="_blank" rel="noopener" className="border-b border-line py-3 text-lg">
               Resume
             </a>
-            <ThemeButton className="py-3 text-left text-lg" />
+            <ThemeButton className="border-b border-line py-3 text-left text-lg" />
+            <p className="pt-4 text-sm text-soft">
+              Local time <span className="font-medium text-ink">{time}</span>, {date}
+            </p>
           </nav>
         )}
       </header>
