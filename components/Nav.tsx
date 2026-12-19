@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import Magnetic from './Magnetic';
 import { scrollToHash } from '@/lib/smoothScroll';
 import { facts } from '@/content/education';
 
@@ -63,7 +62,6 @@ export default function Nav() {
         ))}
       </nav>
 
-      <Magnetic>
         <a
           href={facts.resumeHref}
           target="_blank"
@@ -73,7 +71,6 @@ export default function Nav() {
         >
           Résumé
         </a>
-      </Magnetic>
 
       <button
         aria-label="Open menu"
