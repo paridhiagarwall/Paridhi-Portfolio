@@ -67,3 +67,36 @@ html.has-custom-cursor a,
 html.has-custom-cursor button {
   cursor: none;
 }
+
+:root {
+  --paper: #e9e4e0;
+  --surface: #f4f1ed;
+  --ink: #1a1817;
+  --soft: #57524e;
+  --line: rgb(26 24 23 / 0.14);
+  --wall: #dad5ce;
+  --glow-a: #efb08c;
+  --glow-b: #b9c4e2;
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
+  --color-wall: var(--wall);
+}
+
+:root[data-theme='dark'] {
+  --paper: #181614;
+  --surface: #24211e;
+  --ink: #f2ede8;
+  --soft: #b0a8a1;
+  --line: rgb(242 237 232 / 0.16);
+  --wall: #2b2724;
+  --glow-a: #5f3524;
+  --glow-b: #2c3550;
+  color-scheme: dark;
+}
