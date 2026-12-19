@@ -67,6 +67,17 @@ export default function StoryTimeline() {
             </svg>
             <RollingYear year={YEARS[active]} />
             <p className="mt-4 text-lg font-medium">{experience[active].dates.replace('—', 'to')}</p>
+            <div className="mt-4 flex items-center gap-4 text-sm text-soft">
+              <span className="tabular-nums">
+                {active + 1} of {experience.length}
+              </span>
+              <span className="h-0.5 w-40 bg-line">
+                <span
+                  className="block h-full origin-left bg-ink transition-transform duration-700"
+                  style={{ transform: `scaleX(${(active + 1) / experience.length})` }}
+                />
+              </span>
+            </div>
           </div>
         </div>
 
