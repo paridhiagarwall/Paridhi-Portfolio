@@ -108,7 +108,15 @@ export const capabilities: CapabilityDimension[] = [
     title: 'Data and Decision Science',
     summary: 'Product analytics, SQL, Power BI, Excel and analytical decision-making.',
     paint: '#59694a',
-    evidence: [],
+    evidence: [
+      {
+        title: 'Dashboards that steer the roadmap',
+        where: 'Geta AI Labs, 2025 to present',
+        text: 'I build Power BI dashboards and define the success metrics behind roadmap decisions.',
+        tags: ['Power BI', 'Success metrics'],
+        visual: { stat: '6+', label: 'Power BI dashboards' },
+      },
+    ],
   },
   {
     id: 'product-execution',
