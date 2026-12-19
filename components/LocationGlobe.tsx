@@ -105,13 +105,13 @@ function DotGlobe() {
         <bufferGeometry>
           <bufferAttribute attach="attributes-position" args={[OCEAN_POSITIONS, 3]} />
         </bufferGeometry>
-        <pointsMaterial color="#c8cdd2" size={0.016} sizeAttenuation transparent opacity={0.22} />
+        <pointsMaterial color="#8b8580" size={0.016} sizeAttenuation transparent opacity={0.45} />
       </points>
       <points>
         <bufferGeometry>
           <bufferAttribute attach="attributes-position" args={[LAND_POSITIONS, 3]} />
         </bufferGeometry>
-        <pointsMaterial color="#c6a477" size={0.028} sizeAttenuation transparent opacity={0.85} />
+        <pointsMaterial color="#a8622f" size={0.03} sizeAttenuation transparent opacity={0.95} />
       </points>
     </group>
   );
@@ -210,7 +210,7 @@ export default function LocationGlobe() {
               fallback={
                 <div
                   className="absolute inset-0 rounded-full"
-                  style={{ background: 'radial-gradient(circle at 50% 50%, rgba(198,164,119,0.15), transparent 65%)' }}
+                  style={{ background: 'radial-gradient(circle at 50% 50%, rgba(168,98,47,0.2), transparent 65%)' }}
                 />
               }
             >
