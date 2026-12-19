@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { facts } from '@/content/education';
 
 const REASONS = ['A PM role', 'AI product consulting', 'A quick conversation'];
+const TIMING = ['This week', 'This month', 'No rush'];
 
 function Choice({
   legend,
@@ -41,9 +42,10 @@ function Choice({
 
 export default function Contact() {
   const [reason, setReason] = useState(REASONS[0]);
+  const [timing, setTiming] = useState(TIMING[0]);
 
-  const subject = encodeURIComponent(`${reason}`);
-  const body = encodeURIComponent(`Hi Paridhi,\n\nI'd like to talk about: ${reason.toLowerCase()}.\n\n`);
+  const subject = encodeURIComponent(`${reason} (${timing.toLowerCase()})`);
+  const body = encodeURIComponent(`Hi Paridhi,\n\nI'd like to talk about: ${reason.toLowerCase()}.\nTiming: ${timing.toLowerCase()}.\n\n`);
 
   return (
     <section id="contact" className="px-6 py-20 md:px-10 md:py-28">
@@ -71,6 +73,7 @@ export default function Contact() {
 
         <div className="space-y-8 rounded-3xl border border-line bg-surface p-7 transition-colors duration-400 md:p-10">
           <Choice legend="What is it about?" options={REASONS} value={reason} onChange={setReason} />
+          <Choice legend="How soon?" options={TIMING} value={timing} onChange={setTiming} />
           <div>
             <a
               href={`mailto:${facts.email}?subject=${subject}&body=${body}`}
