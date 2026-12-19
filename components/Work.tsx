@@ -22,7 +22,8 @@ export default function Work() {
           {items.map((item, i) => (
             <article
               key={item.name}
-              className="grid items-center gap-10 rounded-3xl border border-line bg-surface p-6 shadow-[0_-12px_40px_rgb(0_0_0/.08)] transition-colors duration-400 md:p-12 lg:min-h-[32rem] lg:grid-cols-2"
+              className="grid items-center gap-10 rounded-3xl border border-line bg-surface p-6 shadow-[0_-12px_40px_rgb(0_0_0/.08)] transition-colors duration-400 md:p-12 lg:sticky lg:min-h-[32rem] lg:grid-cols-2"
+              style={{ top: `${6 + i * 1.5}rem` }}
             >
               <div className={i % 2 ? '' : 'lg:order-2'}>
                 <Monitor src={item.image} alt={`${item.name} home screen`} tilt={i % 2 ? 9 : -9} />
