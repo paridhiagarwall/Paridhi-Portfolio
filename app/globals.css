@@ -87,6 +87,8 @@ html.has-custom-cursor button {
   --color-soft: var(--soft);
   --color-line: var(--line);
   --color-wall: var(--wall);
+
+  --font-sans: var(--font-onest), system-ui, sans-serif;
 }
 
 :root[data-theme='dark'] {
