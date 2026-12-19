@@ -3,7 +3,7 @@ import Hero from '@/components/Hero';
 import Work from '@/components/Work';
 import About from '@/components/About';
 import ProductThinkingScene from '@/components/ProductThinkingScene';
-import ProfessionalTimeline from '@/components/ProfessionalTimeline';
+import StoryTimeline from '@/components/StoryTimeline';
 import LocationGlobe from '@/components/LocationGlobe';
 import SkillDoors from '@/components/SkillDoors';
 import EditorialInsights from '@/components/EditorialInsights';
@@ -21,8 +21,8 @@ export default function Home() {
 
         <Work />
 
+        <StoryTimeline />
         <ProductThinkingScene />
-        <ProfessionalTimeline />
         <LocationGlobe />
         <EditorialInsights />
         <ContactScene />
