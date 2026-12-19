@@ -7,7 +7,7 @@ import StoryTimeline from '@/components/StoryTimeline';
 import LocationGlobe from '@/components/LocationGlobe';
 import SkillDoors from '@/components/SkillDoors';
 import EditorialInsights from '@/components/EditorialInsights';
-import ContactScene from '@/components/ContactScene';
+import Contact from '@/components/Contact';
 
 export default function Home() {
   return (
@@ -25,7 +25,7 @@ export default function Home() {
         <ProductThinkingScene />
         <LocationGlobe />
         <EditorialInsights />
-        <ContactScene />
+        <Contact />
       </main>
     </>
   );
