@@ -38,6 +38,13 @@ export const capabilities: CapabilityDimension[] = [
         tags: ['User stories', 'Acceptance criteria'],
         visual: { stat: '100+', label: 'tickets and conversations' },
       },
+      {
+        title: 'Specs that stop rework',
+        where: 'Synoriq, 2022 to 2024',
+        text: 'I wrote the BRDs, product specs, and user stories for lending platforms. Development rework dropped by 60%.',
+        tags: ['BRDs', 'Product specs', 'Lending'],
+        visual: { stat: '60%', label: 'less development rework' },
+      },
     ],
   },
   {
