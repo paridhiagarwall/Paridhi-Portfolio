@@ -19,7 +19,7 @@ export function ThemeButton({ className = '' }: { className?: string }) {
   );
 }
 
-export default function ThemePull() {
+export default function ThemePull({ className = '', ropeClassName = 'h-48' }: { className?: string; ropeClassName?: string }) {
   const [pulls, setPulls] = useState(0);
 
   return (
@@ -31,11 +31,11 @@ export default function ThemePull() {
         setPulls((n) => n + 1);
         toggleTheme();
       }}
-      className="fixed -top-6 right-5 z-[60] hidden w-10 cursor-pointer justify-center xl:flex"
+      className={`w-10 cursor-pointer justify-center ${className}`}
     >
       <span key={pulls} className={`flex flex-col items-center ${pulls ? 'cord-pulled' : ''}`}>
         <span
-          className="h-48 w-[3px] rounded-full"
+          className={`w-[3px] rounded-full ${ropeClassName}`}
           style={{ background: 'repeating-linear-gradient(160deg, #c9b48d 0 3px, #8f7a55 3px 5px)' }}
         />
         <span className="h-2 w-3 rounded-sm bg-[#8a6a35]" />

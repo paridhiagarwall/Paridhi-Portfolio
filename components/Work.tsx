@@ -1,4 +1,5 @@
 import Monitor from './Monitor';
+import StackCard from './StackCard';
 import { mockups } from '@/content/mockups';
 import { projects } from '@/content/projects';
 import { facts } from '@/content/education';
@@ -21,11 +22,7 @@ export default function Work() {
 
         <div className="mt-12 space-y-8">
           {items.map((item, i) => (
-            <article
-              key={item.name}
-              className="grid items-center gap-10 rounded-3xl border border-line bg-surface p-6 shadow-[0_-12px_40px_rgb(0_0_0/.08)] transition-colors duration-400 md:p-12 lg:sticky lg:min-h-[32rem] lg:grid-cols-2"
-              style={{ top: `${6 + i * 1.5}rem` }}
-            >
+            <StackCard key={item.name} index={i}>
               <div className={i % 2 ? '' : 'lg:order-2'}>
                 <Monitor src={item.image} alt={`${item.name} home screen`} tilt={i % 2 ? 9 : -9} />
               </div>
@@ -33,15 +30,15 @@ export default function Work() {
               <div>
                 <h3 className="text-3xl font-semibold tracking-tight md:text-5xl">{item.name}</h3>
                 <p className="mt-2 text-soft">{item.category}</p>
-                <p className="mt-6 max-w-md text-lg leading-relaxed">{item.description}</p>
-                <ul className="mt-6 flex flex-wrap gap-2">
+                <p className="mt-4 max-w-md text-lg md:mt-6 leading-relaxed">{item.description}</p>
+                <ul className="mt-5 flex flex-wrap md:mt-6 gap-2">
                   {item.tags.map((t) => (
                     <li key={t} className="rounded-full border border-line px-3.5 py-1.5 text-sm">
                       {t}
                     </li>
                   ))}
                 </ul>
-                <p className="mt-6 text-sm text-soft">{item.note}</p>
+                <p className="mt-4 text-sm text-soft md:mt-6">{item.note}</p>
                 {item.link && (
                   <a
                     href={item.link}
@@ -53,7 +50,7 @@ export default function Work() {
                   </a>
                 )}
               </div>
-            </article>
+            </StackCard>
           ))}
         </div>
 
