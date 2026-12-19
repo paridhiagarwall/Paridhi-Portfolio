@@ -161,3 +161,9 @@ a:is(:hover, :focus-visible):not([data-open='true']) > * > .door-leaf {
 .marquee:focus-within .animate-marquee {
   animation-play-state: paused;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    overflow-x: auto;
+  }
+}
