@@ -86,6 +86,13 @@ export const capabilities: CapabilityDimension[] = [
         tags: ['Voice AI', 'Multilingual', 'Enterprise'],
         visual: { stat: '5', label: 'languages' },
       },
+      {
+        title: 'MeitY Mitra launch',
+        where: 'LiaPlus AI, 2025',
+        text: 'I contributed to the launch. Citizen query resolution improved by 60%.',
+        tags: ['Public sector', 'Conversational AI'],
+        visual: { stat: '60%', label: 'better query resolution' },
+      },
     ],
   },
   {
