@@ -5,7 +5,7 @@ import About from '@/components/About';
 import ProductThinkingScene from '@/components/ProductThinkingScene';
 import ProfessionalTimeline from '@/components/ProfessionalTimeline';
 import LocationGlobe from '@/components/LocationGlobe';
-import CapabilityNetwork from '@/components/CapabilityNetwork';
+import SkillDoors from '@/components/SkillDoors';
 import ProductLabs from '@/components/ProductLabs';
 import EditorialInsights from '@/components/EditorialInsights';
 import ContactScene from '@/components/ContactScene';
@@ -19,6 +19,8 @@ export default function Home() {
       <main>
         <Hero />
         <About />
+
+        <SkillDoors />
 
         <section id="work" className="border-t border-ivory/10 bg-graphite px-6 pt-24 pb-16 md:px-10">
           <div className="mx-auto max-w-5xl">
@@ -63,7 +65,6 @@ export default function Home() {
         <ProfessionalTimeline />
         <LocationGlobe />
         <ProductLabs />
-        <CapabilityNetwork />
         <EditorialInsights />
         <ContactScene />
       </main>
