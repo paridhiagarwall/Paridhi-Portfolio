@@ -137,7 +137,15 @@ export const capabilities: CapabilityDimension[] = [
     title: 'Product Execution',
     summary: 'Agile, stakeholder alignment, user stories, acceptance criteria, Jira, Confluence, delivery management.',
     paint: '#a5642c',
-    evidence: [],
+    evidence: [
+      {
+        title: 'Wireframe to release',
+        where: 'Geta AI Labs, 2025 to present',
+        text: 'I take features from mockup and wireframe to release, and work with engineering through build and validation.',
+        tags: ['Wireframes', 'Validation', 'Release'],
+        visual: { stat: '15+', label: 'features released' },
+      },
+    ],
   },
   {
     id: 'technical-fluency',
