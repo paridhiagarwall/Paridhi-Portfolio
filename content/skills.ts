@@ -16,6 +16,9 @@ export interface CapabilityDimension {
   evidence: SkillEvidence[];
 }
 
+const SIGNALPROMPT = { image: '/images/work/signalprompt.png', alt: 'SignalPrompt home screen' };
+const SIGNALPROMPT_LINK = { href: 'https://signal-prompt.vercel.app/', label: 'View live product' };
+
 export const capabilities: CapabilityDimension[] = [
   {
     id: 'product-strategy',
@@ -44,6 +47,14 @@ export const capabilities: CapabilityDimension[] = [
         text: 'I wrote the BRDs, product specs, and user stories for lending platforms. Development rework dropped by 60%.',
         tags: ['BRDs', 'Product specs', 'Lending'],
         visual: { stat: '60%', label: 'less development rework' },
+      },
+      {
+        title: 'Deciding what free means',
+        where: 'SignalPrompt, my own product',
+        text: 'Free users get 3 source attachments per prompt and 6 of 15 categories. The server enforces both, because each one costs real AI spend. Users who bring their own API key are never rationed.',
+        tags: ['Pricing', 'Plan limits', 'Trade-offs'],
+        visual: SIGNALPROMPT,
+        link: SIGNALPROMPT_LINK,
       },
     ],
   },
