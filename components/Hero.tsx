@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { facts } from '@/content/education';
 import FlipPad from './FlipPad';
 
 export default function Hero() {
@@ -45,6 +46,11 @@ export default function Hero() {
             className="w-full max-w-[26rem] grayscale lg:absolute lg:-right-8 lg:bottom-0 lg:w-[116%] lg:max-w-none"
           />
         </div>
+      </div>
+      <div className="relative mx-auto flex max-w-6xl flex-wrap justify-between gap-x-8 gap-y-1 py-4 text-sm text-soft">
+        <p>Open to PM roles</p>
+        <p>{facts.basedIn}, remote, or relocating</p>
+        <p>4.5+ years in product</p>
       </div>
     </section>
   );
