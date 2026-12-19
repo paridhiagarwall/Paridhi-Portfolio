@@ -21,12 +21,13 @@ function Page({ index, className = '' }: { index: number; className?: string }) 
 
 export default function FlipPad() {
   const [turn, setTurn] = useState(0);
+  const [paused, setPaused] = useState(false);
 
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (paused || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const id = setInterval(() => setTurn((t) => t + 1), 2800);
     return () => clearInterval(id);
-  }, []);
+  }, [paused]);
 
   const current = turn % ROLES.length;
 
@@ -35,6 +36,10 @@ export default function FlipPad() {
       type="button"
       aria-label="Flip to the next role"
       onClick={() => setTurn((t) => t + 1)}
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={() => setPaused(false)}
       className="relative block h-28 w-full max-w-[36rem] -rotate-[1.5deg] cursor-pointer text-left md:h-36"
       style={{ perspective: '1100px' }}
     >
