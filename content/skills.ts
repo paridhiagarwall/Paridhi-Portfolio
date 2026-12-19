@@ -116,6 +116,13 @@ export const capabilities: CapabilityDimension[] = [
         tags: ['Power BI', 'Success metrics'],
         visual: { stat: '6+', label: 'Power BI dashboards' },
       },
+      {
+        title: 'Feedback that moved NPS',
+        where: 'LiaPlus AI, 2024 to 2025',
+        text: 'I ran user surveys and interviews and fed the answers back into the product. NPS rose 58% within 45 days.',
+        tags: ['Surveys', 'Interviews', 'NPS'],
+        visual: { stat: '58%', label: 'NPS lift in 45 days' },
+      },
     ],
   },
   {
