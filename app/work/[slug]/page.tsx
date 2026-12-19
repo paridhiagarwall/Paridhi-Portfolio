@@ -22,8 +22,6 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
   const project = getProject(slug);
   if (!project) notFound();
 
-  const index = projects.findIndex((p) => p.slug === slug);
-  const next = projects[(index + 1) % projects.length];
 
   return (
     <main className="mx-auto min-h-screen max-w-3xl px-6 py-24 md:px-10">
@@ -73,13 +71,6 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
             </section>
           );
         })}
-      </div>
-
-      <div className="mt-24 border-t border-ivory/10 pt-10">
-        <p className="font-mono text-xs uppercase tracking-wider text-muted">Next</p>
-        <Link href={`/work/${next.slug}`} className="mt-2 block font-grotesk text-3xl font-semibold text-ivory hover:text-champagne">
-          {next.name} &rarr;
-        </Link>
       </div>
     </main>
   );
