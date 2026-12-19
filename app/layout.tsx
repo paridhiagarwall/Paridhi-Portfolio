@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Space_Grotesk, Cormorant_Garamond, IBM_Plex_Mono } from 'next/font/google';
+import { Onest, Space_Grotesk, Cormorant_Garamond, IBM_Plex_Mono } from 'next/font/google';
 import './globals.css';
 import MotionProvider from '@/components/MotionProvider';
 import CustomCursor from '@/components/CustomCursor';
@@ -19,6 +19,8 @@ const personJsonLd = {
   address: { '@type': 'PostalAddress', addressLocality: facts.basedIn },
   sameAs: [facts.linkedin, facts.github],
 };
+
+const onest = Onest({ variable: '--font-onest', subsets: ['latin'] });
 
 const spaceGrotesk = Space_Grotesk({
   variable: '--font-space-grotesk',
@@ -65,7 +67,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${spaceGrotesk.variable} ${cormorant.variable} ${plexMono.variable}`}>
+    <html lang="en" className={`${onest.variable} ${spaceGrotesk.variable} ${cormorant.variable} ${plexMono.variable}`}>
       <body className="bg-obsidian text-ivory">
         <script
           type="application/ld+json"
