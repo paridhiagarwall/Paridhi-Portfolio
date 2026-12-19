@@ -19,12 +19,12 @@ export default function OpengraphImage() {
         }}
       >
         <div style={{ display: 'flex', fontSize: 28, color: '#57524e' }}>
-          Product Strategy / AI / Innovation
+          Product Manager at Geta AI Labs
         </div>
         <div style={{ display: 'flex', flexDirection: 'column' }}>
           <div style={{ display: 'flex', fontSize: 92, fontWeight: 700, color: '#1a1817' }}>Paridhi Agarwal</div>
           <div style={{ display: 'flex', fontSize: 40, color: '#57524e', marginTop: 12 }}>
-            Beyond the obvious. Into what&rsquo;s possible.
+            I scope, prototype, and ship AI agents.
           </div>
         </div>
       </div>
