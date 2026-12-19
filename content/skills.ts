@@ -23,7 +23,15 @@ export const capabilities: CapabilityDimension[] = [
     summary:
       'Product discovery, prioritization, competitive research, roadmap planning, MVP definition, PRDs and BRDs.',
     paint: '#24405c',
-    evidence: [],
+    evidence: [
+      {
+        title: 'Discovery before delivery',
+        where: 'Geta AI Labs, 2025 to present',
+        text: 'I lead requirements discovery across teams for 10+ AI features. Clearer scope made delivery 20% more predictable.',
+        tags: ['Discovery', 'Requirements', 'Roadmap'],
+        visual: { stat: '20%', label: 'more predictable delivery' },
+      },
+    ],
   },
   {
     id: 'artificial-intelligence',
