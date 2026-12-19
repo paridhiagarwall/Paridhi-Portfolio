@@ -93,6 +93,14 @@ export const capabilities: CapabilityDimension[] = [
         tags: ['Public sector', 'Conversational AI'],
         visual: { stat: '60%', label: 'better query resolution' },
       },
+      {
+        title: 'Converse.ai',
+        where: 'Design mockup, not a built product',
+        text: 'A mockup of a platform for deploying and managing support agents across WhatsApp and other messaging channels.',
+        tags: ['Mockup', 'AI agents'],
+        visual: { image: '/images/work/converse.png', alt: 'Converse.ai mockup sign-in screen' },
+        link: { href: 'https://converseai-vercelapp.vercel.app/', label: 'View mockup' },
+      },
     ],
   },
   {
