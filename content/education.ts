@@ -8,7 +8,7 @@ export const education: EducationEntry[] = [{ credential: 'MBA', institution: 'U
 export const facts = {
   experience: '4.5+ years in product',
   basedIn: 'Pune, India',
-  resumeHref: '/Paridhi_Agarwal_PM.pdf',
+  resumeHref: '/Paridhi_Agarwal_Resume.pdf',
   email: 'paridhi.pm.agarwal@gmail.com',
   phone: '+91 8875137569',
   linkedin: 'https://linkedin.com/in/paridhiagarwall',
