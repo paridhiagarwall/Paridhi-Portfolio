@@ -1,7 +1,26 @@
+'use client';
+
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { useState, type MouseEvent } from 'react';
 import { capabilities } from '@/content/skills';
 
+const WALK_MS = 1050;
+
 export default function SkillDoors() {
+  const router = useRouter();
+  const [walk, setWalk] = useState<{ id: string; x: number; y: number } | null>(null);
+
+  function enter(e: MouseEvent<HTMLAnchorElement>, id: string) {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    e.preventDefault();
+    if (walk) return;
+    const box = e.currentTarget.getBoundingClientRect();
+    setWalk({ id, x: box.left + box.width * 0.6, y: box.top + box.height * 0.6 });
+    setTimeout(() => router.push(`/skills/${id}`), WALK_MS);
+  }
+
   return (
     <section id="skills" className="bg-wall pt-20 transition-colors duration-400 md:pt-28">
       <div className="mx-auto max-w-6xl px-6 md:px-10 xl:px-0">
@@ -15,6 +34,8 @@ export default function SkillDoors() {
             <li key={c.id}>
               <Link
                 href={`/skills/${c.id}`}
+                data-open={walk?.id === c.id}
+                onClick={(e) => enter(e, c.id)}
                 className="flex w-36 flex-col lg:w-44"
               >
                 <span className="mb-3 flex h-12 items-end justify-center text-center leading-tight font-semibold">
@@ -46,6 +67,14 @@ export default function SkillDoors() {
         </ul>
       </div>
       <div className="h-2.5 bg-[#f7f4ef]" />
+
+      {walk && (
+        <div
+          aria-hidden
+          className="walk-through fixed inset-0 z-[70] bg-paper"
+          style={{ '--x': `${walk.x}px`, '--y': `${walk.y}px` } as React.CSSProperties}
+        />
+      )}
     </section>
   );
 }
