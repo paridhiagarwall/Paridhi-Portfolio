@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import { Onest, Space_Grotesk, Cormorant_Garamond, IBM_Plex_Mono } from 'next/font/google';
 import './globals.css';
 import MotionProvider from '@/components/MotionProvider';
-import CustomCursor from '@/components/CustomCursor';
 import { facts } from '@/content/education';
 
 const SITE_URL = 'https://paridhi-agarwal.vercel.app';
@@ -78,7 +77,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
         <MotionProvider>
-          <CustomCursor />
           {children}
         </MotionProvider>
       </body>
