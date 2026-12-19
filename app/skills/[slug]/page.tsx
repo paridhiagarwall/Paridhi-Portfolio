@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import Monitor from '@/components/Monitor';
 import Nav from '@/components/Nav';
@@ -16,6 +17,7 @@ export default async function SkillPage({ params }: Props) {
   const index = capabilities.findIndex((c) => c.id === slug);
   if (index < 0) notFound();
   const skill = capabilities[index];
+  const next = capabilities[(index + 1) % capabilities.length];
 
   return (
     <>
@@ -75,6 +77,14 @@ export default async function SkillPage({ params }: Props) {
               </article>
             ))}
           </div>
+
+          <Link
+            href={`/skills/${next.id}`}
+            className="mt-20 block border-t border-line pt-8 text-3xl font-semibold tracking-tight hover:underline md:text-5xl"
+          >
+            <span className="mb-2 block text-lg font-normal tracking-normal text-soft">Next door</span>
+            {next.title}
+          </Link>
         </div>
       </main>
     </>
