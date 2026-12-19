@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import FlipPad from './FlipPad';
 
 export default function Hero() {
@@ -33,6 +34,17 @@ export default function Hero() {
           </div>
         </div>
 
+        <div className="relative flex items-end justify-center lg:justify-end">
+          <Image
+            src="/images/paridhi-cutout.png"
+            alt="Paridhi Agarwal, smiling, in glasses and a blazer"
+            width={800}
+            height={800}
+            priority
+            sizes="(min-width: 1024px) 620px, 90vw"
+            className="w-full max-w-[26rem] grayscale lg:absolute lg:-right-8 lg:bottom-0 lg:w-[116%] lg:max-w-none"
+          />
+        </div>
       </div>
     </section>
   );
