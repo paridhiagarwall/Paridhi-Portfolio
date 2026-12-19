@@ -220,8 +220,6 @@ export default function LocationGlobe() {
                 dpr={[1, 2]}
                 gl={{ antialias: true, alpha: true }}
               >
-                <ambientLight intensity={0.6} />
-                <pointLight position={[3, 2, 4]} intensity={0.8} color="#c6a477" />
                 <DotGlobe />
               </Canvas>
             </WebGLFallback>
