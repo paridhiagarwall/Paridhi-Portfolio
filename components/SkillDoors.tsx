@@ -28,10 +28,10 @@ export default function SkillDoors() {
         <p className="mt-4 text-lg text-soft">Five things I do. Open one to see the work behind it.</p>
       </div>
 
-      <div className="overflow-x-auto">
+      <div className="snap-x scroll-px-6 overflow-x-auto">
         <ul className="mx-auto flex w-max gap-6 px-6 pt-12 md:px-10 lg:w-full lg:max-w-6xl lg:justify-between xl:px-0">
           {capabilities.map((c) => (
-            <li key={c.id}>
+            <li key={c.id} className="snap-start">
               <Link
                 href={`/skills/${c.id}`}
                 data-open={walk?.id === c.id}

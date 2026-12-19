@@ -7,7 +7,7 @@ const YEARS = experience.map((job) => job.dates.match(/\d{4}/)![0]);
 
 function RollingYear({ year }: { year: string }) {
   return (
-    <span className="flex overflow-hidden text-[10.5rem] leading-none font-bold tracking-tighter tabular-nums" aria-hidden>
+    <span className="flex overflow-hidden text-7xl leading-none lg:text-[10.5rem] font-bold tracking-tighter tabular-nums" aria-hidden>
       {[...year].map((digit, i) => (
         <span key={i} className="h-[1em] overflow-hidden">
           <span
@@ -52,22 +52,22 @@ export default function StoryTimeline() {
           'radial-gradient(38rem 30rem at 0% 12%, color-mix(in srgb, var(--glow-a) 55%, transparent), transparent), radial-gradient(40rem 34rem at 100% 88%, color-mix(in srgb, var(--glow-b) 60%, transparent), transparent)',
       }}
     >
-      <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-2 lg:gap-16">
-        <div className="lg:sticky lg:top-32 lg:self-start">
+      <div className="mx-auto flex max-w-6xl flex-col gap-8 lg:grid lg:grid-cols-2 lg:gap-16">
+        <div className="contents lg:sticky lg:top-32 lg:block lg:self-start">
           <h2 className="text-4xl font-semibold tracking-tight md:text-6xl">Let&rsquo;s rewind.</h2>
-          <div className="relative mt-6 hidden lg:block">
+          <div className="sticky top-16 z-10 -mx-6 overflow-hidden border-b border-line bg-surface px-6 py-4 transition-colors duration-400 md:-mx-10 md:px-10 lg:relative lg:top-auto lg:mx-0 lg:mt-6 lg:overflow-visible lg:border-0 lg:bg-transparent lg:p-0">
             <svg
               viewBox="0 0 400 400"
               aria-hidden
-              className="absolute -top-28 -left-10 w-[30rem] text-ink opacity-25 transition-transform duration-1000 ease-out"
+              className="absolute -top-8 -right-16 w-60 lg:-top-28 lg:right-auto lg:-left-10 lg:w-[30rem] text-ink opacity-25 transition-transform duration-1000 ease-out"
               style={{ transform: `rotate(${active * -40}deg)` }}
             >
               <circle cx="200" cy="200" r="192" fill="none" stroke="currentColor" strokeWidth="5" strokeDasharray="1 9.05" />
               <circle cx="200" cy="200" r="150" fill="none" stroke="currentColor" strokeWidth="9" strokeDasharray="1 38.27" />
             </svg>
             <RollingYear year={YEARS[active]} />
-            <p className="mt-4 text-lg font-medium">{experience[active].dates.replace('—', 'to')}</p>
-            <div className="mt-4 flex items-center gap-4 text-sm text-soft">
+            <p className="mt-2 font-medium lg:mt-4 lg:text-lg">{experience[active].dates.replace('—', 'to')}</p>
+            <div className="mt-2 flex items-center gap-4 text-sm lg:mt-4 text-soft">
               <span className="tabular-nums">
                 {active + 1} of {experience.length}
               </span>
