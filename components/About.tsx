@@ -1,3 +1,5 @@
+import { awards } from '@/content/awards';
+
 const METRICS = [
   { value: '4.5+', label: 'years in product' },
   { value: '15+', label: 'AI features shipped' },
@@ -25,6 +27,15 @@ export default function About() {
                 </div>
               ))}
             </dl>
+            <h3 className="mt-8 font-semibold">Awards and recognition</h3>
+            <ul className="mt-3 space-y-3 text-sm">
+              {awards.map((a) => (
+                <li key={a.title}>
+                  {a.title}
+                  <span className="block text-soft">{a.note}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </div>
