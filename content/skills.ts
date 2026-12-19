@@ -159,6 +159,13 @@ export const capabilities: CapabilityDimension[] = [
         tags: ['LMS', 'LOS', 'Enterprise'],
         visual: { stat: '5+', label: 'enterprise clients' },
       },
+      {
+        title: 'Clients who stayed happy',
+        where: 'Synoriq, 2022 to 2024',
+        text: 'I held client satisfaction at 92% or higher across clients.',
+        tags: ['CSAT', 'Client management'],
+        visual: { stat: '92%+', label: 'client CSAT' },
+      },
     ],
   },
   {
