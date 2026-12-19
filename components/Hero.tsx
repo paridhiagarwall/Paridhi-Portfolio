@@ -1,3 +1,5 @@
+import FlipPad from './FlipPad';
+
 export default function Hero() {
   return (
     <section id="top" className="relative overflow-hidden px-6 pt-16 md:px-10">
@@ -11,9 +13,12 @@ export default function Hero() {
           <h1 className="text-[clamp(2.6rem,11vw,5rem)] leading-[1.05] font-semibold tracking-tight lg:text-[clamp(3.4rem,5.6vw,5rem)]">
             Hi, I&rsquo;m Paridhi.
             <span className="block text-soft">
-              I am a Product Manager.
+              I am a<span className="sr-only"> Product Manager.</span>
             </span>
           </h1>
+          <div className="mt-8">
+            <FlipPad />
+          </div>
           <p className="mt-10 max-w-lg text-lg leading-relaxed text-soft">
             I scope, prototype, and ship Web, WhatsApp, and Voice AI agents at Geta AI Labs. Prototyping time is down
             40%.
