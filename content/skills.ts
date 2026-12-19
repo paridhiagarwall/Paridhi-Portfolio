@@ -63,7 +63,16 @@ export const capabilities: CapabilityDimension[] = [
     title: 'Artificial Intelligence',
     summary: 'Conversational AI, AI agents, LLM-based solutions, prompt engineering and intelligent automation.',
     paint: '#6d2f38',
-    evidence: [],
+    evidence: [
+      {
+        title: 'SignalPrompt',
+        where: 'My own product, live',
+        text: 'Voice notes, transcripts, screenshots, and rough ideas go in. A prompt matched to the AI model you will run it on comes out.',
+        tags: ['Prompt engineering', 'LLMs', 'SaaS'],
+        visual: SIGNALPROMPT,
+        link: SIGNALPROMPT_LINK,
+      },
+    ],
   },
   {
     id: 'data-decision-science',
