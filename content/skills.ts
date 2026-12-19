@@ -16,6 +16,9 @@ export interface CapabilityDimension {
   evidence: SkillEvidence[];
 }
 
+const SIGNALPROMPT = { image: '/images/work/signalprompt.png', alt: 'SignalPrompt home screen' };
+const SIGNALPROMPT_LINK = { href: 'https://signal-prompt.vercel.app/', label: 'View live product' };
+
 export const capabilities: CapabilityDimension[] = [
   {
     id: 'product-strategy',
@@ -23,7 +26,37 @@ export const capabilities: CapabilityDimension[] = [
     summary:
       'Product discovery, prioritization, competitive research, roadmap planning, MVP definition, PRDs and BRDs.',
     paint: '#24405c',
-    evidence: [],
+    evidence: [
+      {
+        title: 'Discovery before delivery',
+        where: 'Geta AI Labs, 2025 to present',
+        text: 'I lead requirements discovery across teams for 10+ AI features. Clearer scope made delivery 20% more predictable.',
+        tags: ['Discovery', 'Requirements', 'Roadmap'],
+        visual: { stat: '20%', label: 'more predictable delivery' },
+      },
+      {
+        title: 'Tickets into user stories',
+        where: 'LiaPlus AI, 2024 to 2025',
+        text: 'I read 100+ support tickets and customer conversations and turned them into user stories with acceptance criteria.',
+        tags: ['User stories', 'Acceptance criteria'],
+        visual: { stat: '100+', label: 'tickets and conversations' },
+      },
+      {
+        title: 'Specs that stop rework',
+        where: 'Synoriq, 2022 to 2024',
+        text: 'I wrote the BRDs, product specs, and user stories for lending platforms. Development rework dropped by 60%.',
+        tags: ['BRDs', 'Product specs', 'Lending'],
+        visual: { stat: '60%', label: 'less development rework' },
+      },
+      {
+        title: 'Deciding what free means',
+        where: 'SignalPrompt, my own product',
+        text: 'Free users get 3 source attachments per prompt and 6 of 15 categories. The server enforces both, because each one costs real AI spend. Users who bring their own API key are never rationed.',
+        tags: ['Pricing', 'Plan limits', 'Trade-offs'],
+        visual: SIGNALPROMPT,
+        link: SIGNALPROMPT_LINK,
+      },
+    ],
   },
   {
     id: 'artificial-intelligence',
