@@ -137,7 +137,36 @@ export const capabilities: CapabilityDimension[] = [
     title: 'Product Execution',
     summary: 'Agile, stakeholder alignment, user stories, acceptance criteria, Jira, Confluence, delivery management.',
     paint: '#a5642c',
-    evidence: [],
+    evidence: [
+      {
+        title: 'Wireframe to release',
+        where: 'Geta AI Labs, 2025 to present',
+        text: 'I take features from mockup and wireframe to release, and work with engineering through build and validation.',
+        tags: ['Wireframes', 'Validation', 'Release'],
+        visual: { stat: '15+', label: 'features released' },
+      },
+      {
+        title: 'Leading the team',
+        where: 'Geta AI Labs, 2025 to present',
+        text: 'I lead a team of seven and own sprint scope and module delivery.',
+        tags: ['Sprint planning', 'Module ownership'],
+        visual: { stat: '7', label: 'people on the team' },
+      },
+      {
+        title: 'Lending platforms, on time',
+        where: 'Synoriq, 2022 to 2024',
+        text: 'I managed LMS and LOS implementation for enterprise clients and won the On-time LMS Delivery Award in 2023.',
+        tags: ['LMS', 'LOS', 'Enterprise'],
+        visual: { stat: '5+', label: 'enterprise clients' },
+      },
+      {
+        title: 'Clients who stayed happy',
+        where: 'Synoriq, 2022 to 2024',
+        text: 'I held client satisfaction at 92% or higher across clients.',
+        tags: ['CSAT', 'Client management'],
+        visual: { stat: '92%+', label: 'client CSAT' },
+      },
+    ],
   },
   {
     id: 'technical-fluency',
