@@ -14,7 +14,7 @@ function toggleTheme() {
 export function ThemeButton({ className = '' }: { className?: string }) {
   return (
     <button type="button" onClick={toggleTheme} className={className}>
-      Switch light or dark
+      Light / dark
     </button>
   );
 }
