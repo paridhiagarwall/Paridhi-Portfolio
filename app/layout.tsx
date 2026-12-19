@@ -41,6 +41,9 @@ const plexMono = IBM_Plex_Mono({
   weight: ['400', '500'],
 });
 
+// Runs before first paint so a saved dark theme never flashes light.
+const themeScript = `try{if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}`;
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
@@ -67,8 +70,9 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${onest.variable} ${spaceGrotesk.variable} ${cormorant.variable} ${plexMono.variable}`}>
+    <html lang="en" className={`${onest.variable} ${spaceGrotesk.variable} ${cormorant.variable} ${plexMono.variable}`} suppressHydrationWarning>
       <body className="bg-obsidian text-ivory">
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
