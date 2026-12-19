@@ -79,6 +79,13 @@ export const capabilities: CapabilityDimension[] = [
         tags: ['Web', 'WhatsApp', 'Voice agents'],
         visual: { stat: '6+', label: 'AI product modules' },
       },
+      {
+        title: 'Voice AI in five languages',
+        where: 'LiaPlus AI, 2024 to 2025',
+        text: 'I owned the product vision and roadmap for a multilingual voice product built for enterprise clients.',
+        tags: ['Voice AI', 'Multilingual', 'Enterprise'],
+        visual: { stat: '5', label: 'languages' },
+      },
     ],
   },
   {
