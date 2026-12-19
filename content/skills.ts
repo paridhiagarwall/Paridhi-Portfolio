@@ -72,6 +72,13 @@ export const capabilities: CapabilityDimension[] = [
         visual: SIGNALPROMPT,
         link: SIGNALPROMPT_LINK,
       },
+      {
+        title: 'Agents on every channel',
+        where: 'Geta AI Labs, 2025 to present',
+        text: 'I own PRDs, sprint scope, and delivery for AI modules across Web, WhatsApp, Voice Agents, and automation.',
+        tags: ['Web', 'WhatsApp', 'Voice agents'],
+        visual: { stat: '6+', label: 'AI product modules' },
+      },
     ],
   },
   {
