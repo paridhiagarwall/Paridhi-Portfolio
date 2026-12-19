@@ -156,3 +156,14 @@ a:is(:hover, :focus-visible):not([data-open='true']) > * > .door-leaf {
 .walk-through {
   animation: walk-through 0.6s 0.45s cubic-bezier(0.6, 0, 0.3, 1) both;
 }
+
+.marquee:hover .animate-marquee,
+.marquee:focus-within .animate-marquee {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    overflow-x: auto;
+  }
+}
