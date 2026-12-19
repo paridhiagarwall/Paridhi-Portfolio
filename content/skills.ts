@@ -182,6 +182,13 @@ export const capabilities: CapabilityDimension[] = [
         visual: SIGNALPROMPT,
         link: SIGNALPROMPT_LINK,
       },
+      {
+        title: 'Requirements into interfaces',
+        where: 'Geta AI Labs, 2025 to present',
+        text: 'I use Claude Code, Codex, and other AI coding tools to turn requirements into working interfaces.',
+        tags: ['Claude Code', 'Codex'],
+        visual: { stat: '40%', label: 'less prototyping time' },
+      },
     ],
   },
 ];
