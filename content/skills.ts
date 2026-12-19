@@ -31,6 +31,13 @@ export const capabilities: CapabilityDimension[] = [
         tags: ['Discovery', 'Requirements', 'Roadmap'],
         visual: { stat: '20%', label: 'more predictable delivery' },
       },
+      {
+        title: 'Tickets into user stories',
+        where: 'LiaPlus AI, 2024 to 2025',
+        text: 'I read 100+ support tickets and customer conversations and turned them into user stories with acceptance criteria.',
+        tags: ['User stories', 'Acceptance criteria'],
+        visual: { stat: '100+', label: 'tickets and conversations' },
+      },
     ],
   },
   {
