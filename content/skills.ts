@@ -173,6 +173,15 @@ export const capabilities: CapabilityDimension[] = [
     title: 'Technical Fluency',
     summary: 'APIs, integrations, Postman, GitHub, Playwright, Claude Code and rapid prototyping.',
     paint: '#4b4a63',
-    evidence: [],
+    evidence: [
+      {
+        title: 'SignalPrompt, built alone',
+        where: 'My own product, live',
+        text: 'Product decisions, frontend, backend, billing, and the quota model are all mine. Monthly and annual plans renew through Razorpay Subscriptions.',
+        tags: ['Next.js', 'TypeScript', 'Razorpay'],
+        visual: SIGNALPROMPT,
+        link: SIGNALPROMPT_LINK,
+      },
+    ],
   },
 ];
