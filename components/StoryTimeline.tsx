@@ -56,6 +56,15 @@ export default function StoryTimeline() {
         <div className="lg:sticky lg:top-32 lg:self-start">
           <h2 className="text-4xl font-semibold tracking-tight md:text-6xl">Let&rsquo;s rewind.</h2>
           <div className="relative mt-6 hidden lg:block">
+            <svg
+              viewBox="0 0 400 400"
+              aria-hidden
+              className="absolute -top-28 -left-10 w-[30rem] text-ink opacity-25 transition-transform duration-1000 ease-out"
+              style={{ transform: `rotate(${active * -40}deg)` }}
+            >
+              <circle cx="200" cy="200" r="192" fill="none" stroke="currentColor" strokeWidth="5" strokeDasharray="1 9.05" />
+              <circle cx="200" cy="200" r="150" fill="none" stroke="currentColor" strokeWidth="9" strokeDasharray="1 38.27" />
+            </svg>
             <RollingYear year={YEARS[active]} />
             <p className="mt-4 text-lg font-medium">{experience[active].dates.replace('—', 'to')}</p>
           </div>
