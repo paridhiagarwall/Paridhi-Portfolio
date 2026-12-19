@@ -1,9 +1,9 @@
 import { awards } from '@/content/awards';
 
 const METRICS = [
-  { value: '4.5+', label: 'years in product' },
-  { value: '15+', label: 'AI features shipped' },
-  { value: '92%+', label: 'client CSAT' },
+  { value: '4.5', label: 'years in product' },
+  { value: '15+', label: 'features shipped at Geta.ai Labs' },
+  { value: '92%+', label: 'client CSAT at Synoriq' },
 ];
 
 export default function About() {
@@ -13,10 +13,10 @@ export default function About() {
         <h2 className="text-4xl font-semibold tracking-tight md:text-6xl">How I work.</h2>
         <div className="mt-10 grid gap-12 lg:grid-cols-[1.5fr_1fr] lg:gap-20">
           <p className="text-xl leading-relaxed md:text-2xl md:leading-relaxed">
-            I&rsquo;m a Product Manager with 4.5+ years across AI, SaaS, and enterprise lending. At Geta AI Labs, I
-            lead a team of seven and use Claude Code, Codex, and n8n to turn rough specs into working prototypes
-            before engineering touches a sprint. That cut feature turnaround by 58%. Before this, I built
-            multilingual voice AI at LiaPlus AI and enterprise lending platforms at Synoriq.
+            I&rsquo;m a Product Manager with 4.5 years across AI, SaaS, and lending. At Geta.ai Labs, I lead a team
+            of seven and prototype features in Claude Code before engineering handoff, which cuts iteration time.
+            Before this, I owned the roadmap for a five-language voice AI product at LiaPlus AI and deployed lending
+            platforms for NBFC clients at Synoriq.
           </p>
           <div>
             <dl className="divide-y divide-line border-y border-line">
