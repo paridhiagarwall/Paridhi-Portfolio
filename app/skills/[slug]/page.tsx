@@ -52,7 +52,11 @@ export default async function SkillPage({ params }: Props) {
                         backgroundImage: 'linear-gradient(140deg, rgb(255 255 255 / .12), transparent 45%, rgb(0 0 0 / .25))',
                       }}
                     >
-                      <span className="text-8xl leading-none font-bold tracking-tighter md:text-9xl">
+                      <span
+                        className={`leading-none font-bold tracking-tighter ${
+                          item.visual.stat.length > 5 ? 'text-5xl md:text-7xl' : 'text-8xl md:text-9xl'
+                        }`}
+                      >
                         {item.visual.stat}
                       </span>
                       <span className="mt-4 text-lg">{item.visual.label}</span>
