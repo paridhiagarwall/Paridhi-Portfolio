@@ -1,73 +1,5 @@
 @import 'tailwindcss';
 
-@theme {
-  --color-obsidian: #050505;
-  --color-graphite: #181818;
-  --color-champagne: #c6a477;
-  --color-chrome: #c8cdd2;
-  --color-ivory: #f3f0e9;
-  --color-muted: #858585;
-
-  --font-grotesk: var(--font-space-grotesk), 'Space Grotesk', sans-serif;
-  --font-serif: var(--font-cormorant), 'Cormorant Garamond', serif;
-  --font-mono: var(--font-plex-mono), 'IBM Plex Mono', monospace;
-
-  --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
-
-  --animate-marquee: marquee 28s linear infinite;
-}
-
-@keyframes marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-section[id] {
-  scroll-margin-top: 6rem;
-}
-
-* {
-  box-sizing: border-box;
-}
-
-html {
-  background: var(--color-obsidian);
-}
-
-body {
-  background: var(--color-obsidian);
-  color: var(--color-ivory);
-  font-family: var(--font-grotesk);
-  -webkit-font-smoothing: antialiased;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
-    scroll-behavior: auto !important;
-  }
-}
-
-a:focus-visible,
-button:focus-visible {
-  outline: 2px solid var(--color-champagne);
-  outline-offset: 2px;
-}
-
-html.has-custom-cursor,
-html.has-custom-cursor a,
-html.has-custom-cursor button {
-  cursor: none;
-}
-
 :root {
   --paper: #e9e4e0;
   --surface: #f4f1ed;
@@ -78,17 +10,6 @@ html.has-custom-cursor button {
   --glow-a: #efb08c;
   --glow-b: #b9c4e2;
   color-scheme: light;
-}
-
-@theme inline {
-  --color-paper: var(--paper);
-  --color-surface: var(--surface);
-  --color-ink: var(--ink);
-  --color-soft: var(--soft);
-  --color-line: var(--line);
-  --color-wall: var(--wall);
-
-  --font-sans: var(--font-onest), system-ui, sans-serif;
 }
 
 :root[data-theme='dark'] {
@@ -103,17 +24,23 @@ html.has-custom-cursor button {
   color-scheme: dark;
 }
 
-@keyframes cord-pull {
-  40% {
-    transform: translateY(18px);
-  }
-  70% {
-    transform: translateY(-5px);
-  }
+@theme inline {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
+  --color-wall: var(--wall);
+
+  --font-sans: var(--font-onest), system-ui, sans-serif;
+
+  --animate-marquee: marquee 28s linear infinite;
 }
 
-.cord-pulled {
-  animation: cord-pull 0.5s ease-out;
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 @keyframes page-flip {
@@ -125,10 +52,44 @@ html.has-custom-cursor button {
   }
 }
 
+@keyframes cord-pull {
+  40% {
+    transform: translateY(18px);
+  }
+  70% {
+    transform: translateY(-5px);
+  }
+}
+
+section[id] {
+  scroll-margin-top: 5rem;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  transition:
+    background-color 0.4s,
+    color 0.4s;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible + span {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
 .flip-page {
   transform-origin: top;
   backface-visibility: hidden;
   animation: page-flip 0.65s cubic-bezier(0.5, 0, 0.3, 1) forwards;
+}
+
+.cord-pulled {
+  animation: cord-pull 0.5s ease-out;
 }
 
 .door-leaf {
@@ -163,6 +124,15 @@ a:is(:hover, :focus-visible):not([data-open='true']) > * > .door-leaf {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
   .marquee {
     overflow-x: auto;
   }
