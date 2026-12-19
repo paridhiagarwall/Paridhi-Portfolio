@@ -87,6 +87,12 @@ export default async function SkillPage({ params }: Props) {
           </Link>
         </div>
       </main>
+      <Link
+        href="/#skills"
+        className="fixed bottom-5 left-5 z-40 rounded-full border border-line bg-surface px-5 py-2.5 font-medium shadow-lg"
+      >
+        Back to the doors
+      </Link>
     </>
   );
 }
