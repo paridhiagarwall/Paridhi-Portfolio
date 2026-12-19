@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import Monitor from '@/components/Monitor';
@@ -10,6 +11,12 @@ export const dynamicParams = false;
 
 export function generateStaticParams() {
   return capabilities.map((c) => ({ slug: c.id }));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const skill = capabilities.find((c) => c.id === slug);
+  return skill ? { title: skill.title, description: skill.summary } : {};
 }
 
 export default async function SkillPage({ params }: Props) {
