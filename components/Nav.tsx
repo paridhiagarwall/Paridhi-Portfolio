@@ -84,7 +84,7 @@ export default function Nav({ initial = '#top' }: { initial?: string }) {
               rel="noopener"
               className="rounded-full bg-ink px-5 py-2 text-sm font-medium text-paper"
             >
-              Résumé
+              Resume
             </a>
             <ThemeButton className="rounded-full border border-line px-3 py-2 text-sm xl:hidden" />
           </div>
@@ -108,7 +108,7 @@ export default function Nav({ initial = '#top' }: { initial?: string }) {
               </Link>
             ))}
             <a href={facts.resumeHref} target="_blank" rel="noopener" className="border-b border-line py-3 text-lg">
-              Résumé
+              Resume
             </a>
             <ThemeButton className="py-3 text-left text-lg" />
           </nav>
