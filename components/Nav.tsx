@@ -4,6 +4,7 @@ import { useEffect, useState, useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import { scrollToHash } from '@/lib/smoothScroll';
 import { facts } from '@/content/education';
+import ThemePull, { ThemeButton } from './ThemePull';
 
 const LINKS = [
   { href: '#top', label: 'Home' },
@@ -50,6 +51,7 @@ export default function Nav() {
 
   return (
     <>
+      <ThemePull />
       <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-paper/90 px-6 backdrop-blur-md transition-colors duration-400 md:px-10">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6">
           <nav aria-label="Main" className="hidden gap-6 lg:flex">
@@ -83,6 +85,7 @@ export default function Nav() {
             >
               Résumé
             </a>
+            <ThemeButton className="rounded-full border border-line px-3 py-2 text-sm xl:hidden" />
           </div>
 
           <button
@@ -106,6 +109,7 @@ export default function Nav() {
             <a href={facts.resumeHref} target="_blank" rel="noopener" className="border-b border-line py-3 text-lg">
               Résumé
             </a>
+            <ThemeButton className="py-3 text-left text-lg" />
           </nav>
         )}
       </header>
