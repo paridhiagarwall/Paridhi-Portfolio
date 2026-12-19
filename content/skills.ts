@@ -173,6 +173,29 @@ export const capabilities: CapabilityDimension[] = [
     title: 'Technical Fluency',
     summary: 'APIs, integrations, Postman, GitHub, Playwright, Claude Code and rapid prototyping.',
     paint: '#4b4a63',
-    evidence: [],
+    evidence: [
+      {
+        title: 'SignalPrompt, built alone',
+        where: 'My own product, live',
+        text: 'Product decisions, frontend, backend, billing, and the quota model are all mine. Monthly and annual plans renew through Razorpay Subscriptions.',
+        tags: ['Next.js', 'TypeScript', 'Razorpay'],
+        visual: SIGNALPROMPT,
+        link: SIGNALPROMPT_LINK,
+      },
+      {
+        title: 'Requirements into interfaces',
+        where: 'Geta AI Labs, 2025 to present',
+        text: 'I use Claude Code, Codex, and other AI coding tools to turn requirements into working interfaces.',
+        tags: ['Claude Code', 'Codex'],
+        visual: { stat: '40%', label: 'less prototyping time' },
+      },
+      {
+        title: 'Prototypes before sprints',
+        where: 'Geta AI Labs, 2025 to present',
+        text: 'Rough specs become working prototypes before engineering starts a sprint, with n8n handling automation.',
+        tags: ['n8n', 'Prototyping', 'Automation'],
+        visual: { stat: '58%', label: 'faster feature turnaround' },
+      },
+    ],
   },
 ];
