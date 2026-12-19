@@ -28,7 +28,7 @@ export default async function SkillPage({ params }: Props) {
 
   return (
     <>
-      <Nav />
+      <Nav initial="#skills" />
       <main className="px-6 pt-28 pb-28 md:px-10 md:pt-36">
         <div className="mx-auto max-w-6xl">
           <h1 className="text-5xl font-semibold tracking-tight md:text-8xl">{skill.title}</h1>
