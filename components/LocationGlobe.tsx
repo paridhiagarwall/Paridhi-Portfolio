@@ -171,32 +171,35 @@ export default function LocationGlobe() {
   const { ref, near, visible, revealed } = useGlobeVisibility();
 
   return (
-    <section id="journey" className="border-t border-ivory/10 bg-obsidian px-6 py-20 md:px-10">
-      <div className="mx-auto grid max-w-5xl gap-16 md:grid-cols-2 md:items-center">
+    <section id="journey" className="px-6 py-20 md:px-10 md:py-28">
+      <div className="mx-auto grid max-w-6xl gap-12 md:grid-cols-2 md:items-center">
         <div>
-          <h2 className="font-grotesk text-4xl font-bold text-ivory md:text-5xl">Where I&rsquo;ve been. Where I&rsquo;d go next.</h2>
-          <dl className="mt-10 space-y-6">
+          <h2 className="text-4xl font-semibold tracking-tight md:text-6xl">
+            Where I&rsquo;ve been. Where I&rsquo;d go next.
+          </h2>
+          <dl className="mt-10 divide-y divide-line border-y border-line">
             {journeyPoints.map((p) => (
-              <div key={p.label} className="border-l-2 border-champagne/40 pl-4">
-                <dt className="font-mono text-[11px] uppercase tracking-[0.2em] text-champagne">{p.label}</dt>
-                <dd className="mt-1 font-grotesk text-lg text-ivory">{p.place}</dd>
-                <dd className="text-sm text-muted">{p.detail}</dd>
+              <div key={p.label} className="grid gap-1 py-4 sm:grid-cols-[10rem_1fr]">
+                <dt className="text-soft">{p.label}</dt>
+                <dd>
+                  <span className="font-semibold">{p.place}</span>
+                  <span className="block text-sm text-soft">{p.detail}</span>
+                </dd>
               </div>
             ))}
           </dl>
 
-          <div className="mt-10 border-l-2 border-ivory/15 pl-4">
-            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-champagne">Open to relocate</p>
-            <p className="mt-2 flex flex-wrap gap-2">
-              {relocationPreference.map((city) => (
-                <span key={city} className="rounded-full border border-ivory/15 px-3 py-1 font-mono text-[11px] text-chrome">
-                  {city}
-                </span>
-              ))}
-            </p>
-            <p className="mt-3 text-sm text-muted">{relocationNote}</p>
-            <p className="mt-1 text-sm text-muted">{remoteNote}</p>
-          </div>
+          <h3 className="mt-8 font-semibold">Open to relocate</h3>
+          <ul className="mt-3 flex flex-wrap gap-2">
+            {relocationPreference.map((city) => (
+              <li key={city} className="rounded-full border border-line px-3.5 py-1.5 text-sm">
+                {city}
+              </li>
+            ))}
+          </ul>
+          <p className="mt-4 text-sm text-soft">
+            {relocationNote} {remoteNote}
+          </p>
         </div>
 
         <div
