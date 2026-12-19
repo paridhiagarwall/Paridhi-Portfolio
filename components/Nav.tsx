@@ -24,9 +24,9 @@ function subscribeMinute(onChange: () => void) {
 const puneTime = () =>
   new Date().toLocaleTimeString('en-IN', { timeZone: 'Asia/Kolkata', hour: 'numeric', minute: '2-digit' });
 
-export default function Nav() {
+export default function Nav({ initial = '#top' }: { initial?: string }) {
   const [open, setOpen] = useState(false);
-  const [active, setActive] = useState('#top');
+  const [active, setActive] = useState(initial);
   const time = useSyncExternalStore(subscribeMinute, puneTime, () => '');
 
   useEffect(() => {
@@ -45,6 +45,7 @@ export default function Nav() {
 
   const go = (href: string) => (e: React.MouseEvent) => {
     setOpen(false);
+    if (!document.querySelector(href)) return;
     e.preventDefault();
     scrollToHash(href);
   };
