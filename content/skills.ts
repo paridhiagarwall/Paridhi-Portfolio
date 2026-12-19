@@ -123,6 +123,13 @@ export const capabilities: CapabilityDimension[] = [
         tags: ['Surveys', 'Interviews', 'NPS'],
         visual: { stat: '58%', label: 'NPS lift in 45 days' },
       },
+      {
+        title: 'Research tied to a KPI',
+        where: 'Synoriq, 2022 to 2024',
+        text: 'I ran client discovery and competitive analysis for lending products. The work drove a 57% KPI improvement.',
+        tags: ['Competitive analysis', 'Client discovery'],
+        visual: { stat: '57%', label: 'KPI improvement' },
+      },
     ],
   },
   {
