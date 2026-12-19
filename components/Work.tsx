@@ -1,6 +1,7 @@
 import Monitor from './Monitor';
 import { mockups } from '@/content/mockups';
 import { projects } from '@/content/projects';
+import { facts } from '@/content/education';
 
 const HIDDEN = ['sne-platform'];
 
@@ -56,6 +57,13 @@ export default function Work() {
           ))}
         </div>
 
+        <p className="mt-12 max-w-xl text-lg text-soft">
+          A few more builds are still in early testing and not public yet. Everything ready to inspect is on{' '}
+          <a href={facts.github} target="_blank" rel="noopener" className="text-ink underline underline-offset-4">
+            GitHub
+          </a>
+          .
+        </p>
       </div>
     </section>
   );
