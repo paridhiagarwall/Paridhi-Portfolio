@@ -22,8 +22,8 @@ export default function Hero() {
             <FlipPad />
           </div>
           <p className="mt-10 max-w-lg text-lg leading-relaxed text-soft">
-            I scope, prototype, and ship Web, WhatsApp, and Voice AI agents at Geta AI Labs. Prototyping time is down
-            40%.
+            I scope, prototype, and ship web, WhatsApp, and voice AI agents at Geta.ai Labs, where I lead a team of
+            seven.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a href="#contact" className="rounded-full bg-ink px-6 py-3 font-medium text-paper">
@@ -50,7 +50,7 @@ export default function Hero() {
       <div className="relative mx-auto flex max-w-6xl flex-wrap justify-between gap-x-8 gap-y-1 py-4 text-sm text-soft">
         <p>Open to PM roles</p>
         <p>{facts.basedIn}, remote, or relocating</p>
-        <p>4.5+ years in product</p>
+        <p>4.5 years in product</p>
       </div>
     </section>
   );
