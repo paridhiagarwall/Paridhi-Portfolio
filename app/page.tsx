@@ -1,5 +1,5 @@
 import Nav from '@/components/Nav';
-import CinematicHero from '@/components/CinematicHero';
+import Hero from '@/components/Hero';
 import { ProjectCard } from '@/components/SpatialProjectGallery';
 import About from '@/components/About';
 import ProductThinkingScene from '@/components/ProductThinkingScene';
@@ -17,7 +17,7 @@ export default function Home() {
     <>
       <Nav />
       <main>
-        <CinematicHero />
+        <Hero />
         <About />
 
         <section id="work" className="border-t border-ivory/10 bg-graphite px-6 pt-24 pb-16 md:px-10">
