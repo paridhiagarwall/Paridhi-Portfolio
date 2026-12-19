@@ -3,6 +3,29 @@
 import { useEffect, useRef, useState } from 'react';
 import { experience } from '@/content/experience';
 
+const YEARS = experience.map((job) => job.dates.match(/\d{4}/)![0]);
+
+function RollingYear({ year }: { year: string }) {
+  return (
+    <span className="flex overflow-hidden text-[10.5rem] leading-none font-bold tracking-tighter tabular-nums" aria-hidden>
+      {[...year].map((digit, i) => (
+        <span key={i} className="h-[1em] overflow-hidden">
+          <span
+            className="block transition-transform duration-700 ease-out"
+            style={{ transform: `translateY(-${Number(digit)}em)` }}
+          >
+            {Array.from({ length: 10 }, (_, n) => (
+              <span key={n} className="block h-[1em]">
+                {n}
+              </span>
+            ))}
+          </span>
+        </span>
+      ))}
+    </span>
+  );
+}
+
 export default function StoryTimeline() {
   const [active, setActive] = useState(0);
   const rows = useRef<(HTMLLIElement | null)[]>([]);
@@ -32,6 +55,10 @@ export default function StoryTimeline() {
       <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-2 lg:gap-16">
         <div className="lg:sticky lg:top-32 lg:self-start">
           <h2 className="text-4xl font-semibold tracking-tight md:text-6xl">Let&rsquo;s rewind.</h2>
+          <div className="relative mt-6 hidden lg:block">
+            <RollingYear year={YEARS[active]} />
+            <p className="mt-4 text-lg font-medium">{experience[active].dates.replace('—', 'to')}</p>
+          </div>
         </div>
 
         <ol className="border-l-2 border-line">
