@@ -102,3 +102,16 @@ html.has-custom-cursor button {
   --glow-b: #2c3550;
   color-scheme: dark;
 }
+
+@keyframes cord-pull {
+  40% {
+    transform: translateY(18px);
+  }
+  70% {
+    transform: translateY(-5px);
+  }
+}
+
+.cord-pulled {
+  animation: cord-pull 0.5s ease-out;
+}
