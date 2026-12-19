@@ -189,6 +189,13 @@ export const capabilities: CapabilityDimension[] = [
         tags: ['Claude Code', 'Codex'],
         visual: { stat: '40%', label: 'less prototyping time' },
       },
+      {
+        title: 'Prototypes before sprints',
+        where: 'Geta AI Labs, 2025 to present',
+        text: 'Rough specs become working prototypes before engineering starts a sprint, with n8n handling automation.',
+        tags: ['n8n', 'Prototyping', 'Automation'],
+        visual: { stat: '58%', label: 'faster feature turnaround' },
+      },
     ],
   },
 ];
