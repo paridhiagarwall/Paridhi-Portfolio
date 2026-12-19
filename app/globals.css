@@ -115,3 +115,18 @@ html.has-custom-cursor button {
 .cord-pulled {
   animation: cord-pull 0.5s ease-out;
 }
+
+@keyframes page-flip {
+  from {
+    transform: rotateX(0deg);
+  }
+  to {
+    transform: rotateX(178deg);
+  }
+}
+
+.flip-page {
+  transform-origin: top;
+  backface-visibility: hidden;
+  animation: page-flip 0.65s cubic-bezier(0.5, 0, 0.3, 1) forwards;
+}
