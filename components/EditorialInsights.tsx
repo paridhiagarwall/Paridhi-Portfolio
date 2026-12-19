@@ -1,7 +1,7 @@
 import { newsletters } from '@/content/publications';
 import Marquee from './Marquee';
 
-const [featured] = newsletters;
+const [featured, second] = newsletters;
 
 export default function EditorialInsights() {
   return (
@@ -30,6 +30,17 @@ export default function EditorialInsights() {
           </a>
         ))}
       </Marquee>
+
+      <div className="mx-auto max-w-6xl px-6 md:px-10 xl:px-0">
+        <p className="mt-10 max-w-2xl text-lg text-soft">
+          I also wrote{' '}
+          <a href={second.url} target="_blank" rel="noopener" className="font-semibold text-ink underline underline-offset-4">
+            {second.name}
+          </a>
+          : {second.articles.length} editions on budgeting, cash flow, and financial literacy, with{' '}
+          {second.subscribers.toLocaleString('en-US')} subscribers.
+        </p>
+      </div>
     </section>
   );
 }
