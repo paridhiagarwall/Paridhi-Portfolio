@@ -145,6 +145,13 @@ export const capabilities: CapabilityDimension[] = [
         tags: ['Wireframes', 'Validation', 'Release'],
         visual: { stat: '15+', label: 'features released' },
       },
+      {
+        title: 'Leading the team',
+        where: 'Geta AI Labs, 2025 to present',
+        text: 'I lead a team of seven and own sprint scope and module delivery.',
+        tags: ['Sprint planning', 'Module ownership'],
+        visual: { stat: '7', label: 'people on the team' },
+      },
     ],
   },
   {
