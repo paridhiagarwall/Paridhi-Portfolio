@@ -1,11 +1,12 @@
 export interface EducationEntry {
   credential: string;
   institution: string;
+  date: string;
 }
 
 export const education: EducationEntry[] = [
-  { credential: 'MBA, Decision Science and Operations (part-time), 2026', institution: 'University of Delhi' },
-  { credential: 'BBA, Marketing and Finance, 2022', institution: 'Sangam University' },
+  { credential: 'MBA, Decision Science and Operations (part-time)', institution: 'University of Delhi', date: 'Dec 2026' },
+  { credential: 'BBA, Marketing and Finance', institution: 'Sangam University', date: 'Dec 2022' },
 ];
 
 export const facts = {

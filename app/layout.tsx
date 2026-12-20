@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { Onest } from 'next/font/google';
 import './globals.css';
 import MotionProvider from '@/components/MotionProvider';
-import { facts } from '@/content/education';
+import { education, facts } from '@/content/education';
 
 const SITE_URL = 'https://paridhi-agarwal.vercel.app';
 
@@ -14,7 +14,7 @@ const personJsonLd = {
   url: SITE_URL,
   email: `mailto:${facts.email}`,
   worksFor: { '@type': 'Organization', name: 'Geta AI Labs' },
-  alumniOf: { '@type': 'CollegeOrUniversity', name: 'University of Delhi' },
+  alumniOf: education.map((e) => ({ '@type': 'CollegeOrUniversity', name: e.institution })),
   address: { '@type': 'PostalAddress', addressLocality: facts.basedIn },
   sameAs: [facts.linkedin, facts.github],
 };
@@ -30,24 +30,24 @@ const introScript = `try{if(location.pathname!=='/'||location.hash||matchMedia('
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'Paridhi Agarwal | Product Strategy, AI & Innovation',
+    default: 'Paridhi Agarwal | Technical Product Manager, AI and SaaS',
     template: '%s | Paridhi Agarwal',
   },
   description:
-    "Product Manager with 4.5+ years across AI, SaaS, and lending. Leads a team of seven at Geta AI Labs and has shipped 15+ features across web, WhatsApp, and voice.",
+    "Technical Product Manager with 4.5+ years across AI, SaaS, and lending. Leads a team of seven at Geta AI Labs and has shipped 15+ features across web, WhatsApp, and voice.",
   openGraph: {
-    title: 'Paridhi Agarwal | Product Strategy, AI & Innovation',
+    title: 'Paridhi Agarwal | Technical Product Manager, AI and SaaS',
     description:
-      "Product Manager with 4.5+ years across AI, SaaS, and lending. Leads a team of seven at Geta AI Labs and has shipped 15+ features across web, WhatsApp, and voice.",
+      "Technical Product Manager with 4.5+ years across AI, SaaS, and lending. Leads a team of seven at Geta AI Labs and has shipped 15+ features across web, WhatsApp, and voice.",
     url: SITE_URL,
     siteName: 'Paridhi Agarwal',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Paridhi Agarwal | Product Strategy, AI & Innovation',
+    title: 'Paridhi Agarwal | Technical Product Manager, AI and SaaS',
     description:
-      "Product Manager with 4.5+ years across AI, SaaS, and lending. Leads a team of seven at Geta AI Labs and has shipped 15+ features across web, WhatsApp, and voice.",
+      "Technical Product Manager with 4.5+ years across AI, SaaS, and lending. Leads a team of seven at Geta AI Labs and has shipped 15+ features across web, WhatsApp, and voice.",
   },
 };
 

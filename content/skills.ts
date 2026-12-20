@@ -24,15 +24,15 @@ export const capabilities: CapabilityDimension[] = [
     id: 'product-strategy',
     title: 'Product Strategy',
     summary:
-      'Product discovery, prioritization, competitive research, roadmap planning, MVP definition, PRDs and BRDs.',
+      'Product discovery, roadmaps, prioritization, MVP definition, competitor research, PRDs and BRDs.',
     paint: '#24405c',
     evidence: [
       {
         title: 'Requirements for AI modules',
         where: 'Geta AI Labs, 2025 to present',
-        text: 'I set requirements and roadmap priorities for AI modules across web, WhatsApp, voice, and workflow automation, and turn customer needs into PRDs and user stories.',
+        text: 'I set requirements and roadmap priorities for AI modules across web, WhatsApp, voice, and workflow automation, and turn customer needs into PRDs, user stories, and acceptance criteria.',
         tags: ['PRDs', 'Requirements', 'Roadmap'],
-        visual: { stat: '6+', label: 'AI product modules' },
+        visual: { stat: '16+', label: 'PRDs for 6+ AI modules' },
       },
       {
         title: 'Tickets into user stories',
@@ -61,7 +61,7 @@ export const capabilities: CapabilityDimension[] = [
   {
     id: 'artificial-intelligence',
     title: 'Artificial Intelligence',
-    summary: 'Conversational AI, AI agents, LLM-based solutions, prompt engineering and intelligent automation.',
+    summary: 'Conversational AI, voice agents, LLM workflows, prompt engineering, AI knowledge bases, MCP and n8n automation.',
     paint: '#6d2f38',
     evidence: [
       {
@@ -106,7 +106,7 @@ export const capabilities: CapabilityDimension[] = [
   {
     id: 'data-decision-science',
     title: 'Data and Decision Science',
-    summary: 'Product analytics, SQL, Power BI, Excel and analytical decision-making.',
+    summary: 'Product analytics, KPI dashboards, A/B testing, SQL, PostgreSQL, MongoDB and Power BI.',
     paint: '#59694a',
     evidence: [
       {
@@ -142,7 +142,7 @@ export const capabilities: CapabilityDimension[] = [
   {
     id: 'product-execution',
     title: 'Product Execution',
-    summary: 'Agile, stakeholder alignment, user stories, acceptance criteria, Jira, Confluence, delivery management.',
+    summary: 'Agile and Scrum, user stories, acceptance criteria, UAT, release readiness, Jira and Confluence.',
     paint: '#a5642c',
     evidence: [
       {
@@ -178,7 +178,7 @@ export const capabilities: CapabilityDimension[] = [
   {
     id: 'technical-fluency',
     title: 'Technical Fluency',
-    summary: 'APIs, integrations, Postman, GitHub, Playwright, Claude Code and rapid prototyping.',
+    summary: 'REST APIs, webhooks, Postman, Playwright, JMeter, GitHub, and rapid prototyping with Claude Code and Figma.',
     paint: '#4b4a63',
     evidence: [
       {
@@ -202,6 +202,20 @@ export const capabilities: CapabilityDimension[] = [
         text: 'I map AI agent and WhatsApp workflows before build, which catches integration and exception-handling gaps early.',
         tags: ['Miro', 'AI agents'],
         visual: { stat: '10+', label: 'workflows mapped' },
+      },
+      {
+        title: 'Integrations, spelled out',
+        where: 'Geta AI Labs, 2025 to present',
+        text: 'I work across REST APIs, webhook messaging, delivery tracking, and retries to define requirements and UAT scenarios.',
+        tags: ['REST APIs', 'Webhooks', 'UAT'],
+        visual: { stat: '15+', label: 'integrations' },
+      },
+      {
+        title: 'Testing before release',
+        where: 'Geta AI Labs, 2025 to present',
+        text: 'I check integration behavior, permissions, and release risks with Postman, MongoDB, Playwright, and JMeter load tests on webhooks.',
+        tags: ['Postman', 'Playwright', 'MongoDB'],
+        visual: { stat: 'JMeter', label: 'webhook load testing' },
       },
     ],
   },
