@@ -33,3 +33,8 @@ export function scrollToHash(hash: string) {
     target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
   }
 }
+
+export function scrollToTop() {
+  if (lenisInstance) lenisInstance.scrollTo(0);
+  else window.scrollTo({ top: 0 });
+}

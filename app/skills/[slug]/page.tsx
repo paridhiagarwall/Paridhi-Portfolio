@@ -30,6 +30,12 @@ export default async function SkillPage({ params }: Props) {
   return (
     <>
       <Nav initial="#skills" />
+      {/* The door frame you walked through, in the paint of that door. */}
+      <div
+        aria-hidden
+        className="pointer-events-none fixed inset-0 z-[55] hidden rounded-[2.5rem] border-4 lg:block"
+        style={{ borderColor: skill.paint, boxShadow: `0 0 0 3rem ${skill.paint}` }}
+      />
       <main className="px-6 pt-28 pb-28 md:px-10 md:pt-36">
         <div className="mx-auto max-w-6xl">
           <Link href="/#skills" className="mb-6 inline-block underline underline-offset-4 lg:hidden">

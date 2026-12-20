@@ -6,7 +6,7 @@ export default function LocationGlobe() {
     <section id="journey" className="px-6 py-20 md:px-10 md:py-28">
       <div className="mx-auto grid max-w-6xl gap-12 md:grid-cols-2 md:items-center">
         <div>
-          <h2 className="text-4xl font-semibold tracking-tight md:text-6xl">
+          <h2 className="wipe text-4xl font-semibold tracking-tight md:text-6xl">
             Where I&rsquo;ve been. Where I&rsquo;d go next.
           </h2>
           <dl className="mt-10 divide-y divide-line border-y border-line">

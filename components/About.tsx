@@ -11,7 +11,7 @@ export default function About() {
   return (
     <section id="about" className="bg-surface px-6 py-20 transition-colors duration-400 md:px-10 md:py-28">
       <div className="mx-auto max-w-6xl">
-        <h2 className="text-4xl font-semibold tracking-tight md:text-6xl">About me.</h2>
+        <h2 className="wipe text-4xl font-semibold tracking-tight md:text-6xl">About me.</h2>
         <div className="mt-10 grid gap-12 lg:grid-cols-[1.5fr_1fr] lg:gap-20">
           <div className="space-y-6 text-xl leading-relaxed md:text-2xl md:leading-relaxed">
             <p>

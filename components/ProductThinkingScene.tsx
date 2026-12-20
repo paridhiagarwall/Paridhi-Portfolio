@@ -4,7 +4,7 @@ export default function ProductThinkingScene() {
   return (
     <section id="product-thinking" className="bg-[#1a1817] px-6 py-20 text-[#f2ede8] md:px-10 md:py-28">
       <div className="mx-auto max-w-6xl">
-        <h2 className="max-w-3xl text-4xl font-semibold tracking-tight md:text-6xl">
+        <h2 className="wipe max-w-3xl text-4xl font-semibold tracking-tight md:text-6xl">
           How a feature goes from signal to live.
         </h2>
         <ol className="mt-14 grid gap-10 md:grid-cols-5 md:gap-6">
