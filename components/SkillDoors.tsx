@@ -3,9 +3,11 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useRef, useState, type MouseEvent } from 'react';
+import Door from './Door';
 import { capabilities } from '@/content/skills';
 
-const WALK_MS = 1050;
+// Key turn, door swing, then walk-through. Keep in step with the unlock timings in globals.css.
+const WALK_MS = 1550;
 const stepButton =
   'min-h-11 w-24 rounded-full border border-ink/25 font-medium transition-opacity disabled:opacity-35';
 
@@ -58,32 +60,12 @@ export default function SkillDoors() {
             <li key={c.id} className="snap-center">
               <Link
                 href={`/skills/${c.id}`}
+                data-door
                 data-open={walk?.id === c.id}
                 onClick={(e) => enter(e, c.id)}
                 className="flex w-48 flex-col lg:w-44"
               >
-                <span
-                  className="relative block h-80 rounded-t-full border-x-[9px] border-t-[9px] border-[#f7f4ef] shadow-[0_0_0_1px_rgb(0_0_0/.12)] lg:h-80"
-                  style={{
-                    perspective: '900px',
-                    background: 'radial-gradient(80% 60% at 50% 70%, #fff3d2, #eebf76 60%, #a8713a)',
-                  }}
-                >
-                  <span
-                    className="door-leaf absolute inset-0 flex rounded-t-full flex-col gap-3 p-4"
-                    style={{
-                      backgroundColor: c.paint,
-                      backgroundImage:
-                        'linear-gradient(100deg, rgb(255 255 255 / .14), transparent 45%, rgb(0 0 0 / .22))',
-                    }}
-                  >
-                    <span className="flex flex-[3] items-center justify-center rounded-t-full border border-black/25 px-1 pt-6 text-center text-xl leading-tight font-semibold text-white shadow-[inset_2px_2px_5px_rgb(0_0_0/.35),1px_1px_0_rgb(255_255_255/.14)] [text-shadow:0_1px_3px_rgb(0_0_0/.45)] lg:text-lg">
-                      {c.title}
-                    </span>
-                    <span className="flex-[2] border border-black/25 shadow-[inset_2px_2px_5px_rgb(0_0_0/.35),1px_1px_0_rgb(255_255_255/.14)]" />
-                    <span className="absolute top-[56%] right-1 h-4 w-4 rounded-full bg-[radial-gradient(circle_at_35%_30%,#ffe9b0,#b58a45_55%,#6d4d1d)] shadow-md" />
-                  </span>
-                </span>
+                <Door title={c.title} paint={c.paint} />
               </Link>
             </li>
           ))}
