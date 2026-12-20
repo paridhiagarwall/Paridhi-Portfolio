@@ -17,7 +17,7 @@ export default function Work() {
   return (
     <section id="work" className="px-6 py-20 md:px-10 md:py-28">
       <div className="mx-auto max-w-6xl">
-        <h2 className="text-4xl font-semibold tracking-tight md:text-6xl">Ideas made tangible.</h2>
+        <h2 className="wipe text-4xl font-semibold tracking-tight md:text-6xl">Ideas made tangible.</h2>
         <p className="mt-4 text-lg text-soft">One live product and one mockup.</p>
 
         <div className="mt-12 space-y-8">

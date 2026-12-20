@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Onest } from 'next/font/google';
 import './globals.css';
+import BackToTop from '@/components/BackToTop';
 import MotionProvider from '@/components/MotionProvider';
 import { education, facts } from '@/content/education';
 
@@ -62,6 +63,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
         <MotionProvider>
           {children}
+          <BackToTop />
         </MotionProvider>
       </body>
     </html>

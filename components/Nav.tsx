@@ -44,7 +44,7 @@ export default function Nav({ initial = '#top' }: { initial?: string }) {
 
   return (
     <>
-      <ThemePull className="fixed -top-6 right-5 z-[60] hidden xl:flex" />
+      <ThemePull className="fixed top-0 right-5 z-[60] hidden xl:block" />
       <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-paper/90 px-6 backdrop-blur-md transition-colors duration-400 md:px-10">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6">
           <nav aria-label="Main" className="hidden gap-6 lg:flex">

@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, type ReactNode } from 'react';
+import { gsap } from '@/lib/gsap';
 
 const REM = 16;
 
@@ -23,6 +24,23 @@ export default function StackCard({ index, children }: { index: number; children
       window.removeEventListener('resize', place);
     };
   }, [index]);
+
+  // A card sinks back a little while the next one slides over it.
+  useEffect(() => {
+    const el = ref.current;
+    const next = el?.nextElementSibling;
+    if (!el || !next || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const tween = gsap.to(el, {
+      scale: 0.94,
+      transformOrigin: '50% 0%',
+      ease: 'none',
+      scrollTrigger: { trigger: next, start: 'top 85%', end: 'top 15%', scrub: true },
+    });
+    return () => {
+      tween.scrollTrigger?.kill();
+      tween.kill();
+    };
+  }, []);
 
   return (
     <article

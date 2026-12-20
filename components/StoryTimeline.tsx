@@ -3,7 +3,18 @@
 import { useEffect, useRef, useState } from 'react';
 import { experience } from '@/content/experience';
 
+// One per job, in order.
+const GLOWS = ['var(--glow-a)', 'var(--glow-b)', 'var(--glow-c)'];
 const YEARS = experience.map((job) => job.dates.match(/\d{4}/)![0]);
+
+// Radius, tick length, and gap between ticks for each ring of the clock face.
+const DIAL = [
+  [192, 12, 49.27],
+  [150, 7, 14.71],
+  [112, 9, 28.32],
+  [76, 5, 8.95],
+  [44, 4, 5.91],
+];
 
 function RollingYear({ year }: { year: string }) {
   return (
@@ -46,24 +57,35 @@ export default function StoryTimeline() {
   return (
     <section
       id="experience"
-      className="bg-surface px-6 py-20 transition-colors duration-400 md:px-10 md:py-28"
-      style={{
-        backgroundImage:
-          'radial-gradient(38rem 30rem at 0% 12%, color-mix(in srgb, var(--glow-a) 55%, transparent), transparent), radial-gradient(40rem 34rem at 100% 88%, color-mix(in srgb, var(--glow-b) 60%, transparent), transparent)',
-      }}
+      className="story relative bg-surface px-6 py-20 transition-colors duration-400 md:px-10 md:py-28"
     >
-      <div className="mx-auto flex max-w-6xl flex-col gap-8 lg:grid lg:grid-cols-2 lg:gap-16">
+      <div aria-hidden className="absolute inset-0 bg-[radial-gradient(var(--line)_1px,transparent_1.5px)] bg-[size:26px_26px]" />
+      {GLOWS.map((glow, i) => (
+        <div
+          key={glow}
+          aria-hidden
+          className="absolute inset-0 transition-opacity duration-1000"
+          style={{
+            opacity: i === active ? 1 : 0,
+            backgroundImage: `radial-gradient(44rem 40rem at 15% 45%, color-mix(in srgb, ${glow} 55%, transparent), transparent)`,
+          }}
+        />
+      ))}
+      <div className="relative mx-auto flex max-w-6xl flex-col gap-8 lg:grid lg:grid-cols-2 lg:gap-16">
         <div className="contents lg:sticky lg:top-32 lg:block lg:self-start">
-          <h2 className="text-4xl font-semibold tracking-tight md:text-6xl">Let&rsquo;s rewind.</h2>
+          <h2 className="wipe text-4xl font-semibold tracking-tight md:text-6xl">Let&rsquo;s rewind.</h2>
           <div className="sticky top-16 z-10 -mx-6 overflow-hidden border-b border-line bg-surface px-6 py-4 transition-colors duration-400 md:-mx-10 md:px-10 lg:relative lg:top-auto lg:mx-0 lg:mt-6 lg:overflow-visible lg:border-0 lg:bg-transparent lg:p-0">
             <svg
               viewBox="0 0 400 400"
               aria-hidden
-              className="absolute -top-8 -right-16 w-60 lg:-top-28 lg:right-auto lg:-left-10 lg:w-[30rem] text-ink opacity-25 transition-transform duration-1000 ease-out"
-              style={{ transform: `rotate(${active * -40}deg)` }}
+              className="absolute -top-8 -right-16 w-60 lg:-top-28 lg:right-auto lg:-left-10 lg:w-[32rem] text-ink opacity-30"
             >
-              <circle cx="200" cy="200" r="192" fill="none" stroke="currentColor" strokeWidth="5" strokeDasharray="1 9.05" />
-              <circle cx="200" cy="200" r="150" fill="none" stroke="currentColor" strokeWidth="9" strokeDasharray="1 38.27" />
+              {DIAL.map(([r, width, gap], i) => (
+                <g key={r} fill="none" stroke="currentColor" className={`story-ring ${i % 2 ? 'story-ring-back' : ''}`}>
+                  <circle cx="200" cy="200" r={r} strokeWidth="0.6" opacity="0.6" />
+                  <circle cx="200" cy="200" r={r} strokeWidth={width} strokeDasharray={`1 ${gap}`} />
+                </g>
+              ))}
             </svg>
             <RollingYear year={YEARS[active]} />
             <p className="mt-2 font-medium lg:mt-4 lg:text-lg">{experience[active].dates.replace('—', 'to')}</p>
@@ -81,21 +103,19 @@ export default function StoryTimeline() {
           </div>
         </div>
 
-        <ol className="border-l-2 border-line">
+        <ol className="relative">
+          <li aria-hidden className="pointer-events-none absolute inset-y-0 left-0 w-0.5 bg-line">
+            <span className="story-line absolute inset-0 origin-top bg-ink" />
+            <span className="sticky top-1/2 -ml-[7px] block h-4 w-4 rounded-full bg-ink shadow-[0_0_0_7px_color-mix(in_srgb,var(--ink)_14%,transparent)]" />
+          </li>
           {experience.map((job, i) => (
             <li
               key={job.company}
               ref={(el) => {
                 rows.current[i] = el;
               }}
-              className="relative pb-16 pl-8 last:pb-0 lg:pb-28 lg:last:pb-24"
+              className={`pb-16 pl-8 transition-opacity duration-500 last:pb-0 lg:pb-32 lg:pl-10 lg:last:pb-24 ${i === active ? '' : 'opacity-45'}`}
             >
-              <span
-                aria-hidden
-                className={`absolute top-2.5 -left-[9px] h-4 w-4 rounded-full border-2 border-ink transition-colors duration-500 ${
-                  i <= active ? 'bg-ink' : 'bg-surface'
-                }`}
-              />
               <p className="text-sm text-soft">{job.dates.replace('—', 'to')}</p>
               <h3 className="mt-1 text-2xl font-semibold tracking-tight md:text-3xl">{job.role}</h3>
               <p className="mt-1 font-medium">

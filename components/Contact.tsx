@@ -1,7 +1,18 @@
 'use client';
 
+import Link from 'next/link';
 import { useState } from 'react';
 import { facts } from '@/content/education';
+import { capabilities } from '@/content/skills';
+import ArrowLabel from './ArrowLabel';
+import LocalTime from './LocalTime';
+
+const PAGE_LINKS = [
+  ['#about', 'About'],
+  ['#work', 'Work'],
+  ['#experience', 'My story'],
+  ['#insights', 'Newsletter'],
+];
 
 const DRAFTS: Record<string, { subject: string; body: string }> = {
   'A PM role': {
@@ -80,9 +91,16 @@ export default function Contact() {
   const mailto = `mailto:${facts.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message.replaceAll('\n', '\r\n'))}`;
 
   return (
-    <section id="contact" className="px-6 py-20 md:px-10 md:pt-24 md:pb-12">
+    <section id="contact" className="night relative z-10 -mt-8 rounded-t-[2rem] bg-paper px-6 pt-20 pb-8 text-ink md:-mt-10 md:rounded-t-[2.5rem] md:px-10 md:pt-28">
       <div className="mx-auto max-w-6xl">
-        <h2 className="text-4xl font-semibold tracking-tight md:text-6xl">The next idea starts here.</h2>
+        <h2 className="wipe text-[clamp(2.75rem,11vw,7.5rem)] leading-none font-semibold tracking-tight">
+          The next idea
+          <span className="block text-ink/40">starts here.</span>
+        </h2>
+        <p className="mt-8 max-w-xl text-lg leading-relaxed text-soft">
+          I&rsquo;m open to Product Manager roles in Pune, remote, or with a move. Pick what fits and I&rsquo;ll draft the
+          mail for you.
+        </p>
 
         <div className="mt-10 grid gap-8 rounded-3xl border border-line bg-surface p-6 transition-colors duration-400 md:p-10 lg:grid-cols-[1fr_1.15fr] lg:grid-rows-[1fr_auto] lg:gap-x-14">
           <div className="space-y-8">
@@ -97,30 +115,72 @@ export default function Contact() {
             <p className="pt-3 whitespace-pre-line">{message}</p>
           </div>
           <div>
-            <a href={mailto} className="inline-block rounded-full bg-ink px-7 py-3.5 font-medium text-paper">
-              Open in my mail app
+            <a href={mailto} className="group inline-flex items-center gap-4 rounded-full bg-ink py-1.5 pr-1.5 pl-6 font-medium text-paper">
+              <ArrowLabel>Open in my mail app</ArrowLabel>
             </a>
             <p className="mt-3 text-sm text-soft">Fill in the [brackets], then send.</p>
           </div>
         </div>
 
-        <ul className="mt-8 flex flex-col gap-x-10 gap-y-3 text-lg md:flex-row md:justify-between">
-          <li>
-            <a href={`mailto:${facts.email}`} className="break-all hover:underline">
-              {facts.email}
-            </a>
-          </li>
-          <li>
-            <a href={facts.linkedin} target="_blank" rel="noopener" className="hover:underline">
-              {facts.linkedin.replace('https://', '')}
-            </a>
-          </li>
-          <li>
-            <a href={facts.github} target="_blank" rel="noopener" className="hover:underline">
-              {facts.github.replace('https://', '')}
-            </a>
-          </li>
-        </ul>
+        <footer className="mt-16 border-t border-line pt-10">
+          <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1.4fr]">
+            <nav aria-labelledby="footer-skills">
+              <h3 id="footer-skills" className="text-sm text-soft">
+                Skills
+              </h3>
+              <ul className="mt-4 space-y-2.5">
+                {capabilities.map((c) => (
+                  <li key={c.id}>
+                    <Link href={`/skills/${c.id}`} className="hover:underline">
+                      {c.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+            <nav aria-labelledby="footer-pages">
+              <h3 id="footer-pages" className="text-sm text-soft">
+                This page
+              </h3>
+              <ul className="mt-4 space-y-2.5">
+                {PAGE_LINKS.map(([href, label]) => (
+                  <li key={href}>
+                    <a href={href} className="hover:underline">
+                      {label}
+                    </a>
+                  </li>
+                ))}
+                <li>
+                  <a href={facts.resumeHref} target="_blank" rel="noopener" className="hover:underline">
+                    Resume
+                  </a>
+                </li>
+              </ul>
+            </nav>
+            <div>
+              <h3 className="text-sm text-soft">Reach me</h3>
+              <ul className="mt-4 space-y-2.5">
+                <li>
+                  <a href={`mailto:${facts.email}`} className="break-all hover:underline">
+                    {facts.email}
+                  </a>
+                </li>
+                <li>
+                  <a href={facts.linkedin} target="_blank" rel="noopener" className="hover:underline">
+                    LinkedIn
+                  </a>
+                </li>
+                <li>
+                  <a href={facts.github} target="_blank" rel="noopener" className="hover:underline">
+                    GitHub
+                  </a>
+                </li>
+              </ul>
+              <LocalTime className="mt-6" />
+            </div>
+          </div>
+          <p className="mt-12 pr-16 text-sm text-soft">Paridhi Agarwal, {facts.basedIn}</p>
+        </footer>
       </div>
     </section>
   );

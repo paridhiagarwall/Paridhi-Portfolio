@@ -2,14 +2,30 @@
 
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useRef, useState, type MouseEvent } from 'react';
+import { useRef, useState, type MouseEvent, type PointerEvent } from 'react';
 import Door from './Door';
-import { capabilities } from '@/content/skills';
+import { capabilities, type CapabilityDimension } from '@/content/skills';
 
 // Key turn, door swing, then walk-through. Keep in step with the unlock timings in globals.css.
 const WALK_MS = 1550;
 const stepButton =
   'min-h-11 w-24 rounded-full border border-ink/25 font-medium transition-opacity disabled:opacity-35';
+
+function Notes({ skill }: { skill: CapabilityDimension }) {
+  return (
+    <ul className="mt-4 space-y-2.5">
+      {skill.evidence.map((item) => (
+        <li key={item.title} className="flex items-center gap-3">
+          <svg aria-hidden viewBox="0 0 20 20" className="h-5 w-5 shrink-0">
+            <circle cx="10" cy="10" r="10" fill={skill.paint} />
+            <path d="m6 10.3 2.7 2.7L14 7.6" fill="none" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+          {item.title}
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 export default function SkillDoors() {
   const router = useRouter();
@@ -33,6 +49,13 @@ export default function SkillDoors() {
     track.current!.scrollTo({ left: index * doorStep(), behavior: reduced ? 'auto' : 'smooth' });
   };
 
+  // Keeps the "Click to enter" label on the mouse.
+  function follow(e: PointerEvent<HTMLAnchorElement>) {
+    const box = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty('--x', `${e.clientX - box.left}px`);
+    e.currentTarget.style.setProperty('--y', `${e.clientY - box.top}px`);
+  }
+
   function enter(e: MouseEvent<HTMLAnchorElement>, id: string) {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -46,7 +69,7 @@ export default function SkillDoors() {
   return (
     <section id="skills" className="bg-wall pt-14 transition-colors duration-400 md:pt-28">
       <div className="mx-auto max-w-6xl px-6 md:px-10 xl:px-0">
-        <h2 className="text-4xl font-semibold tracking-tight md:text-6xl">Pick a door.</h2>
+        <h2 className="wipe text-4xl font-semibold tracking-tight md:text-6xl">Pick a door.</h2>
         <p className="mt-4 text-lg text-soft">Five things I do. Open one to see the work behind it.</p>
       </div>
 
@@ -55,23 +78,34 @@ export default function SkillDoors() {
         onScroll={trackDoor}
         className="snap-x snap-mandatory overflow-x-auto [scrollbar-width:none] lg:snap-none [&::-webkit-scrollbar]:hidden"
       >
-        <ul className="mx-auto flex w-max gap-5 px-[calc(50vw-6rem)] pt-8 lg:w-full lg:max-w-6xl lg:justify-between lg:gap-6 lg:px-10 lg:pt-12 xl:px-0">
-          {capabilities.map((c) => (
-            <li key={c.id} className="snap-center">
+        <ul className="doors mx-auto flex w-max gap-5 px-[calc(50vw-6rem)] pt-8 lg:w-full lg:max-w-6xl lg:justify-between lg:gap-6 lg:px-10 lg:pt-12 xl:px-0">
+          {capabilities.map((c, i) => (
+            <li key={c.id} className="relative snap-center">
               <Link
                 href={`/skills/${c.id}`}
                 data-door
                 data-open={walk?.id === c.id}
                 onClick={(e) => enter(e, c.id)}
-                className="flex w-48 flex-col lg:w-44"
+                onPointerMove={follow}
+                className="relative flex w-48 flex-col lg:w-44"
               >
                 <Door title={c.title} paint={c.paint} />
+                <span aria-hidden className="door-hint">
+                  Click to enter
+                </span>
               </Link>
+              <div
+                aria-hidden
+                className={`door-notes ${i < 2 ? 'left-[calc(100%+3rem)]' : 'right-[calc(100%+3rem)]'}`}
+              >
+                <p className="text-3xl font-semibold tracking-tight">{c.title}</p>
+                <Notes skill={c} />
+              </div>
             </li>
           ))}
         </ul>
       </div>
-      <div className="h-2.5 bg-[#f7f4ef]" />
+      <div className="relative h-5 border-t border-black/20 bg-trim shadow-[inset_0_5px_0_-4px_rgb(0_0_0/.25),0_8px_18px_rgb(0_0_0/.2)]" />
 
       <div className="flex items-center justify-between px-6 py-4 md:px-10 lg:hidden">
         <button type="button" disabled={current === 0} onClick={() => goTo(current - 1)} className={stepButton}>
@@ -98,6 +132,10 @@ export default function SkillDoors() {
         >
           Next
         </button>
+      </div>
+
+      <div className="px-6 pt-2 pb-10 md:px-10 lg:hidden">
+        <Notes skill={capabilities[current]} />
       </div>
 
       {walk && (

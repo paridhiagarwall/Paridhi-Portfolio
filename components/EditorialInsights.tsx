@@ -7,7 +7,7 @@ export default function EditorialInsights() {
   return (
     <section id="insights" className="bg-surface py-20 transition-colors duration-400 md:py-28">
       <div className="mx-auto max-w-6xl px-6 md:px-10 xl:px-0">
-        <h2 className="text-4xl font-semibold tracking-tight md:text-6xl">Newsletter.</h2>
+        <h2 className="wipe text-4xl font-semibold tracking-tight md:text-6xl">Newsletter.</h2>
         <p className="mt-4 text-lg text-soft">
           <a href={featured.url} target="_blank" rel="noopener" className="font-semibold text-ink underline underline-offset-4">
             {featured.name}
