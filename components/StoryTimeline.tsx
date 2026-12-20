@@ -57,7 +57,7 @@ export default function StoryTimeline() {
   return (
     <section
       id="experience"
-      className="story relative bg-surface px-6 py-20 transition-colors duration-400 md:px-10 md:py-28"
+      className="story relative overflow-clip bg-surface px-6 py-20 transition-colors duration-400 md:px-10 md:py-28"
     >
       <div aria-hidden className="absolute inset-0 bg-[radial-gradient(var(--line)_1px,transparent_1.5px)] bg-[size:26px_26px]" />
       {GLOWS.map((glow, i) => (
