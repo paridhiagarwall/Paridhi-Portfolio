@@ -1,3 +1,4 @@
+import DoorLoader from '@/components/DoorLoader';
 import Nav from '@/components/Nav';
 import Hero from '@/components/Hero';
 import About from '@/components/About';
@@ -12,6 +13,7 @@ import Contact from '@/components/Contact';
 export default function Home() {
   return (
     <>
+      <DoorLoader />
       <Nav />
       <main>
         <Hero />

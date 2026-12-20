@@ -22,7 +22,10 @@ const personJsonLd = {
 const onest = Onest({ variable: '--font-onest', subsets: ['latin'] });
 
 // Runs before first paint so a saved dark theme never flashes light.
-const themeScript = `try{if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}`;
+const themeScript = `try{if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark'}catch{};`;
+
+// The door loader plays once per visit, and only when someone lands at the top of the home page.
+const introScript = `try{if(location.pathname!=='/'||location.hash||matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.getItem('intro'))document.documentElement.dataset.intro='off';sessionStorage.setItem('intro','1')}catch{document.documentElement.dataset.intro='off'}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -52,7 +55,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={onest.variable} suppressHydrationWarning>
       <body>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: themeScript + introScript }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
