@@ -1,4 +1,5 @@
 import { awards } from '@/content/awards';
+import { education } from '@/content/education';
 
 const METRICS = [
   { value: '4.5+', label: 'years in product' },
@@ -13,7 +14,7 @@ export default function About() {
         <h2 className="text-4xl font-semibold tracking-tight md:text-6xl">How I work.</h2>
         <div className="mt-10 grid gap-12 lg:grid-cols-[1.5fr_1fr] lg:gap-20">
           <p className="text-xl leading-relaxed md:text-2xl md:leading-relaxed">
-            I&rsquo;m a Product Manager with 4.5+ years across AI, SaaS, and lending. At Geta AI Labs, I lead a team
+            I&rsquo;m a Technical Product Manager with 4.5+ years across AI, SaaS, and lending. At Geta AI Labs, I lead a team
             of seven and prototype features in Claude Code before engineering handoff, which cut prototyping time by 40%.
             Before this, I owned the roadmap for a five-language voice AI product at LiaPlus AI and deployed lending
             platforms for NBFC clients at Synoriq.
@@ -27,7 +28,18 @@ export default function About() {
                 </div>
               ))}
             </dl>
-            <h3 className="mt-8 font-semibold">Awards and recognition</h3>
+            <h3 className="mt-8 font-semibold">Education</h3>
+            <ul className="mt-3 space-y-3 text-sm">
+              {education.map((e) => (
+                <li key={e.credential}>
+                  {e.credential}
+                  <span className="block text-soft">
+                    {e.institution}, {e.date}
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <h3 className="mt-8 font-semibold">Award</h3>
             <ul className="mt-3 space-y-3 text-sm">
               {awards.map((a) => (
                 <li key={a.title}>
