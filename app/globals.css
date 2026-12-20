@@ -143,7 +143,9 @@ input:focus-visible + span {
     pointer-events: none;
   }
 
-  .doors:has(a:is(:hover, :focus-visible)) li:not(:has(a:is(:hover, :focus-visible))) a {
+  /* Kept flat: Safari does not update a :has() nested inside :not() on hover. */
+  .doors:has(a:hover) li:not(:hover) a,
+  .doors:has(a:focus-visible) li:not(:focus-within) a {
     opacity: 0.07;
   }
 
@@ -294,7 +296,8 @@ input:focus-visible + span {
 
 .intro-count {
   --count: 100;
-  counter-reset: count var(--count);
+  /* Safari animates --count through decimals, which a counter rejects, so round it. */
+  counter-reset: count round(nearest, var(--count), 1);
   animation: intro-count 1.5s 0.1s cubic-bezier(0.3, 0, 0.4, 1) backwards;
 }
 
