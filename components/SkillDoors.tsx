@@ -63,21 +63,21 @@ export default function SkillDoors() {
                 className="flex w-48 flex-col lg:w-44"
               >
                 <span
-                  className="relative block h-80 border-x-[9px] border-t-[9px] border-[#f7f4ef] shadow-[0_0_0_1px_rgb(0_0_0/.12)] lg:h-80"
+                  className="relative block h-80 rounded-t-full border-x-[9px] border-t-[9px] border-[#f7f4ef] shadow-[0_0_0_1px_rgb(0_0_0/.12)] lg:h-80"
                   style={{
                     perspective: '900px',
                     background: 'radial-gradient(80% 60% at 50% 70%, #fff3d2, #eebf76 60%, #a8713a)',
                   }}
                 >
                   <span
-                    className="door-leaf absolute inset-0 flex flex-col gap-3 p-4"
+                    className="door-leaf absolute inset-0 flex rounded-t-full flex-col gap-3 p-4"
                     style={{
                       backgroundColor: c.paint,
                       backgroundImage:
                         'linear-gradient(100deg, rgb(255 255 255 / .14), transparent 45%, rgb(0 0 0 / .22))',
                     }}
                   >
-                    <span className="flex flex-[3] items-center justify-center border border-black/25 px-1 text-center text-xl leading-tight font-semibold text-white shadow-[inset_2px_2px_5px_rgb(0_0_0/.35),1px_1px_0_rgb(255_255_255/.14)] [text-shadow:0_1px_3px_rgb(0_0_0/.45)] lg:text-lg">
+                    <span className="flex flex-[3] items-center justify-center rounded-t-full border border-black/25 px-1 pt-6 text-center text-xl leading-tight font-semibold text-white shadow-[inset_2px_2px_5px_rgb(0_0_0/.35),1px_1px_0_rgb(255_255_255/.14)] [text-shadow:0_1px_3px_rgb(0_0_0/.45)] lg:text-lg">
                       {c.title}
                     </span>
                     <span className="flex-[2] border border-black/25 shadow-[inset_2px_2px_5px_rgb(0_0_0/.35),1px_1px_0_rgb(255_255_255/.14)]" />
