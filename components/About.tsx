@@ -11,14 +11,22 @@ export default function About() {
   return (
     <section id="about" className="bg-surface px-6 py-20 transition-colors duration-400 md:px-10 md:py-28">
       <div className="mx-auto max-w-6xl">
-        <h2 className="text-4xl font-semibold tracking-tight md:text-6xl">How I work.</h2>
+        <h2 className="text-4xl font-semibold tracking-tight md:text-6xl">About me.</h2>
         <div className="mt-10 grid gap-12 lg:grid-cols-[1.5fr_1fr] lg:gap-20">
-          <p className="text-xl leading-relaxed md:text-2xl md:leading-relaxed">
-            I&rsquo;m a Technical Product Manager with 4.5+ years across AI, SaaS, and lending. At Geta AI Labs, I lead a team
-            of seven and prototype features in Claude Code before engineering handoff, which cut prototyping time by 40%.
-            Before this, I owned the roadmap for a five-language voice AI product at LiaPlus AI and deployed lending
-            platforms for NBFC clients at Synoriq.
-          </p>
+          <div className="space-y-6 text-xl leading-relaxed md:text-2xl md:leading-relaxed">
+            <p>
+              I&rsquo;m a Product Manager with 4.5+ years of experience in AI, SaaS, and digital lending.
+            </p>
+            <p>
+              I started at Synoriq, where I worked on lending platforms for 5+ NBFC clients and helped cut development
+              rework by 60%. I then moved to LiaPlus AI, where I owned the roadmap for a voice AI product in five
+              languages and contributed to the MeitY Mitra government launch.
+            </p>
+            <p>
+              Today I&rsquo;m at Geta AI Labs, working on AI products for web, WhatsApp, and voice. I coordinate a team
+              of seven, and we&rsquo;ve shipped 15+ features.
+            </p>
+          </div>
           <div>
             <dl className="divide-y divide-line border-y border-line">
               {METRICS.map((m) => (

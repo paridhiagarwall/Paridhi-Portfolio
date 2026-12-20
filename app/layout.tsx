@@ -30,24 +30,24 @@ const introScript = `try{if(location.pathname!=='/'||location.hash||matchMedia('
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'Paridhi Agarwal | Technical Product Manager, AI and SaaS',
+    default: 'Paridhi Agarwal | Product Manager, AI and SaaS',
     template: '%s | Paridhi Agarwal',
   },
   description:
-    "Technical Product Manager with 4.5+ years across AI, SaaS, and lending. Leads a team of seven at Geta AI Labs and has shipped 15+ features across web, WhatsApp, and voice.",
+    "Product Manager with 4.5+ years across AI, SaaS, and lending. Coordinates a team of seven at Geta AI Labs that has shipped 15+ features across web, WhatsApp, and voice.",
   openGraph: {
-    title: 'Paridhi Agarwal | Technical Product Manager, AI and SaaS',
+    title: 'Paridhi Agarwal | Product Manager, AI and SaaS',
     description:
-      "Technical Product Manager with 4.5+ years across AI, SaaS, and lending. Leads a team of seven at Geta AI Labs and has shipped 15+ features across web, WhatsApp, and voice.",
+      "Product Manager with 4.5+ years across AI, SaaS, and lending. Coordinates a team of seven at Geta AI Labs that has shipped 15+ features across web, WhatsApp, and voice.",
     url: SITE_URL,
     siteName: 'Paridhi Agarwal',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Paridhi Agarwal | Technical Product Manager, AI and SaaS',
+    title: 'Paridhi Agarwal | Product Manager, AI and SaaS',
     description:
-      "Technical Product Manager with 4.5+ years across AI, SaaS, and lending. Leads a team of seven at Geta AI Labs and has shipped 15+ features across web, WhatsApp, and voice.",
+      "Product Manager with 4.5+ years across AI, SaaS, and lending. Coordinates a team of seven at Geta AI Labs that has shipped 15+ features across web, WhatsApp, and voice.",
   },
 };
 
