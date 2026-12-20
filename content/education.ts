@@ -9,7 +9,7 @@ export const education: EducationEntry[] = [
 ];
 
 export const facts = {
-  experience: '4.5 years in product',
+  experience: '4.5+ years in product',
   basedIn: 'Pune, India',
   resumeHref: '/Paridhi_Agarwal_Resume.pdf',
   email: 'paridhi.pm.agarwal@gmail.com',

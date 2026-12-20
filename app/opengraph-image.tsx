@@ -19,7 +19,7 @@ export default function OpengraphImage() {
         }}
       >
         <div style={{ display: 'flex', fontSize: 28, color: '#57524e' }}>
-          Product Manager at Geta.ai Labs
+          Product Manager at Geta AI Labs
         </div>
         <div style={{ display: 'flex', flexDirection: 'column' }}>
           <div style={{ display: 'flex', fontSize: 92, fontWeight: 700, color: '#1a1817' }}>Paridhi Agarwal</div>
