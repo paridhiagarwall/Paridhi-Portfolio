@@ -13,7 +13,7 @@ const personJsonLd = {
   jobTitle: 'Product Manager',
   url: SITE_URL,
   email: `mailto:${facts.email}`,
-  worksFor: { '@type': 'Organization', name: 'Geta.ai Labs' },
+  worksFor: { '@type': 'Organization', name: 'Geta AI Labs' },
   alumniOf: { '@type': 'CollegeOrUniversity', name: 'University of Delhi' },
   address: { '@type': 'PostalAddress', addressLocality: facts.basedIn },
   sameAs: [facts.linkedin, facts.github],
@@ -34,11 +34,11 @@ export const metadata: Metadata = {
     template: '%s | Paridhi Agarwal',
   },
   description:
-    "Product Manager with 4.5 years across AI, SaaS, and lending. Leads a team of seven at Geta.ai Labs and has shipped 15+ features across web, WhatsApp, and voice.",
+    "Product Manager with 4.5+ years across AI, SaaS, and lending. Leads a team of seven at Geta AI Labs and has shipped 15+ features across web, WhatsApp, and voice.",
   openGraph: {
     title: 'Paridhi Agarwal | Product Strategy, AI & Innovation',
     description:
-      "Product Manager with 4.5 years across AI, SaaS, and lending. Leads a team of seven at Geta.ai Labs and has shipped 15+ features across web, WhatsApp, and voice.",
+      "Product Manager with 4.5+ years across AI, SaaS, and lending. Leads a team of seven at Geta AI Labs and has shipped 15+ features across web, WhatsApp, and voice.",
     url: SITE_URL,
     siteName: 'Paridhi Agarwal',
     type: 'website',
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Paridhi Agarwal | Product Strategy, AI & Innovation',
     description:
-      "Product Manager with 4.5 years across AI, SaaS, and lending. Leads a team of seven at Geta.ai Labs and has shipped 15+ features across web, WhatsApp, and voice.",
+      "Product Manager with 4.5+ years across AI, SaaS, and lending. Leads a team of seven at Geta AI Labs and has shipped 15+ features across web, WhatsApp, and voice.",
   },
 };
 
