@@ -137,3 +137,31 @@ a:is(:hover, :focus-visible):not([data-open='true']) > * > .door-leaf {
     overflow-x: auto;
   }
 }
+
+/* Cursors are plain images, so they never lag behind the mouse. The key appears only over doors. */
+@media (pointer: fine) {
+  :root {
+    --cursor: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2732%27 height=%2732%27 viewBox=%270 0 32 32%27%3E%3Cpath d=%27M3 2.5 L27 15.5 L16 18.8 L11.5 29.5 Z%27 fill=%27%231b1917%27 stroke=%27%23fbf8f2%27 stroke-width=%272%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E") 3 3, auto;
+    --cursor-action: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2732%27 height=%2732%27 viewBox=%270 0 32 32%27%3E%3Cpath d=%27M3 2.5 L27 15.5 L16 18.8 L11.5 29.5 Z%27 fill=%27%23c9993f%27 stroke=%27%232b2013%27 stroke-width=%272%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E") 3 3, pointer;
+    --cursor-key: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2732%27 height=%2732%27 viewBox=%270 0 32 32%27%3E%3Cg fill=%27none%27 stroke-linecap=%27round%27 stroke=%27%232b2013%27 stroke-width=%276%27%3E%3Cpath d=%27M4 4 L18 18 M8.5 8.5 L5 12 M12 12 L8.5 15.5%27/%3E%3Ccircle cx=%2722%27 cy=%2722%27 r=%275%27/%3E%3C/g%3E%3Cg fill=%27none%27 stroke-linecap=%27round%27 stroke=%27%23e3b964%27 stroke-width=%273%27%3E%3Cpath d=%27M4 4 L18 18 M8.5 8.5 L5 12 M12 12 L8.5 15.5%27/%3E%3Ccircle cx=%2722%27 cy=%2722%27 r=%275%27/%3E%3C/g%3E%3C/svg%3E") 4 4, pointer;
+  }
+
+  :root[data-theme='dark'] {
+    --cursor: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2732%27 height=%2732%27 viewBox=%270 0 32 32%27%3E%3Cpath d=%27M3 2.5 L27 15.5 L16 18.8 L11.5 29.5 Z%27 fill=%27%23fbf8f2%27 stroke=%27%231b1917%27 stroke-width=%272%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E") 3 3, auto;
+  }
+
+  html {
+    cursor: var(--cursor);
+  }
+
+  a,
+  button:not(:disabled),
+  label,
+  select {
+    cursor: var(--cursor-action);
+  }
+
+  a[data-open] {
+    cursor: var(--cursor-key);
+  }
+}
