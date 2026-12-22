@@ -17,7 +17,9 @@ const CONTINENTS: [number, number][][] = [
   // Eurasia (Europe + Asia, simplified)
   [
     [71, 25], [70, 60], [66, 90], [60, 130], [50, 140], [35, 140], [20, 110], [10, 106],
-    [1, 104], [8, 98], [16, 97], [22, 91], [21, 87], [15, 80], [8, 77], [19, 73], [23, 68],
+    [1, 104], [8, 98], [16, 97], [22, 91.5], [21.6, 89], [21.5, 87], [19.8, 86], [17.7, 83.3], [16, 81.5], [13, 80.3],
+    [10.3, 79.8], [8.1, 77.5], [10, 76.2], [12.8, 74.8], [15.5, 73.8], [19, 72.8], [21, 72.6],
+    [22.3, 70], [23, 68.5], [24.8, 66.8],
     [25, 61], [22, 59], [13, 45], [25, 35], [35, 27], [45, 15], [55, 5], [60, 10], [65, 20],
   ],
   // North America
@@ -54,17 +56,19 @@ function isLand(lat: number, lon: number) {
 }
 
 const RAD = Math.PI / 180;
-const TILT = 0.3;
-const INDIA_FACING = -78 * RAD;
+// Tilted and turned so central India sits in the middle, then zoomed so the pins spread out.
+const TILT = 21 * RAD;
+const ZOOM = 1.35;
+const INDIA_FACING = -79 * RAD;
 // The globe rocks gently around India instead of spinning, so the marked cities stay in view.
-const SWAY = 0.38;
+const SWAY = 0.1;
 const SWAY_PER_MS = 0.00022;
 const ACCENT = '#a8622f';
 
 const JOURNEY = journeyPoints.map((p) => ({ name: p.pin, lat: p.lat * RAD, lon: p.lon * RAD }));
 const PREFERRED = relocationPreference
   .filter((city) => !journeyPoints.some((p) => p.pin === city))
-  .map((city) => ({ lat: cityCoords[city][0] * RAD, lon: cityCoords[city][1] * RAD }));
+  .map((city) => ({ name: city, lat: cityCoords[city][0] * RAD, lon: cityCoords[city][1] * RAD }));
 // Labels sit to the side with the most room, so the three close-together pins don't collide.
 const LABEL_OFFSET: Record<string, [number, number]> = { Jaipur: [-1, -10], 'New Delhi': [1, -12], Pune: [-1, 10] };
 
@@ -89,8 +93,8 @@ export default function DotGlobe() {
     if (!canvas || !ctx) return;
 
     const layers = [
-      { dots: sampleDots(4, false), color: 'rgb(139 133 128 / 0.45)', size: 1.4 },
-      { dots: sampleDots(2.2, true), color: 'rgb(168 98 47 / 0.55)', size: 2.2 },
+      { dots: sampleDots(2.4, false), color: 'rgb(139 133 128 / 0.5)', size: 1.4 },
+      { dots: sampleDots(1, true), color: 'rgb(168 98 47 / 0.75)', size: 2.2 },
     ];
     const sinTilt = Math.sin(TILT);
     const cosTilt = Math.cos(TILT);
@@ -119,6 +123,7 @@ export default function DotGlobe() {
       const css = getComputedStyle(document.documentElement);
       const ink = css.getPropertyValue('--ink').trim() || '#1a1818';
       const paper = css.getPropertyValue('--paper').trim() || '#f7f4ef';
+      const soft = css.getPropertyValue('--soft').trim() || '#6b655f';
 
       // The career path, Jaipur to New Delhi to Pune, as arcs lifted off the surface.
       ctx.strokeStyle = ACCENT;
@@ -141,14 +146,25 @@ export default function DotGlobe() {
       ctx.setLineDash([]);
 
       // Cities I'd move to: small open rings.
-      ctx.strokeStyle = ink;
+      const pins = JOURNEY.map((pin) => project(pin.lat, pin.lon, radius));
       ctx.lineWidth = 1.4;
+      ctx.font = '500 12px Onest, ui-sans-serif, system-ui, sans-serif';
+      ctx.textBaseline = 'middle';
+      ctx.textAlign = 'left';
       for (const city of PREFERRED) {
         const p = project(city.lat, city.lon, radius);
         if (!p) continue;
+        ctx.strokeStyle = ink;
         ctx.beginPath();
         ctx.arc(p.x, p.y, 3.5, 0, Math.PI * 2);
         ctx.stroke();
+        // Noida and Gurugram sit under the New Delhi pin, so they go unnamed. A city just beside a pin
+        // (Mumbai next to Pune) is named on its far side.
+        const near = Math.min(...pins.map((q) => (q ? Math.hypot(q.x - p.x, q.y - p.y) : Infinity)));
+        if (near < 8) continue;
+        ctx.fillStyle = soft;
+        const w = ctx.measureText(city.name).width;
+        ctx.fillText(city.name, near < 20 ? p.x - 8 - w : p.x + 8, p.y);
       }
 
       // Where I've been: solid pins with a soft pulse and a name.
@@ -197,7 +213,7 @@ export default function DotGlobe() {
 
     function draw() {
       if (!ctx) return;
-      const radius = Math.min(width, height) * 0.42;
+      const radius = Math.min(width, height) * ZOOM;
       ctx.clearRect(0, 0, width, height);
       ctx.globalAlpha = 1;
       for (const { dots, color, size } of layers) {
@@ -248,5 +264,5 @@ export default function DotGlobe() {
     };
   }, []);
 
-  return <canvas ref={ref} aria-hidden className="h-[360px] w-full md:h-[440px]" />;
+  return <canvas ref={ref} aria-hidden className="h-[360px] w-full [mask-image:radial-gradient(closest-side,#000_86%,transparent)] md:h-[440px]" />;
 }
