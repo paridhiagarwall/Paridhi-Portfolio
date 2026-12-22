@@ -6,11 +6,11 @@ import { facts } from '@/content/education';
 
 // Every number here must also appear in the resume PDF.
 const ROWS = [
-  { skill: 'Product Strategy', stat: '16+', unit: 'PRDs' },
-  { skill: 'Artificial Intelligence', stat: '6+', unit: 'AI modules' },
-  { skill: 'Data and Decision Science', stat: '6+', unit: 'dashboards' },
+  { skill: 'Product Strategy', stat: '50+', unit: 'user stories' },
+  { skill: 'Artificial Intelligence', stat: '17+', unit: 'clients' },
+  { skill: 'Data and Decision Science', stat: '8+', unit: 'dashboards' },
   { skill: 'Product Execution', stat: '15+', unit: 'features' },
-  { skill: 'Technical Fluency', stat: '15+', unit: 'integrations' },
+  { skill: 'Technical Fluency', stat: '14+', unit: 'integrations' },
 ];
 
 const EMBERS = Array.from({ length: 26 }, (_, i) => ({

@@ -35,11 +35,11 @@ export const metadata: Metadata = {
     template: '%s | Paridhi Agarwal',
   },
   description:
-    "Product Manager with 4.5+ years across AI, SaaS, and lending. Coordinates a team of seven at Geta AI Labs that has shipped 15+ features across web, WhatsApp, and voice.",
+    "Product Manager with 4.5+ years across B2B and B2C AI SaaS, e-commerce, education, and BFSI lending. Delivered 60+ features and wrote 150+ PRDs, BRDs, and user stories.",
   openGraph: {
     title: 'Paridhi Agarwal | Product Manager, AI and SaaS',
     description:
-      "Product Manager with 4.5+ years across AI, SaaS, and lending. Coordinates a team of seven at Geta AI Labs that has shipped 15+ features across web, WhatsApp, and voice.",
+      "Product Manager with 4.5+ years across B2B and B2C AI SaaS, e-commerce, education, and BFSI lending. Delivered 60+ features and wrote 150+ PRDs, BRDs, and user stories.",
     url: SITE_URL,
     siteName: 'Paridhi Agarwal',
     type: 'website',
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Paridhi Agarwal | Product Manager, AI and SaaS',
     description:
-      "Product Manager with 4.5+ years across AI, SaaS, and lending. Coordinates a team of seven at Geta AI Labs that has shipped 15+ features across web, WhatsApp, and voice.",
+      "Product Manager with 4.5+ years across B2B and B2C AI SaaS, e-commerce, education, and BFSI lending. Delivered 60+ features and wrote 150+ PRDs, BRDs, and user stories.",
   },
 };
 
