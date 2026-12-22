@@ -25,7 +25,10 @@ export default async function SkillPage({ params }: Props) {
   const index = capabilities.findIndex((c) => c.id === slug);
   if (index < 0) notFound();
   const skill = capabilities[index];
-  const next = capabilities[(index + 1) % capabilities.length];
+  const next =
+    index < capabilities.length - 1
+      ? { href: `/skills/${capabilities[index + 1].id}`, title: capabilities[index + 1].title }
+      : { href: '/work', title: 'Things I Built' };
 
   return (
     <>
@@ -84,7 +87,7 @@ export default async function SkillPage({ params }: Props) {
           </div>
 
           <Link
-            href={`/skills/${next.id}`}
+            href={next.href}
             className="mt-20 block border-t border-line pt-8 text-3xl font-semibold tracking-tight hover:underline md:text-5xl"
           >
             <span className="mb-2 block text-lg font-normal tracking-normal text-soft">Next door</span>

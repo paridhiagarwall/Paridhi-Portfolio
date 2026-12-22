@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import ArrowLabel from './ArrowLabel';
 import FlipPad from './FlipPad';
 import LocalTime from './LocalTime';
@@ -32,9 +33,9 @@ export default function Hero() {
             <a href="#contact" className="group flex items-center gap-4 rounded-full bg-ink py-1.5 pr-1.5 pl-6 font-medium text-paper">
               <ArrowLabel>Get in touch</ArrowLabel>
             </a>
-            <a href="#work" className="flex min-h-13 items-center rounded-full border border-line px-6 font-medium hover:border-ink">
+            <Link href="/work" className="flex min-h-13 items-center rounded-full border border-line px-6 font-medium hover:border-ink">
               See my work
-            </a>
+            </Link>
           </div>
         </div>
 

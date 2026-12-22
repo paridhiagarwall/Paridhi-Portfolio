@@ -25,7 +25,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
 
   return (
     <main className="mx-auto min-h-screen max-w-3xl px-6 py-24 md:px-10">
-      <Link href="/#work" className="text-sm text-soft hover:text-ink">
+      <Link href="/work" className="text-sm text-soft hover:text-ink">
         &larr; Back to work
       </Link>
 

@@ -8,7 +8,6 @@ import ArrowLabel from './ArrowLabel';
 import LocalTime from './LocalTime';
 
 const PAGE_LINKS = [
-  ['#work', 'Work'],
   ['#experience', 'My story'],
   ['#insights', 'Newsletter'],
 ];
