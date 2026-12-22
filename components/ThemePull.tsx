@@ -34,12 +34,14 @@ const clamp = (n: number, min: number, max: number) => Math.max(min, Math.min(ma
 export default function ThemePull() {
   const wrapRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const iconRef = useRef<HTMLButtonElement>(null);
   const knobRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const wrap = wrapRef.current!;
     const canvas = canvasRef.current!;
     const knob = knobRef.current!;
+    const icon = iconRef.current!;
     const ctx = canvas.getContext('2d')!;
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -112,6 +114,9 @@ export default function ThemePull() {
       let fromRight = 16;
       if (vw >= 1200 && resume) fromRight = Math.max(22, vw - resume.getBoundingClientRect().right - 26);
       anchorX = W - fromRight;
+      // Below the first screen a sun/moon button stands where the cord hangs.
+      icon.style.left = `${Math.min(vw - fromRight - 20, vw - 56)}px`;
+      icon.style.top = vw >= 1200 ? '12px' : '76px';
 
       seg = (length + hidden) / SEGMENTS;
       const lift = dropped ? 0 : length + 40;
@@ -473,6 +478,8 @@ export default function ThemePull() {
       wrap.style.transform = away ? 'translateY(-100%)' : '';
       wrap.style.opacity = away ? '0' : '';
       knob.tabIndex = away ? -1 : 0;
+      icon.dataset.show = String(away);
+      icon.tabIndex = away ? 0 : -1;
     }
     onScroll();
     addEventListener('scroll', onScroll, { passive: true });
@@ -510,19 +517,56 @@ export default function ThemePull() {
   }, []);
 
   return (
-    <div
-      ref={wrapRef}
-      className="pointer-events-none fixed top-0 right-0 z-[60] overflow-hidden transition-[transform,opacity] duration-500 ease-out"
-    >
-      <canvas ref={canvasRef} aria-hidden className="absolute inset-0 h-full w-full" />
+    <>
       <button
-        ref={knobRef}
+        ref={iconRef}
         type="button"
-        aria-label="Switch light or dark (pull the cord)"
-        title="Pull for light or dark"
-        onClick={(e) => e.preventDefault()}
-        className="pointer-events-auto absolute top-0 left-0 -mt-8 -ml-8 h-16 w-16 cursor-grab touch-none rounded-full focus-visible:outline-2 focus-visible:-outline-offset-[10px] focus-visible:outline-ink"
-      />
-    </div>
+        data-show="false"
+        tabIndex={-1}
+        onClick={toggleTheme}
+        aria-label="Switch light or dark"
+        title="Switch light or dark"
+        className="theme-icon fixed z-[60] grid h-10 w-10 place-items-center rounded-full border border-line bg-paper text-ink shadow-sm transition-[opacity,transform] duration-500 hover:border-ink"
+      >
+        <svg
+          aria-hidden
+          viewBox="0 0 24 24"
+          className="theme-moon h-5 w-5"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.7"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" />
+        </svg>
+        <svg
+          aria-hidden
+          viewBox="0 0 24 24"
+          className="theme-sun h-5 w-5"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.7"
+          strokeLinecap="round"
+        >
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+        </svg>
+      </button>
+      <div
+        ref={wrapRef}
+        className="pointer-events-none fixed top-0 right-0 z-[60] overflow-hidden transition-[transform,opacity] duration-500 ease-out"
+      >
+        <canvas ref={canvasRef} aria-hidden className="absolute inset-0 h-full w-full" />
+        <button
+          ref={knobRef}
+          type="button"
+          aria-label="Switch light or dark (pull the cord)"
+          title="Pull for light or dark"
+          onClick={(e) => e.preventDefault()}
+          className="pointer-events-auto absolute top-0 left-0 -mt-8 -ml-8 h-16 w-16 cursor-grab touch-none rounded-full focus-visible:outline-2 focus-visible:-outline-offset-[10px] focus-visible:outline-ink"
+        />
+      </div>
+    </>
   );
 }
