@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { education } from '@/content/education';
 import { experience } from '@/content/experience';
 import Highlight from './Highlight';
 
@@ -118,7 +119,7 @@ export default function StoryTimeline() {
               ref={(el) => {
                 rows.current[i] = el;
               }}
-              className={`pb-16 pl-8 transition-opacity duration-500 last:pb-0 lg:pb-32 lg:pl-10 lg:last:pb-24 ${i === active ? '' : 'opacity-45'}`}
+              className={`pb-16 pl-8 transition-opacity duration-500 lg:pb-32 lg:pl-10 ${i === active ? '' : 'opacity-45'}`}
             >
               <p className="text-sm text-soft">{job.dates.replace('—', 'to')}</p>
               <h3 className="mt-1 text-2xl font-semibold tracking-tight md:text-3xl">{job.role}</h3>
@@ -152,6 +153,19 @@ export default function StoryTimeline() {
               </p>
             </li>
           ))}
+          <li className="pl-8 lg:pb-24 lg:pl-10">
+            <h3 className="text-2xl font-semibold tracking-tight md:text-3xl">Education</h3>
+            <ul className="mt-4 space-y-3">
+              {education.map((e) => (
+                <li key={e.credential}>
+                  <span className="font-medium">{e.credential}</span>
+                  <span className="block text-soft">
+                    {e.institution}, {e.date}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </li>
         </ol>
       </div>
     </section>
