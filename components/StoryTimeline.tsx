@@ -132,6 +132,24 @@ export default function StoryTimeline() {
                   </li>
                 ))}
               </ul>
+              <p className="mt-6 flex gap-3 rounded-2xl border border-line bg-paper/60 p-4 text-sm">
+                <svg aria-hidden viewBox="0 0 24 24" className="mt-0.5 h-5 w-5 shrink-0 text-ink">
+                  <path
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.6"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4ZM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"
+                  />
+                </svg>
+                <span>
+                  <span className="font-semibold">
+                    {job.award.title}, {job.award.year}
+                  </span>
+                  <span className="block text-soft">{job.award.note}</span>
+                </span>
+              </p>
             </li>
           ))}
         </ol>

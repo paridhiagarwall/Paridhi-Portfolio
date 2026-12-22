@@ -1,8 +1,6 @@
-import { awards } from '@/content/awards';
 import { education } from '@/content/education';
-import Highlight from './Highlight';
 
-// Career totals from the resume summary. They appear only here, so the rest of the page can tell the story.
+// Career totals from the resume summary. They appear only here. Story and the doors carry the per-job proof.
 const METRICS = [
   { value: '4.5+', label: 'years in product' },
   { value: '60+', label: 'features delivered' },
@@ -17,11 +15,11 @@ export default function About() {
         <div className="mt-10 grid gap-12 lg:grid-cols-[1.5fr_1fr] lg:gap-20">
           <div className="space-y-6 text-xl leading-relaxed md:text-2xl md:leading-relaxed">
             <p>
-              I&rsquo;m a Product Manager who has worked across B2B and B2C AI SaaS, e-commerce, education, and BFSI
-              lending.
+              I&rsquo;m a Product Manager who has worked across e-commerce, education, and BFSI lending.
             </p>
             <p>
-              <Highlight text="I started on loan origination and loan management systems at Synoriq, moved to multilingual voice AI at LiaPlus AI, and now work on agentic AI at Geta AI Labs." />
+              I started on loan origination and loan management systems, moved to multilingual voice AI, and now work on
+              agentic AI.
             </p>
             <p>
               The job has stayed the same at its core: find the real problem, write it down clearly, and stay with the
@@ -45,15 +43,6 @@ export default function About() {
                   <span className="block text-soft">
                     {e.institution}, {e.date}
                   </span>
-                </li>
-              ))}
-            </ul>
-            <h3 className="mt-8 font-semibold">Awards</h3>
-            <ul className="mt-3 space-y-3 text-sm">
-              {awards.map((a) => (
-                <li key={a.title}>
-                  {a.title}
-                  <span className="block text-soft">{a.note}</span>
                 </li>
               ))}
             </ul>

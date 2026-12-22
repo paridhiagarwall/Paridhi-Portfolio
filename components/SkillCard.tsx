@@ -4,13 +4,13 @@ import Image from 'next/image';
 import { useRef, type PointerEvent } from 'react';
 import { facts } from '@/content/education';
 
-// Every number here must also appear in the resume PDF.
+// The tools behind each door, from the resume's Tools list. Numbers live in the doors, not here.
 const ROWS = [
-  { skill: 'Product Strategy', stat: '50+', unit: 'user stories' },
-  { skill: 'Artificial Intelligence', stat: '17+', unit: 'clients' },
-  { skill: 'Data and Decision Science', stat: '8+', unit: 'dashboards' },
-  { skill: 'Product Execution', stat: '15+', unit: 'features' },
-  { skill: 'Technical Fluency', stat: '14+', unit: 'integrations' },
+  { skill: 'Product Strategy', tools: 'Figma, Miro' },
+  { skill: 'Artificial Intelligence', tools: 'Claude Code, n8n' },
+  { skill: 'Data and Decision Science', tools: 'Power BI, SQL' },
+  { skill: 'Product Execution', tools: 'Jira, Confluence' },
+  { skill: 'Technical Fluency', tools: 'Postman, GitHub' },
 ];
 
 const EMBERS = Array.from({ length: 26 }, (_, i) => ({
@@ -124,9 +124,7 @@ export default function SkillCard({ className = '' }: { className?: string }) {
                       {ROWS.map((r) => (
                         <li key={r.skill} className="flex items-baseline justify-between gap-2 py-1">
                           <span className="font-semibold">{r.skill}</span>
-                          <span className="whitespace-nowrap">
-                            <b className="text-base">{r.stat}</b> {r.unit}
-                          </span>
+                          <span className="whitespace-nowrap">{r.tools}</span>
                         </li>
                       ))}
                     </ul>
