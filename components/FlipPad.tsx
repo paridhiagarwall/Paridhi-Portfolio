@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 
 // Product Manager first; the rest are the sides of that job a recruiter hires for. The hero line below matches them.
-const ROLES = ['Product Manager', 'AI Product Builder', 'Product Strategist', 'Roadmap Owner', 'Delivery Lead'];
+const ROLES = ['Product Manager', 'AI Product Builder', 'Product Strategist', 'Roadmap Owner', 'Team Lead'];
 
 function Page({ index, className = '' }: { index: number; className?: string }) {
   return (
