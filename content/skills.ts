@@ -20,7 +20,7 @@ export interface CapabilityDimension {
 export const capabilities: CapabilityDimension[] = [
   {
     id: 'product-strategy',
-    title: 'Product Strategy',
+    title: 'Discovery & Specs',
     summary:
       'Product discovery, competitive analysis, roadmapping, prioritization, MVP scoping, PRDs, BRDs, and user stories.',
     paint: '#24405c',
@@ -50,7 +50,7 @@ export const capabilities: CapabilityDimension[] = [
   },
   {
     id: 'artificial-intelligence',
-    title: 'Artificial Intelligence',
+    title: 'AI Agents',
     summary:
       'Conversational AI, voice agents, LLM workflows, prompt engineering, AI knowledge bases, MCP, and workflow automation.',
     paint: '#6d2f38',
@@ -80,7 +80,7 @@ export const capabilities: CapabilityDimension[] = [
   },
   {
     id: 'data-decision-science',
-    title: 'Data and Decision Science',
+    title: 'Data & Insights',
     summary: 'Product analytics, KPIs and OKRs, A/B testing, SQL (PostgreSQL), MongoDB, and Power BI.',
     paint: '#59694a',
     evidence: [
@@ -109,7 +109,7 @@ export const capabilities: CapabilityDimension[] = [
   },
   {
     id: 'product-execution',
-    title: 'Product Execution',
+    title: 'Delivery & Launch',
     summary:
       'Agile and Scrum, sprint planning, stakeholder management, cross-functional collaboration, UAT, release readiness, Jira, and Confluence.',
     paint: '#a5642c',
@@ -139,7 +139,7 @@ export const capabilities: CapabilityDimension[] = [
   },
   {
     id: 'technical-fluency',
-    title: 'Technical Fluency',
+    title: 'Tech & Quality',
     summary:
       'REST APIs, WhatsApp Business API, webhooks, JSON, system integration, Playwright, JMeter, RBAC, and DPDP compliance.',
     paint: '#4b4a63',

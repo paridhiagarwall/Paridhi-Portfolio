@@ -6,11 +6,11 @@ import { facts } from '@/content/education';
 
 // The tools behind each door, from the resume's Tools list. Numbers live in the doors, not here.
 const ROWS = [
-  { skill: 'Product Strategy', tools: 'Figma, Miro' },
-  { skill: 'Artificial Intelligence', tools: 'Claude Code, n8n' },
-  { skill: 'Data and Decision Science', tools: 'Power BI, SQL' },
-  { skill: 'Product Execution', tools: 'Jira, Confluence' },
-  { skill: 'Technical Fluency', tools: 'Postman, GitHub' },
+  { skill: 'Discovery & Specs', tools: 'Figma, Miro' },
+  { skill: 'AI Agents', tools: 'Claude Code, n8n' },
+  { skill: 'Data & Insights', tools: 'Power BI, SQL' },
+  { skill: 'Delivery & Launch', tools: 'Jira, Confluence' },
+  { skill: 'Tech & Quality', tools: 'Postman, GitHub' },
 ];
 
 const EMBERS = Array.from({ length: 26 }, (_, i) => ({
