@@ -10,7 +10,7 @@ function Page({ index, className = '' }: { index: number; className?: string }) 
     <span
       className={`absolute inset-0 flex items-center rounded-2xl bg-gradient-to-b from-[#fffefb] to-[#f3f0e8] px-5 text-[#141211] md:px-7 ${className}`}
     >
-      <span className="text-[clamp(1.6rem,7.4vw,3.6rem)] font-bold tracking-tight whitespace-nowrap lg:text-[clamp(2.4rem,4.3vw,3.6rem)]">
+      <span className="text-[clamp(1.6rem,7.4vw,3.6rem)] font-bold tracking-tight whitespace-nowrap lg:text-[clamp(2rem,min(4.3vw,7svh),3.6rem)]">
         {ROLES[index]}
       </span>
       <span className="absolute right-4 bottom-2 text-xs text-[#6b655f] tabular-nums">
@@ -41,7 +41,7 @@ export default function FlipPad() {
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
-      className="relative block h-28 w-full max-w-[36rem] -rotate-[1.5deg] cursor-pointer text-left md:h-36"
+      className="relative block h-28 w-full max-w-[36rem] -rotate-[1.5deg] cursor-pointer text-left md:h-36 lg:h-[min(9rem,17svh)]"
       style={{ perspective: '1100px' }}
     >
       <span className="absolute inset-0 translate-x-2.5 translate-y-3 rounded-2xl bg-[#141211] shadow-2xl" />

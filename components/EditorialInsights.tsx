@@ -5,7 +5,7 @@ const [featured, second] = newsletters;
 
 export default function EditorialInsights() {
   return (
-    <section id="insights" className="bg-surface py-20 transition-colors duration-400 md:py-28">
+    <section id="insights" className="bg-surface py-20 transition-colors duration-400 md:py-28 lg:py-[min(7rem,10svh)]">
       <div className="mx-auto max-w-6xl px-6 md:px-10 xl:px-0">
         <h2 className="wipe text-4xl font-semibold tracking-tight md:text-6xl">Newsletter.</h2>
         <p className="mt-4 text-lg text-soft">

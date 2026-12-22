@@ -3,7 +3,7 @@ import { journeyPoints, relocationPreference, relocationNote, remoteNote } from 
 
 export default function LocationGlobe() {
   return (
-    <section id="journey" className="px-6 py-20 md:px-10 md:py-28">
+    <section id="journey" className="px-6 py-20 md:px-10 md:py-28 lg:py-[min(7rem,10svh)]">
       <div className="mx-auto grid max-w-6xl gap-12 md:grid-cols-2 md:items-center">
         <div>
           <h2 className="wipe text-4xl font-semibold tracking-tight md:text-6xl">
