@@ -42,8 +42,7 @@ export default function Nav({ initial = '#top' }: { initial?: string }) {
 
   return (
     <>
-      {/* Same cord at every screen size, hanging in the page's right margin so the knob stays clear of the text. */}
-      <ThemePull length={84} className="fixed top-0 right-0 z-[60] origin-top-right scale-[.8]" />
+      <ThemePull className="fixed top-0 right-5 z-[60] hidden xl:block" />
       <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-paper/90 px-6 backdrop-blur-md transition-colors duration-400 md:px-10">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6">
           <nav aria-label="Main" className="hidden gap-6 lg:flex">
@@ -76,6 +75,7 @@ export default function Nav({ initial = '#top' }: { initial?: string }) {
               >
                 Resume
               </a>
+            <ThemeButton className="rounded-full border border-line px-3 py-2 text-sm whitespace-nowrap xl:hidden" />
             </div>
 
             <button
