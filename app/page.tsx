@@ -1,7 +1,6 @@
 import IntroLoader from '@/components/IntroLoader';
 import Nav from '@/components/Nav';
 import Hero from '@/components/Hero';
-import About from '@/components/About';
 import SkillDoors from '@/components/SkillDoors';
 import Work from '@/components/Work';
 import StoryTimeline from '@/components/StoryTimeline';
@@ -16,7 +15,6 @@ export default function Home() {
       <Nav />
       <main>
         <Hero />
-        <About />
         <SkillDoors />
         <Work />
         <StoryTimeline />

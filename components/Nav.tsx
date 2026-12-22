@@ -9,7 +9,6 @@ import ThemePull, { ThemeButton } from './ThemePull';
 
 const LINKS = [
   { href: '#top', label: 'Home' },
-  { href: '#about', label: 'About' },
   { href: '#skills', label: 'Skills' },
   { href: '#work', label: 'Work' },
   { href: '#experience', label: 'My story' },
