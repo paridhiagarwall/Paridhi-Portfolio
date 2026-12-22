@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import { cityCoords, journeyPoints, relocationPreference } from '@/content/journey';
 
 /**
  * Simplified continent outlines ([lat, lon] degrees), coarse but
@@ -15,8 +16,9 @@ const CONTINENTS: [number, number][][] = [
   ],
   // Eurasia (Europe + Asia, simplified)
   [
-    [71, 25], [70, 60], [66, 90], [60, 130], [50, 140], [35, 140], [20, 110], [8, 100],
-    [5, 80], [10, 60], [15, 45], [25, 35], [35, 27], [45, 15], [55, 5], [60, 10], [65, 20],
+    [71, 25], [70, 60], [66, 90], [60, 130], [50, 140], [35, 140], [20, 110], [10, 106],
+    [1, 104], [8, 98], [16, 97], [22, 91], [21, 87], [15, 80], [8, 77], [19, 73], [23, 68],
+    [25, 61], [22, 59], [13, 45], [25, 35], [35, 27], [45, 15], [55, 5], [60, 10], [65, 20],
   ],
   // North America
   [
@@ -53,8 +55,18 @@ function isLand(lat: number, lon: number) {
 
 const RAD = Math.PI / 180;
 const TILT = 0.3;
-const SPIN_PER_MS = 0.00012;
 const INDIA_FACING = -78 * RAD;
+// The globe rocks gently around India instead of spinning, so the marked cities stay in view.
+const SWAY = 0.38;
+const SWAY_PER_MS = 0.00022;
+const ACCENT = '#a8622f';
+
+const JOURNEY = journeyPoints.map((p) => ({ name: p.pin, lat: p.lat * RAD, lon: p.lon * RAD }));
+const PREFERRED = relocationPreference
+  .filter((city) => !journeyPoints.some((p) => p.pin === city))
+  .map((city) => ({ lat: cityCoords[city][0] * RAD, lon: cityCoords[city][1] * RAD }));
+// Labels sit to the side with the most room, so the three close-together pins don't collide.
+const LABEL_OFFSET: Record<string, [number, number]> = { Jaipur: [-1, -10], 'New Delhi': [1, -12], Pune: [-1, 10] };
 
 /** Flat [sin(lat), cos(lat), lon] triples, so each frame only needs the spin angle. */
 function sampleDots(step: number, land: boolean) {
@@ -78,20 +90,116 @@ export default function DotGlobe() {
 
     const layers = [
       { dots: sampleDots(4, false), color: 'rgb(139 133 128 / 0.45)', size: 1.4 },
-      { dots: sampleDots(2.2, true), color: '#a8622f', size: 2.2 },
+      { dots: sampleDots(2.2, true), color: 'rgb(168 98 47 / 0.55)', size: 2.2 },
     ];
     const sinTilt = Math.sin(TILT);
     const cosTilt = Math.cos(TILT);
     let width = 0;
     let height = 0;
     let spin = INDIA_FACING;
+    let clock = 0;
     let last = 0;
     let frame = 0;
+
+    /** Screen position of a [lat, lon] in radians, lifted off the surface by `lift`, or null on the far side. */
+    function project(lat: number, lon: number, radius: number, lift = 1) {
+      const s = Math.sin(lat);
+      const c = Math.cos(lat);
+      const angle = lon + spin;
+      const depth = c * Math.cos(angle);
+      if (s * sinTilt + depth * cosTilt < 0) return null;
+      return {
+        x: width / 2 + radius * lift * c * Math.sin(angle),
+        y: height / 2 - radius * lift * (s * cosTilt - depth * sinTilt),
+      };
+    }
+
+    function drawMarkers(radius: number) {
+      if (!ctx) return;
+      const css = getComputedStyle(document.documentElement);
+      const ink = css.getPropertyValue('--ink').trim() || '#1a1818';
+      const paper = css.getPropertyValue('--paper').trim() || '#f7f4ef';
+
+      // The career path, Jaipur to New Delhi to Pune, as arcs lifted off the surface.
+      ctx.strokeStyle = ACCENT;
+      ctx.lineWidth = 1.5;
+      ctx.setLineDash([4, 4]);
+      for (let i = 0; i < JOURNEY.length - 1; i++) {
+        const a = JOURNEY[i];
+        const b = JOURNEY[i + 1];
+        ctx.beginPath();
+        let started = false;
+        for (let t = 0; t <= 1.0001; t += 0.05) {
+          const p = project(a.lat + (b.lat - a.lat) * t, a.lon + (b.lon - a.lon) * t, radius, 1 + 0.06 * Math.sin(Math.PI * t));
+          if (!p) continue;
+          if (started) ctx.lineTo(p.x, p.y);
+          else ctx.moveTo(p.x, p.y);
+          started = true;
+        }
+        ctx.stroke();
+      }
+      ctx.setLineDash([]);
+
+      // Cities I'd move to: small open rings.
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = 1.4;
+      for (const city of PREFERRED) {
+        const p = project(city.lat, city.lon, radius);
+        if (!p) continue;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 3.5, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
+      // Where I've been: solid pins with a soft pulse and a name.
+      const pulse = (clock % 2400) / 2400;
+      ctx.font = '600 13px Onest, ui-sans-serif, system-ui, sans-serif';
+      ctx.textBaseline = 'middle';
+      for (const pin of JOURNEY) {
+        const p = project(pin.lat, pin.lon, radius);
+        if (!p) continue;
+        ctx.strokeStyle = `rgb(168 98 47 / ${0.6 * (1 - pulse)})`;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 5 + pulse * 10, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.fillStyle = ink;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 4.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = ACCENT;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 2.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        // A small pill label on a short leader line.
+        const [side, dy] = LABEL_OFFSET[pin.name] ?? [1, 0];
+        const text = pin.name;
+        const tw = ctx.measureText(text).width;
+        const lx = p.x + side * 22;
+        const ly = p.y + dy;
+        ctx.strokeStyle = ink;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(p.x + side * 5, p.y + dy * 0.25);
+        ctx.lineTo(lx, ly);
+        ctx.stroke();
+        const bx = side > 0 ? lx : lx - tw - 16;
+        ctx.fillStyle = ink;
+        ctx.beginPath();
+        ctx.roundRect(bx, ly - 11, tw + 16, 22, 11);
+        ctx.fill();
+        ctx.fillStyle = paper;
+        ctx.textAlign = 'left';
+        ctx.fillText(text, bx + 8, ly + 0.5);
+      }
+    }
 
     function draw() {
       if (!ctx) return;
       const radius = Math.min(width, height) * 0.42;
       ctx.clearRect(0, 0, width, height);
+      ctx.globalAlpha = 1;
       for (const { dots, color, size } of layers) {
         ctx.fillStyle = color;
         for (let i = 0; i < dots.length; i += 3) {
@@ -103,11 +211,13 @@ export default function DotGlobe() {
           ctx.fillRect(x - size / 2, y - size / 2, size, size);
         }
       }
+      drawMarkers(radius);
     }
 
     function tick(now: number) {
       // A long gap means the globe was off screen; don't jump ahead.
-      spin += Math.min(now - last, 50) * SPIN_PER_MS;
+      clock += Math.min(now - last, 50);
+      spin = INDIA_FACING + SWAY * Math.sin(clock * SWAY_PER_MS);
       last = now;
       draw();
       frame = requestAnimationFrame(tick);

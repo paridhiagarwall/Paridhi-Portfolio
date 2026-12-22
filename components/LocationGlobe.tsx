@@ -34,7 +34,19 @@ export default function LocationGlobe() {
           </p>
         </div>
 
-        <DotGlobe />
+        <div>
+          <DotGlobe />
+          <ul className="mt-2 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-soft">
+            <li className="flex items-center gap-2">
+              <span aria-hidden className="h-2.5 w-2.5 rounded-full border-[3px] border-ink bg-[#a8622f]" />
+              Where I&rsquo;ve been
+            </li>
+            <li className="flex items-center gap-2">
+              <span aria-hidden className="h-2.5 w-2.5 rounded-full border-[1.5px] border-ink" />
+              Cities I&rsquo;d move to
+            </li>
+          </ul>
+        </div>
       </div>
     </section>
   );
