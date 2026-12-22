@@ -1,4 +1,22 @@
+import type { ReactNode } from 'react';
 import DotGlobe from './DotGlobe';
+
+// The ways I can work, as icons so they read at a glance.
+const WORK_MODES: { label: string; icon: ReactNode }[] = [
+  {
+    label: 'Onsite',
+    icon: <path d="M4 21V5l8-2v18M12 21h8V9l-8-2M8 8v.01M8 12v.01M8 16v.01M16 12v.01M16 16v.01M2 21h20" />,
+  },
+  {
+    label: 'Hybrid',
+    icon: <path d="M3 11.5 9 7l6 4.5V20H3v-8.5ZM7 20v-4h4v4M15 13h6v7h-6M17 17h2" />,
+  },
+  { label: 'Remote', icon: <path d="M4 6h16v10H4zM2 19h20M10 16v3M14 16v3" /> },
+  {
+    label: 'Relocate',
+    icon: <path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21ZM9.5 9.5 12 7l2.5 2.5M12 7v6" />,
+  },
+];
 import { journeyPoints, relocationPreference, relocationNote, remoteNote } from '@/content/journey';
 
 export default function LocationGlobe() {
@@ -21,11 +39,34 @@ export default function LocationGlobe() {
             ))}
           </dl>
 
-          <h3 className="mt-8 font-semibold">Open to relocate</h3>
+          <h3 className="mt-8 font-semibold">Preferred cities</h3>
           <ul className="mt-3 flex flex-wrap gap-2">
             {relocationPreference.map((city) => (
               <li key={city} className="rounded-full border border-line px-3.5 py-1.5 text-sm">
                 {city}
+              </li>
+            ))}
+          </ul>
+          <h3 className="mt-8 font-semibold">Open to anywhere, in any setup</h3>
+          <ul className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
+            {WORK_MODES.map((mode) => (
+              <li
+                key={mode.label}
+                className="flex flex-col items-center gap-2 rounded-2xl border border-line px-3 py-4 text-center text-sm font-medium"
+              >
+                <svg
+                  aria-hidden
+                  viewBox="0 0 24 24"
+                  className="h-6 w-6"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  {mode.icon}
+                </svg>
+                {mode.label}
               </li>
             ))}
           </ul>
@@ -43,7 +84,11 @@ export default function LocationGlobe() {
             </li>
             <li className="flex items-center gap-2">
               <span aria-hidden className="h-2.5 w-2.5 rounded-full border-[1.5px] border-ink" />
-              Cities I&rsquo;d move to
+              Preferred cities
+            </li>
+            <li className="flex items-center gap-2">
+              <span aria-hidden className="w-5 border-t-2 border-dashed border-[#a8622f]" />
+              Open to anywhere
             </li>
           </ul>
         </div>
