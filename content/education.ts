@@ -5,7 +5,7 @@ export interface EducationEntry {
 }
 
 export const education: EducationEntry[] = [
-  { credential: 'MBA, Decision Science and Operations (part-time)', institution: 'University of Delhi', date: 'May 2026' },
+  { credential: 'MBA, Decision Science and Operations', institution: 'University of Delhi', date: 'May 2026' },
   { credential: 'BBA, Marketing and Finance', institution: 'Sangam University', date: 'Apr 2022' },
 ];
 

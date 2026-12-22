@@ -6,7 +6,7 @@ export interface JourneyPoint {
 
 export const journeyPoints: JourneyPoint[] = [
   { label: 'Started my career', place: 'Jaipur, India', detail: 'Synoriq, 2022' },
-  { label: 'Part-time MBA', place: 'New Delhi, India', detail: 'University of Delhi, 2026' },
+  { label: 'MBA', place: 'New Delhi, India', detail: 'University of Delhi, 2026' },
   { label: 'Currently based', place: 'Pune, India', detail: 'Geta AI Labs' },
 ];
 

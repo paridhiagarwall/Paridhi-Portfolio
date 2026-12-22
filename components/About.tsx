@@ -1,10 +1,11 @@
 import { awards } from '@/content/awards';
 import { education } from '@/content/education';
 
+// Career totals from the resume summary. They appear only here, so the rest of the page can tell the story.
 const METRICS = [
   { value: '4.5+', label: 'years in product' },
-  { value: '15+', label: 'features shipped at Geta AI Labs' },
-  { value: '92%+', label: 'client CSAT at Synoriq' },
+  { value: '60+', label: 'features delivered' },
+  { value: '150+', label: 'PRDs, BRDs, and user stories' },
 ];
 
 export default function About() {
@@ -15,16 +16,16 @@ export default function About() {
         <div className="mt-10 grid gap-12 lg:grid-cols-[1.5fr_1fr] lg:gap-20">
           <div className="space-y-6 text-xl leading-relaxed md:text-2xl md:leading-relaxed">
             <p>
-              I&rsquo;m a Product Manager with 4.5+ years of experience in AI, SaaS, and digital lending.
+              I&rsquo;m a Product Manager who has worked across B2B and B2C AI SaaS, e-commerce, education, and BFSI
+              lending.
             </p>
             <p>
-              I started at Synoriq, where I worked on lending platforms for 5+ NBFC clients and helped cut development
-              rework by 60%. I then moved to LiaPlus AI, where I owned the roadmap for a voice AI product in five
-              languages and contributed to the MeitY Mitra government launch.
+              I started on loan origination and loan management systems at Synoriq, moved to multilingual voice AI at
+              LiaPlus AI, and now work on agentic AI at Geta AI Labs.
             </p>
             <p>
-              Today I&rsquo;m at Geta AI Labs, working on AI products for web, WhatsApp, and voice. I coordinate a team
-              of seven, and we&rsquo;ve shipped 15+ features.
+              The job has stayed the same at its core: find the real problem, write it down clearly, and stay with the
+              team until it ships.
             </p>
           </div>
           <div>
@@ -47,7 +48,7 @@ export default function About() {
                 </li>
               ))}
             </ul>
-            <h3 className="mt-8 font-semibold">Award</h3>
+            <h3 className="mt-8 font-semibold">Awards</h3>
             <ul className="mt-3 space-y-3 text-sm">
               {awards.map((a) => (
                 <li key={a.title}>
