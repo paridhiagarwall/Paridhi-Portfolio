@@ -76,6 +76,8 @@ export default function ThemePull() {
     let still = 0;
     let touchedAt = 0;
     let dropped = false;
+    // The cord belongs to the first screen. Past it, it slides up out of the way.
+    let away = false;
 
     function layout() {
       const vw = innerWidth;
@@ -261,7 +263,7 @@ export default function ThemePull() {
     }
 
     function onKnobDown(e: PointerEvent) {
-      if (!dropped) return;
+      if (!dropped || away) return;
       e.preventDefault();
       try {
         knob.setPointerCapture(e.pointerId);
@@ -278,7 +280,7 @@ export default function ThemePull() {
 
     // With a mouse, the cord can be grabbed anywhere along its length.
     function onPageDown(e: PointerEvent) {
-      if (!dropped || e.pointerType !== 'mouse' || e.button !== 0 || grab >= 0 || e.target === knob) return;
+      if (!dropped || away || e.pointerType !== 'mouse' || e.button !== 0 || grab >= 0 || e.target === knob) return;
       const p = local(e);
       if (p.x < 0 || p.y < 0 || p.x > W || p.y > H) return;
       let best = -1;
@@ -299,7 +301,7 @@ export default function ThemePull() {
 
     // Brushing past the cord with the mouse nudges it.
     function onBrush(e: PointerEvent) {
-      if (grab >= 0 || e.pointerType !== 'mouse') return;
+      if (grab >= 0 || away || e.pointerType !== 'mouse') return;
       const p = local(e);
       if (p.x < -20 || p.y < -20 || p.x > W + 20 || p.y > H + 20) {
         brushLast = null;
@@ -464,6 +466,16 @@ export default function ThemePull() {
     draw();
     redraw.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
     addEventListener('resize', onResize);
+    function onScroll() {
+      const next = scrollY > innerHeight * 0.5;
+      if (next === away) return;
+      away = next;
+      wrap.style.transform = away ? 'translateY(-100%)' : '';
+      wrap.style.opacity = away ? '0' : '';
+      knob.tabIndex = away ? -1 : 0;
+    }
+    onScroll();
+    addEventListener('scroll', onScroll, { passive: true });
     addEventListener('pointermove', onBrush, { passive: true });
     document.addEventListener('pointerdown', onPageDown);
     knob.addEventListener('pointerdown', onKnobDown);
@@ -486,6 +498,7 @@ export default function ThemePull() {
       cancelAnimationFrame(frame);
       redraw.disconnect();
       removeEventListener('resize', onResize);
+      removeEventListener('scroll', onScroll);
       removeEventListener('pointermove', onBrush);
       document.removeEventListener('pointerdown', onPageDown);
       removeEventListener('pointermove', onDragMove);
@@ -497,7 +510,10 @@ export default function ThemePull() {
   }, []);
 
   return (
-    <div ref={wrapRef} className="pointer-events-none fixed top-0 right-0 z-[60] overflow-hidden">
+    <div
+      ref={wrapRef}
+      className="pointer-events-none fixed top-0 right-0 z-[60] overflow-hidden transition-[transform,opacity] duration-500 ease-out"
+    >
       <canvas ref={canvasRef} aria-hidden className="absolute inset-0 h-full w-full" />
       <button
         ref={knobRef}

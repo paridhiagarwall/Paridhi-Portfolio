@@ -1,4 +1,3 @@
-const KEY = 'M4 4 18 18M8.5 8.5 5 12M12 12 8.5 15.5';
 const BRASS = 'bg-[linear-gradient(100deg,#b98f45,#f3dc9c_35%,#c79a4c_60%,#ecd08a_80%,#a67c35)]';
 
 export default function Door({ title, paint }: { title: string; paint: string }) {
@@ -32,25 +31,6 @@ export default function Door({ title, paint }: { title: string; paint: string })
         <span className={`absolute top-[calc(56%+18px)] right-1.5 h-6 w-3.5 rounded-full shadow-md ${BRASS}`} />
         <span className="absolute top-[calc(56%+23px)] right-[10px] h-3 w-1.5 rounded-full bg-black/80" />
       </span>
-
-      {/* The tip of the key sits 7px in from its own corner, right on the keyhole. */}
-      <svg
-        aria-hidden
-        viewBox="0 0 32 32"
-        fill="none"
-        strokeLinecap="round"
-        className="door-key absolute top-[calc(56%+22px)] left-[calc(100%-20px)] h-14 w-14"
-      >
-        {[
-          ['#2b2013', 6],
-          ['#e3b964', 3],
-        ].map(([stroke, width]) => (
-          <g key={stroke} stroke={String(stroke)} strokeWidth={width}>
-            <path d={KEY} />
-            <circle cx="22" cy="22" r="5" />
-          </g>
-        ))}
-      </svg>
     </span>
   );
 }
