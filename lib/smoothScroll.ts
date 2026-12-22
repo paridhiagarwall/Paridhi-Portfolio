@@ -17,7 +17,8 @@ export function initSmoothScroll() {
     const y = lenis.targetScroll;
     const sections = [...document.querySelectorAll<HTMLElement>('main > section')];
     const fits = (el: HTMLElement) => el.offsetHeight <= window.innerHeight + 24;
-    const i = sections.findIndex((s) => s.offsetTop <= y + 4 && s.offsetTop + s.offsetHeight > y + 4);
+    // The last section starting at or above this point. Contact tucks up under the newsletter, so ranges overlap.
+    const i = sections.findLastIndex((s) => s.offsetTop <= y + 4);
     if (i < 0) return null;
     const current = sections[i];
     if (Math.abs(y - current.offsetTop) > 6) return null;
