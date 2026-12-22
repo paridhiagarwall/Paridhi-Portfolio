@@ -4,7 +4,6 @@ import LocalTime from './LocalTime';
 import Highlight from './Highlight';
 import Portrait from './Portrait';
 import SkillCard from './SkillCard';
-import ThemePull from './ThemePull';
 
 export default function Hero() {
   return (
@@ -14,7 +13,6 @@ export default function Hero() {
         className="absolute inset-0 opacity-40"
         style={{ background: 'radial-gradient(50% 60% at 78% 60%, var(--surface), transparent)' }}
       />
-      <ThemePull className="absolute top-10 right-4 z-10 hidden min-[360px]:block lg:hidden" length={96} />
       <div className="relative mx-auto grid max-w-6xl border-b border-line lg:min-h-[calc(100svh-7.5rem)] lg:grid-cols-[1.15fr_1fr]">
         <div className="flex flex-col justify-center pt-8 pb-12 lg:pt-12">
           <LocalTime className="mb-8 lg:hidden" />
@@ -47,7 +45,7 @@ export default function Hero() {
       </div>
       <div className="relative mx-auto grid max-w-6xl gap-y-1 py-4 text-sm tracking-wide text-soft uppercase md:grid-cols-3 md:items-center">
         <p>Available for work</p>
-        <p className="md:text-center">Onsite, hybrid, remote, worldwide</p>
+        <p className="md:text-center">Onsite, hybrid, or remote, worldwide</p>
         <a href="#skills" className="flex items-center gap-2 hover:text-ink md:justify-end">
           Scroll down to explore
           <svg aria-hidden viewBox="0 0 16 16" className="h-3.5 w-3.5">
