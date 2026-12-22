@@ -149,8 +149,8 @@ const SWAY_PER_MS = 0.00022;
 const WORLD_FACING = -30 * RAD;
 const WORLD_SWAY = 12 * RAD;
 const WORLD_SWAY_PER_MS = 0.00015;
-const AUTO_MS = { india: 6500, world: 8500 };
-const BLEND_MS = 1600;
+const AUTO_MS = { india: 3500, world: 3500 };
+const BLEND_MS = 1200;
 
 const JOURNEY = journeyPoints.map((p) => ({ name: p.pin, lat: p.lat * RAD, lon: p.lon * RAD }));
 const PREFERRED = relocationPreference
