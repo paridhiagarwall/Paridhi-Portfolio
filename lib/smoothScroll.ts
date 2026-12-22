@@ -7,6 +7,8 @@ export function initSmoothScroll() {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return () => {};
 
   let snapping = false;
+  let gestureUsed = false;
+  let lastWheel = 0;
 
   // One turn of the wheel moves a whole section when the section fits on one screen,
   // so the hero leads straight to the full doors. Long sections still scroll normally.
@@ -29,7 +31,12 @@ export function initSmoothScroll() {
     smoothWheel: true,
     virtualScroll: ({ deltaY, event }) => {
       if (!event.type.includes('wheel') || event.ctrlKey) return true;
-      if (snapping) {
+      // One snap per gesture. A trackpad flick keeps sending wheel events (momentum) for a while,
+      // so the gesture only ends after a short pause with no wheel input.
+      const now = performance.now();
+      if (now - lastWheel > 180) gestureUsed = false;
+      lastWheel = now;
+      if (snapping || gestureUsed) {
         event.preventDefault();
         return false;
       }
@@ -37,11 +44,11 @@ export function initSmoothScroll() {
       if (to === null) return true;
       event.preventDefault();
       snapping = true;
+      gestureUsed = true;
       lenis.scrollTo(to, {
-        duration: 1,
+        duration: 0.9,
         lock: true,
-        // A trackpad keeps sending wheel events after the flick; ignore them for a moment.
-        onComplete: () => setTimeout(() => (snapping = false), 600),
+        onComplete: () => (snapping = false),
       });
       return false;
     },
