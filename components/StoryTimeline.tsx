@@ -7,10 +7,16 @@ import Highlight from './Highlight';
 
 // One per job, in order.
 const GLOWS = ['var(--glow-a)', 'var(--glow-b)', 'var(--glow-c)'];
-// The year each job ends, so the current job shows this year.
-const YEARS = experience.map((job) =>
-  /present/i.test(job.dates) ? String(new Date().getFullYear()) : job.dates.match(/\d{4}/g)!.at(-1)!
+// The years each job covers, newest first, so the counter rolls back through every year as you read.
+// A year shared with the next job down is left to that job, so no year shows twice.
+const ENDS = experience.map((job) =>
+  /present/i.test(job.dates) ? new Date().getFullYear() : Number(job.dates.match(/\d{4}/g)!.at(-1))
 );
+const SPANS = experience.map((job, i) => {
+  const start = Number(job.dates.match(/\d{4}/)![0]);
+  const next = ENDS[i + 1];
+  return { end: ENDS[i], start: next === undefined ? start : Math.max(start, Math.min(next + 1, ENDS[i])) };
+});
 
 // Radius, tick length, and gap between ticks for each ring of the clock face.
 const DIAL = [
@@ -44,6 +50,7 @@ function RollingYear({ year }: { year: string }) {
 
 export default function StoryTimeline() {
   const [active, setActive] = useState(0);
+  const [year, setYear] = useState(SPANS[0].end);
   const rows = useRef<(HTMLLIElement | null)[]>([]);
 
   useEffect(() => {
@@ -58,6 +65,22 @@ export default function StoryTimeline() {
     rows.current.forEach((el) => el && observer.observe(el));
     return () => observer.disconnect();
   }, []);
+
+  // How far through the active job the middle of the screen is picks the year within that job.
+  useEffect(() => {
+    function onScroll() {
+      const row = rows.current[active];
+      if (!row) return;
+      const { top, height } = row.getBoundingClientRect();
+      const through = Math.min(Math.max((innerHeight / 2 - top) / height, 0), 1);
+      const { start, end } = SPANS[active];
+      const steps = end - start;
+      setYear(end - Math.min(steps, Math.floor(through * (steps + 1))));
+    }
+    onScroll();
+    addEventListener('scroll', onScroll, { passive: true });
+    return () => removeEventListener('scroll', onScroll);
+  }, [active]);
 
   return (
     <section
@@ -92,7 +115,7 @@ export default function StoryTimeline() {
                 </g>
               ))}
             </svg>
-            <RollingYear year={YEARS[active]} />
+            <RollingYear year={String(year)} />
             <p className="mt-2 font-medium lg:mt-4 lg:text-lg">{experience[active].dates.replace('—', 'to')}</p>
             <div className="mt-2 flex items-center gap-4 text-sm lg:mt-4 text-soft">
               <span className="tabular-nums">
