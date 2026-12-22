@@ -14,21 +14,21 @@ export default function Hero() {
         style={{ background: 'radial-gradient(50% 60% at 78% 60%, var(--surface), transparent)' }}
       />
       <div className="relative mx-auto grid max-w-6xl border-b border-line lg:min-h-[calc(100svh-7.5rem)] lg:grid-cols-[1.15fr_1fr]">
-        <div className="flex flex-col justify-center pt-8 pb-12 lg:pt-12">
+        <div className="flex flex-col justify-center pt-8 pb-12 lg:py-[min(3rem,4svh)]">
           <LocalTime className="mb-8 lg:hidden" />
-          <h1 className="text-[clamp(2.6rem,11vw,5rem)] leading-[1.05] font-semibold tracking-tight lg:text-[clamp(3.4rem,5.6vw,5rem)]">
+          <h1 className="text-[clamp(2.6rem,11vw,5rem)] leading-[1.05] font-semibold tracking-tight lg:text-[clamp(2.75rem,min(5.6vw,9svh),5rem)]">
             Hi, I&rsquo;m Paridhi.
             <span className="block text-soft">
               I am a<span className="sr-only"> Product Manager.</span>
             </span>
           </h1>
-          <div className="mt-8">
+          <div className="mt-8 lg:mt-[min(2rem,3.5svh)]">
             <FlipPad />
           </div>
-          <p className="mt-10 max-w-lg text-lg leading-relaxed text-soft">
+          <p className="mt-10 max-w-lg text-lg leading-relaxed text-soft lg:mt-[min(2.5rem,4svh)]">
             <Highlight text="Today I’m a Product Manager at Geta AI Labs, building AI products for web, WhatsApp, and voice. I set the strategy, own the roadmap, and lead a team of seven that has shipped 15+ features." />
           </p>
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="mt-8 flex flex-wrap gap-3 lg:mt-[min(2rem,3.5svh)]">
             <a href="#contact" className="group flex items-center gap-4 rounded-full bg-ink py-1.5 pr-1.5 pl-6 font-medium text-paper">
               <ArrowLabel>Get in touch</ArrowLabel>
             </a>

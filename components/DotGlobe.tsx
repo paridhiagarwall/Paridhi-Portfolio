@@ -577,7 +577,7 @@ export default function DotGlobe() {
             : 'Globe with lines from Pune to cities on every continent: open to work anywhere'
         }
         role="img"
-        className="mt-2 h-[360px] w-full cursor-grab touch-pan-y active:cursor-grabbing [mask-image:radial-gradient(closest-side,#000_86%,transparent)] md:h-[440px]"
+        className="mt-2 h-[360px] w-full cursor-grab touch-pan-y active:cursor-grabbing [mask-image:radial-gradient(closest-side,#000_86%,transparent)] md:h-[440px] lg:h-[min(440px,48svh)]"
       />
       <p className="mt-1 text-center text-xs text-soft">Drag the globe to look around</p>
     </div>
