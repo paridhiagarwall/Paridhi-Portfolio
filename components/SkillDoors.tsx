@@ -70,8 +70,8 @@ export default function SkillDoors() {
   return (
     <section id="skills" className="bg-wall pt-14 transition-colors duration-400 md:pt-28">
       <div className="mx-auto max-w-6xl px-6 md:px-10 xl:px-0">
-        <h2 className="wipe text-4xl font-semibold tracking-tight md:text-6xl">Pick a door.</h2>
-        <p className="mt-4 text-lg text-soft">Five things I do. Open one to see the work behind it.</p>
+        <h2 className="wipe text-4xl font-semibold tracking-tight md:text-6xl">What I bring to a team.</h2>
+        <p className="mt-4 text-lg text-soft">Five skills. Open a door to see the work and results behind each one.</p>
       </div>
 
       <div
