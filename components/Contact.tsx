@@ -12,6 +12,43 @@ const PAGE_LINKS = [
   ['#insights', 'Newsletter'],
 ];
 
+// Brand marks for the footer's contact links.
+const SOCIAL = [
+  {
+    label: `Email ${facts.email}`,
+    href: `mailto:${facts.email}`,
+    icon: (
+      <path
+        d="M3 6.5h18v11H3zM3.5 7l8.5 6.5L20.5 7"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.7"
+        strokeLinejoin="round"
+      />
+    ),
+  },
+  {
+    label: 'LinkedIn',
+    href: facts.linkedin,
+    icon: (
+      <path
+        fill="currentColor"
+        d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45Z"
+      />
+    ),
+  },
+  {
+    label: 'GitHub',
+    href: facts.github,
+    icon: (
+      <path
+        fill="currentColor"
+        d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57v-2.23c-3.34.73-4.04-1.42-4.04-1.42-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22v3.29c0 .32.21.7.82.58A12 12 0 0 0 12 .3Z"
+      />
+    ),
+  },
+];
+
 const DRAFTS: Record<string, { subject: string; body: string }> = {
   'A PM role': {
     subject: 'Product Manager role at [Company]',
@@ -157,22 +194,22 @@ export default function Contact() {
             </nav>
             <div>
               <h3 className="text-sm text-soft">Reach me</h3>
-              <ul className="mt-4 space-y-2.5">
-                <li>
-                  <a href={`mailto:${facts.email}`} className="break-all hover:underline">
-                    {facts.email}
-                  </a>
-                </li>
-                <li>
-                  <a href={facts.linkedin} target="_blank" rel="noopener" className="hover:underline">
-                    LinkedIn
-                  </a>
-                </li>
-                <li>
-                  <a href={facts.github} target="_blank" rel="noopener" className="hover:underline">
-                    GitHub
-                  </a>
-                </li>
+              <ul className="mt-4 flex gap-3">
+                {SOCIAL.map((item) => (
+                  <li key={item.label}>
+                    <a
+                      href={item.href}
+                      aria-label={item.label}
+                      title={item.label}
+                      {...(item.href.startsWith('mailto:') ? {} : { target: '_blank', rel: 'noopener' })}
+                      className="flex h-12 w-12 items-center justify-center rounded-full border border-line transition-colors hover:border-ink hover:bg-ink hover:text-paper"
+                    >
+                      <svg aria-hidden viewBox="0 0 24 24" className="h-5 w-5">
+                        {item.icon}
+                      </svg>
+                    </a>
+                  </li>
+                ))}
               </ul>
               <LocalTime className="mt-6" />
             </div>
