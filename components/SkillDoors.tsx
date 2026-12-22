@@ -35,7 +35,8 @@ export default function SkillDoors() {
   const [current, setCurrent] = useState(0);
 
   const doorStep = () => {
-    const [first, second] = track.current!.querySelectorAll('li');
+    // Direct children only: each door's notes list has its own <li> items.
+    const [first, second] = track.current!.querySelectorAll<HTMLElement>(':scope > ul > li');
     return second.offsetLeft - first.offsetLeft;
   };
 
