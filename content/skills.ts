@@ -16,7 +16,7 @@ export interface CapabilityDimension {
 }
 
 // No company names here: each door explains the kind of work. The Story section names the companies.
-// Each number appears in one door only. Every number must also appear in the resume PDF.
+// Every number appears once across this file and content/experience.ts, and must be in the resume PDF.
 export const capabilities: CapabilityDimension[] = [
   {
     id: 'product-strategy',
@@ -26,25 +26,25 @@ export const capabilities: CapabilityDimension[] = [
     paint: '#24405c',
     evidence: [
       {
-        title: 'Requirements for an agentic platform',
+        title: 'Requirements engineers can build from',
         where: 'Agentic AI platform, 2025 to present',
-        text: "I drive requirements and the roadmap for 6+ modules of an agentic AI engagement platform, turning what e-commerce and education customers need into PRDs and 50+ user stories.",
-        tags: ['PRDs', 'Roadmap', 'E-commerce', 'Education'],
+        text: 'I turn what e-commerce and education customers need into PRDs and 50+ user stories, so engineering starts from clear scope.',
+        tags: ['PRDs', 'User stories', 'MVP scoping'],
         visual: { stat: '16+', label: 'PRDs written' },
       },
       {
-        title: 'Tickets into a backlog',
-        where: 'Voice AI platform, 2024 to 2025',
-        text: 'I read through 100+ support tickets and the answers from user interviews and surveys, then turned them into backlog items and voice-flow fixes the team could build.',
-        tags: ['Backlog', 'User research'],
-        visual: { stat: '32+', label: 'backlog items' },
+        title: 'Discovery before the roadmap',
+        where: 'Digital lending platform, 2022 to 2024',
+        text: 'I ran discovery with clients and prospects and analyzed around 20 competitors. What I found set the roadmap priorities.',
+        tags: ['Product discovery', 'Competitive analysis'],
+        visual: { stat: '18+', label: 'clients and prospects' },
       },
       {
-        title: 'Loan workflows on paper',
-        where: 'Digital lending platform, 2022 to 2024',
-        text: 'I wrote KYC, eSign, eNACH, bureau checks, and underwriting rules into 24+ BRDs and 40+ user stories. Engineering had to redo far less.',
-        tags: ['BRDs', 'Lending', 'User stories'],
-        visual: { stat: '45%', label: 'less development rework' },
+        title: 'Gaps found before the build',
+        where: 'Agentic AI platform, 2025 to present',
+        text: 'I map end-to-end conversational and automation workflows in Miro, including agent handoffs and WhatsApp journeys, so gaps show up before implementation.',
+        tags: ['Miro', 'Workflow mapping'],
+        visual: { stat: '10+', label: 'workflows mapped' },
       },
     ],
   },
@@ -63,11 +63,11 @@ export const capabilities: CapabilityDimension[] = [
         visual: { stat: '120+', label: 'transcripts reviewed' },
       },
       {
-        title: 'Voice AI in five languages',
+        title: 'Voice agents for lending and banking',
         where: 'Voice AI platform, 2024 to 2025',
-        text: 'I owned the roadmap and specs for a multilingual voice AI platform with agents, a flow builder, and analytics. It served 17+ BFSI clients.',
+        text: 'I wrote the specs for voice agents, a flow builder, and analytics, built for BFSI use cases.',
         tags: ['Voice AI', 'Multilingual', 'BFSI'],
-        visual: { stat: '10,000+', label: 'calls a month' },
+        visual: { stat: '5', label: 'languages' },
       },
       {
         title: 'MeitY Mitra launch',
@@ -85,25 +85,11 @@ export const capabilities: CapabilityDimension[] = [
     paint: '#59694a',
     evidence: [
       {
-        title: 'Data that picks the next feature',
+        title: 'Numbers in one place',
         where: 'Agentic AI platform, 2025 to present',
-        text: 'I weigh CRM metrics, customer feedback, and API data to decide what to improve next, and built 8+ Power BI dashboards to keep it visible.',
+        text: 'I built Power BI dashboards that bring CRM metrics, customer feedback, and API data together.',
         tags: ['Product analytics', 'Power BI'],
-        visual: { stat: '18%', label: 'rise in feature adoption' },
-      },
-      {
-        title: 'Feedback that moved NPS',
-        where: 'Voice AI platform, 2024 to 2025',
-        text: 'I ran interviews and surveys with 90+ users and fed what they said back into the voice flows.',
-        tags: ['Surveys', 'Interviews', 'NPS'],
-        visual: { stat: '36 to 62', label: 'NPS within 45 days' },
-      },
-      {
-        title: 'Research that set priorities',
-        where: 'Digital lending platform, 2022 to 2024',
-        text: 'I ran discovery with clients and prospects and studied around 20 competitors. What I found set the roadmap.',
-        tags: ['Competitor analysis', 'Client discovery'],
-        visual: { stat: '18+', label: 'clients and prospects' },
+        visual: { stat: '8+', label: 'dashboards built' },
       },
       {
         title: 'Testing message variants',
@@ -112,27 +98,28 @@ export const capabilities: CapabilityDimension[] = [
         tags: ['A/B testing', 'KPIs', 'OKRs'],
         visual: { stat: '25+', label: 'variants tested' },
       },
+      {
+        title: 'Feedback into a backlog',
+        where: 'Voice AI platform, 2024 to 2025',
+        text: 'I synthesized 100+ support tickets, plus interviews and surveys with 90+ users, into backlog items and voice-flow improvements.',
+        tags: ['User research', 'Surveys', 'Backlog'],
+        visual: { stat: '32+', label: 'backlog items' },
+      },
     ],
   },
   {
     id: 'product-execution',
     title: 'Product Execution',
-    summary: 'Agile and Scrum, stakeholder management, UAT, release readiness, Jira, and Confluence.',
+    summary:
+      'Agile and Scrum, sprint planning, stakeholder management, cross-functional collaboration, UAT, release readiness, Jira, and Confluence.',
     paint: '#a5642c',
     evidence: [
       {
         title: 'A team that ships faster',
         where: 'Agentic AI platform, 2025 to present',
-        text: 'I lead a team of seven with engineering on MVP scope, sprint priorities, and release readiness. We have shipped 15+ features.',
+        text: 'I work with engineering on MVP scope, sprint priorities, and release readiness.',
         tags: ['Sprint planning', 'Release readiness'],
         visual: { stat: '58%', label: 'faster feature turnaround' },
-      },
-      {
-        title: 'Lending features for NBFCs',
-        where: 'Digital lending platform, 2022 to 2024',
-        text: 'I delivered client features across loan origination, loan management, and collections for 5+ NBFC clients, and won the On-Time LMS Delivery Award in 2023.',
-        tags: ['LOS', 'LMS', 'Collections'],
-        visual: { stat: '30+', label: 'client features' },
       },
       {
         title: 'UAT that held the dates',
@@ -154,7 +141,7 @@ export const capabilities: CapabilityDimension[] = [
     id: 'technical-fluency',
     title: 'Technical Fluency',
     summary:
-      'REST APIs, WhatsApp Business API, webhooks, Postman, Playwright, JMeter, GitHub, and prototyping in Claude Code and Figma.',
+      'REST APIs, WhatsApp Business API, webhooks, JSON, system integration, Playwright, JMeter, RBAC, and DPDP compliance.',
     paint: '#4b4a63',
     evidence: [
       {
@@ -163,13 +150,6 @@ export const capabilities: CapabilityDimension[] = [
         text: 'I build working interfaces in Claude Code before engineering starts, so the team reacts to something real.',
         tags: ['Claude Code', 'Prototyping'],
         visual: { stat: '40%', label: 'less prototyping time' },
-      },
-      {
-        title: 'Workflows mapped first',
-        where: 'Agentic AI platform, 2025 to present',
-        text: 'I map conversational and automation workflows in Miro, including agent handoffs and WhatsApp journeys, to catch gaps before anyone builds.',
-        tags: ['Miro', 'AI agents', 'WhatsApp'],
-        visual: { stat: '10+', label: 'workflows mapped' },
       },
       {
         title: 'Integrations, spelled out',
