@@ -66,7 +66,9 @@ export function scrollToHash(hash: string) {
   const target = document.querySelector(hash);
   if (!target) return;
   if (lenisInstance) {
-    lenisInstance.scrollTo(target as HTMLElement, { offset: -96 });
+    // Contact is sized to fill one screen from its own top edge, so land exactly there.
+    if (hash === '#contact') lenisInstance.scrollTo((target as HTMLElement).offsetTop);
+    else lenisInstance.scrollTo(target as HTMLElement, { offset: -96 });
   } else {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });

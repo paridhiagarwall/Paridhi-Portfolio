@@ -126,38 +126,46 @@ export default function Contact() {
   const mailto = `mailto:${facts.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message.replaceAll('\n', '\r\n'))}`;
 
   return (
-    <section id="contact" className="night relative z-10 -mt-8 rounded-t-[2rem] bg-paper px-6 pt-20 pb-8 text-ink md:-mt-10 md:rounded-t-[2.5rem] md:px-10 md:pt-28">
+    <section
+      id="contact"
+      className="night relative z-10 -mt-8 rounded-t-[2rem] bg-paper px-6 pt-20 pb-8 text-ink md:-mt-10 md:rounded-t-[2.5rem] md:px-10 md:pt-28 lg:pt-[max(5rem,min(7rem,12svh))]"
+    >
       <div className="mx-auto max-w-6xl">
-        <h2 className="wipe text-[clamp(2.75rem,11vw,7.5rem)] leading-none font-semibold tracking-tight">
-          The next idea
-          <span className="block text-ink/40">starts here.</span>
-        </h2>
-        <p className="mt-8 max-w-xl text-lg leading-relaxed text-soft">
-          I&rsquo;m available for Product Manager roles anywhere, remote-first and worldwide. Pick what fits and
-          I&rsquo;ll draft the mail for you.
-        </p>
-
-        <div className="mt-10 grid gap-8 rounded-3xl border border-line bg-surface p-6 transition-colors duration-400 md:p-10 lg:grid-cols-[1fr_1.15fr] lg:grid-rows-[1fr_auto] lg:gap-x-14">
-          <div className="space-y-8">
+        {/* On desktop the pitch and choices sit left and the draft sits right, so it all fits one screen. */}
+        <div className="grid gap-8 lg:grid-cols-[1fr_1.1fr] lg:gap-x-14 lg:gap-y-0">
+          <div className="lg:col-start-1">
+            <h2 className="wipe text-[clamp(2.75rem,11vw,7.5rem)] leading-none font-semibold tracking-tight lg:text-[clamp(2.75rem,min(5.6vw,8.5svh),5.5rem)]">
+              <span className="block whitespace-nowrap">The next idea</span>
+              <span className="block text-ink/40">starts here.</span>
+            </h2>
+            <p className="mt-8 max-w-xl text-lg leading-relaxed text-soft lg:mt-[min(1.5rem,3svh)] lg:text-base">
+              I&rsquo;m available for Product Manager roles anywhere, remote-first and worldwide. Pick what fits and
+              I&rsquo;ll draft the mail for you.
+            </p>
+          </div>
+          <div className="space-y-6 lg:col-start-1 lg:mt-[min(2rem,3svh)] lg:space-y-[min(1.5rem,2.5svh)]">
             <Choice legend="What is it about?" options={REASONS} value={reason} onChange={setReason} />
             <Choice legend="How soon?" options={TIMING} value={timing} onChange={setTiming} />
           </div>
           <div
             aria-live="polite"
-            className="rounded-2xl border border-line bg-paper p-6 text-sm leading-relaxed lg:row-span-2 lg:min-h-[29rem]"
+            className="rounded-3xl border border-line bg-surface p-6 text-sm leading-relaxed transition-colors duration-400 md:p-8 lg:col-start-2 lg:row-span-3 lg:row-start-1 lg:self-center"
           >
             <p className="border-b border-line pb-3 font-semibold">{subject}</p>
             <p className="pt-3 whitespace-pre-line">{message}</p>
           </div>
-          <div>
-            <a href={mailto} className="group inline-flex items-center gap-4 rounded-full bg-ink py-1.5 pr-1.5 pl-6 font-medium text-paper">
+          <div className="lg:col-start-1 lg:mt-[min(2rem,3svh)]">
+            <a
+              href={mailto}
+              className="group inline-flex items-center gap-4 rounded-full bg-ink py-1.5 pr-1.5 pl-6 font-medium text-paper"
+            >
               <ArrowLabel>Open in my mail app</ArrowLabel>
             </a>
             <p className="mt-3 text-sm text-soft">Fill in the [brackets], then send.</p>
           </div>
         </div>
 
-        <footer className="mt-16 border-t border-line pt-10">
+        <footer className="mt-16 border-t border-line pt-10 lg:mt-[min(4rem,10svh)]">
           <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1.4fr]">
             <nav aria-labelledby="footer-skills">
               <h3 id="footer-skills" className="text-sm text-soft">
