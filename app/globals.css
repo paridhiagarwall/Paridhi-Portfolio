@@ -442,3 +442,19 @@ input:focus-visible + span {
     cursor: var(--cursor-key);
   }
 }
+
+/* Sun/moon button that stands in for the cord below the first screen. */
+.theme-icon[data-show='false'] {
+  opacity: 0;
+  transform: translateY(-0.75rem);
+  pointer-events: none;
+}
+
+.theme-sun,
+:root[data-theme='dark'] .theme-moon {
+  display: none;
+}
+
+:root[data-theme='dark'] .theme-sun {
+  display: block;
+}
