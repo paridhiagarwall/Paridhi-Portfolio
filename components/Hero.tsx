@@ -1,7 +1,7 @@
-import { facts } from '@/content/education';
 import ArrowLabel from './ArrowLabel';
 import FlipPad from './FlipPad';
 import LocalTime from './LocalTime';
+import Highlight from './Highlight';
 import Portrait from './Portrait';
 import SkillCard from './SkillCard';
 import ThemePull from './ThemePull';
@@ -28,8 +28,7 @@ export default function Hero() {
             <FlipPad />
           </div>
           <p className="mt-10 max-w-lg text-lg leading-relaxed text-soft">
-            I scope, prototype, and ship web, WhatsApp, and voice AI agents at Geta AI Labs, where I lead a team of
-            seven.
+            <Highlight text="Today I’m a Product Manager at Geta AI Labs, building AI products for web, WhatsApp, and voice. I lead a team of seven that has shipped 15+ features. I prototype ideas before engineering starts, write the PRDs, and share what I learn in my newsletter." />
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a href="#contact" className="group flex items-center gap-4 rounded-full bg-ink py-1.5 pr-1.5 pl-6 font-medium text-paper">
@@ -47,8 +46,8 @@ export default function Hero() {
         </div>
       </div>
       <div className="relative mx-auto flex max-w-6xl flex-wrap justify-between gap-x-8 gap-y-1 py-4 text-sm text-soft">
-        <p>Open to PM roles</p>
-        <p>{facts.basedIn}, remote, or relocating</p>
+        <p>Available for work anywhere</p>
+        <p>Remote-first, worldwide</p>
         <p>B2B and B2C AI SaaS</p>
       </div>
     </section>

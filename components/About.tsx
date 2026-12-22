@@ -1,5 +1,6 @@
 import { awards } from '@/content/awards';
 import { education } from '@/content/education';
+import Highlight from './Highlight';
 
 // Career totals from the resume summary. They appear only here, so the rest of the page can tell the story.
 const METRICS = [
@@ -20,8 +21,7 @@ export default function About() {
               lending.
             </p>
             <p>
-              I started on loan origination and loan management systems at Synoriq, moved to multilingual voice AI at
-              LiaPlus AI, and now work on agentic AI at Geta AI Labs.
+              <Highlight text="I started on loan origination and loan management systems at Synoriq, moved to multilingual voice AI at LiaPlus AI, and now work on agentic AI at Geta AI Labs." />
             </p>
             <p>
               The job has stayed the same at its core: find the real problem, write it down clearly, and stay with the

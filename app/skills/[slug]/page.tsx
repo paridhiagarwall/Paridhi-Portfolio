@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import Monitor from '@/components/Monitor';
+import Highlight from '@/components/Highlight';
 import Nav from '@/components/Nav';
 import StackCard from '@/components/StackCard';
 import { capabilities } from '@/content/skills';
@@ -48,31 +48,29 @@ export default async function SkillPage({ params }: Props) {
             {skill.evidence.map((item, i) => (
               <StackCard key={item.title} index={i}>
                 <div className={i % 2 ? '' : 'lg:order-2'}>
-                  {'image' in item.visual ? (
-                    <Monitor src={item.visual.image} alt={item.visual.alt} tilt={i % 2 ? 9 : -9} />
-                  ) : (
-                    <p
-                      className="flex min-h-44 flex-col justify-end rounded-2xl p-6 md:aspect-[4/3] text-white md:p-9"
-                      style={{
-                        backgroundColor: skill.paint,
-                        backgroundImage: 'linear-gradient(140deg, rgb(255 255 255 / .12), transparent 45%, rgb(0 0 0 / .25))',
-                      }}
+                  <p
+                    className="flex min-h-44 flex-col justify-end rounded-2xl p-6 md:aspect-[4/3] text-white md:p-9"
+                    style={{
+                      backgroundColor: skill.paint,
+                      backgroundImage: 'linear-gradient(140deg, rgb(255 255 255 / .12), transparent 45%, rgb(0 0 0 / .25))',
+                    }}
+                  >
+                    <span
+                      className={`leading-none font-bold tracking-tighter ${
+                        item.visual.stat.length > 5 ? 'text-5xl md:text-7xl' : 'text-7xl md:text-9xl'
+                      }`}
                     >
-                      <span
-                        className={`leading-none font-bold tracking-tighter ${
-                          item.visual.stat.length > 5 ? 'text-5xl md:text-7xl' : 'text-7xl md:text-9xl'
-                        }`}
-                      >
-                        {item.visual.stat}
-                      </span>
-                      <span className="mt-3 text-lg md:mt-4">{item.visual.label}</span>
-                    </p>
-                  )}
+                      {item.visual.stat}
+                    </span>
+                    <span className="mt-3 text-lg md:mt-4">{item.visual.label}</span>
+                  </p>
                 </div>
                 <div>
                   <h2 className="text-3xl font-semibold tracking-tight md:text-4xl">{item.title}</h2>
                   <p className="mt-3 text-soft">{item.where}</p>
-                  <p className="mt-4 max-w-md text-lg md:mt-6 leading-relaxed">{item.text}</p>
+                  <p className="mt-4 max-w-md text-lg md:mt-6 leading-relaxed">
+                    <Highlight text={item.text} />
+                  </p>
                   <ul className="mt-5 flex flex-wrap md:mt-6 gap-2">
                     {item.tags.map((t) => (
                       <li key={t} className="rounded-full border border-line px-3.5 py-1.5 text-sm">
@@ -80,16 +78,6 @@ export default async function SkillPage({ params }: Props) {
                       </li>
                     ))}
                   </ul>
-                  {item.link && (
-                    <a
-                      href={item.link.href}
-                      target="_blank"
-                      rel="noopener"
-                      className="mt-7 inline-block rounded-full bg-ink px-6 py-3 font-medium text-paper"
-                    >
-                      {item.link.label}
-                    </a>
-                  )}
                 </div>
               </StackCard>
             ))}

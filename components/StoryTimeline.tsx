@@ -2,10 +2,14 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { experience } from '@/content/experience';
+import Highlight from './Highlight';
 
 // One per job, in order.
 const GLOWS = ['var(--glow-a)', 'var(--glow-b)', 'var(--glow-c)'];
-const YEARS = experience.map((job) => job.dates.match(/\d{4}/)![0]);
+// The year each job ends, so the current job shows this year.
+const YEARS = experience.map((job) =>
+  /present/i.test(job.dates) ? String(new Date().getFullYear()) : job.dates.match(/\d{4}/g)!.at(-1)!
+);
 
 // Radius, tick length, and gap between ticks for each ring of the clock face.
 const DIAL = [
@@ -123,7 +127,9 @@ export default function StoryTimeline() {
               </p>
               <ul className="mt-5 list-disc space-y-3 pl-5 leading-relaxed text-soft marker:text-ink">
                 {job.points.map((point) => (
-                  <li key={point}>{point}</li>
+                  <li key={point}>
+                    <Highlight text={point} />
+                  </li>
                 ))}
               </ul>
             </li>

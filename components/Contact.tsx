@@ -98,8 +98,8 @@ export default function Contact() {
           <span className="block text-ink/40">starts here.</span>
         </h2>
         <p className="mt-8 max-w-xl text-lg leading-relaxed text-soft">
-          I&rsquo;m open to Product Manager roles in Pune, remote, or with a move. Pick what fits and I&rsquo;ll draft the
-          mail for you.
+          I&rsquo;m available for Product Manager roles anywhere, remote-first and worldwide. Pick what fits and
+          I&rsquo;ll draft the mail for you.
         </p>
 
         <div className="mt-10 grid gap-8 rounded-3xl border border-line bg-surface p-6 transition-colors duration-400 md:p-10 lg:grid-cols-[1fr_1.15fr] lg:grid-rows-[1fr_auto] lg:gap-x-14">
