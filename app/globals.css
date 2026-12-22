@@ -114,7 +114,9 @@ input:focus-visible + span {
   .doors a,
   .door-notes,
   .door-hint {
-    transition: opacity 0.35s;
+    transition:
+      opacity 0.35s,
+      filter 0.35s;
   }
 
   .door-notes {
@@ -126,12 +128,13 @@ input:focus-visible + span {
     pointer-events: none;
   }
 
+  /* Sits just under the brass plate. */
   .door-hint {
     display: block;
     position: absolute;
-    left: var(--x, 50%);
-    top: var(--y, 50%);
-    translate: -50% -140%;
+    left: 50%;
+    top: calc(25% + 4.25rem);
+    translate: -50% 0;
     border-radius: 99px;
     padding: 0.5rem 1rem;
     background: var(--ink);
@@ -146,7 +149,8 @@ input:focus-visible + span {
   /* Kept flat: Safari does not update a :has() nested inside :not() on hover. */
   .doors:has(a:hover) li:not(:hover) a,
   .doors:has(a:focus-visible) li:not(:focus-within) a {
-    opacity: 0.07;
+    opacity: 0.04;
+    filter: grayscale(1);
   }
 
   .doors a:hover .door-hint,
@@ -168,49 +172,20 @@ input:focus-visible + span {
   }
 }
 
-.door-key {
-  opacity: 0;
-  transform-origin: 7px 7px;
-}
-
-@keyframes key-turn {
-  0% {
-    opacity: 0;
-    transform: translate(48px, 48px);
-  }
-  40%,
-  50% {
-    opacity: 1;
-    transform: none;
-  }
-  85% {
-    opacity: 1;
-    transform: rotate(90deg);
-  }
-  100% {
-    opacity: 0;
-    transform: rotate(90deg);
-  }
-}
-
 @keyframes door-open {
   to {
     transform: rotateY(68deg);
   }
 }
 
-/* Keeps the key above the next door along. */
+/* Keeps the opening door above the next one along. */
 [data-open='true'] {
   position: relative;
   z-index: 1;
 }
 
-[data-open='true'] .door-key {
-  animation: key-turn 0.8s ease-in-out both;
-}
-
 [data-open='true'] .door-leaf {
-  animation: door-open 0.6s 0.7s cubic-bezier(0.3, 0.9, 0.3, 1) forwards;
+  animation: door-open 0.6s 0.05s cubic-bezier(0.3, 0.9, 0.3, 1) forwards;
 }
 
 /* Opening screen: bars drop in while the counter runs (0 to 1.6s), then they part and the page rises. */
@@ -267,8 +242,7 @@ input:focus-visible + span {
   clip-path: inset(0);
   background:
     radial-gradient(40% 60% at 0% 75%, #3a2116, transparent),
-    radial-gradient(40% 70% at 100% 70%, #2b2826, transparent),
-    #0f0e0d;
+    radial-gradient(40% 70% at 100% 70%, #2b2826, transparent), #0f0e0d;
   animation: intro-rise 0.6s 2s cubic-bezier(0.7, 0, 0.2, 1) forwards;
 }
 
@@ -316,7 +290,6 @@ input:focus-visible + span {
 
 [data-open='true'] .door-lever {
   transform: rotate(-28deg);
-  transition-delay: 0.6s;
 }
 
 @keyframes walk-through {
@@ -329,7 +302,7 @@ input:focus-visible + span {
 }
 
 .walk-through {
-  animation: walk-through 0.5s 1.05s cubic-bezier(0.6, 0, 0.3, 1) both;
+  animation: walk-through 0.5s 0.45s cubic-bezier(0.6, 0, 0.3, 1) both;
 }
 
 .marquee:hover .animate-marquee,
@@ -338,17 +311,6 @@ input:focus-visible + span {
 }
 
 /* The photo gets its color back around the mouse. */
-.portrait-color {
-  opacity: 0;
-  transition: opacity 0.4s;
-  mask-image: radial-gradient(circle 13rem at var(--x, 50%) var(--y, 50%), #000 25%, transparent);
-}
-
-@media (hover: hover) {
-  .portrait:hover .portrait-color {
-    opacity: 1;
-  }
-}
 
 /* Scroll-linked motion. Browsers without it show the finished state. */
 @supports (animation-timeline: view()) {
@@ -444,13 +406,25 @@ input:focus-visible + span {
 /* Cursors are plain images, so they never lag behind the mouse. The key appears only over doors. */
 @media (pointer: fine) {
   :root {
-    --cursor: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2732%27 height=%2732%27 viewBox=%270 0 32 32%27%3E%3Cpath d=%27M3 2.5 L27 15.5 L16 18.8 L11.5 29.5 Z%27 fill=%27%231b1917%27 stroke=%27%23fbf8f2%27 stroke-width=%272%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E") 3 3, auto;
-    --cursor-action: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2732%27 height=%2732%27 viewBox=%270 0 32 32%27%3E%3Cpath d=%27M3 2.5 L27 15.5 L16 18.8 L11.5 29.5 Z%27 fill=%27%23c9993f%27 stroke=%27%232b2013%27 stroke-width=%272%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E") 3 3, pointer;
-    --cursor-key: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2732%27 height=%2732%27 viewBox=%270 0 32 32%27%3E%3Cg fill=%27none%27 stroke-linecap=%27round%27 stroke=%27%232b2013%27 stroke-width=%276%27%3E%3Cpath d=%27M4 4 L18 18 M8.5 8.5 L5 12 M12 12 L8.5 15.5%27/%3E%3Ccircle cx=%2722%27 cy=%2722%27 r=%275%27/%3E%3C/g%3E%3Cg fill=%27none%27 stroke-linecap=%27round%27 stroke=%27%23e3b964%27 stroke-width=%273%27%3E%3Cpath d=%27M4 4 L18 18 M8.5 8.5 L5 12 M12 12 L8.5 15.5%27/%3E%3Ccircle cx=%2722%27 cy=%2722%27 r=%275%27/%3E%3C/g%3E%3C/svg%3E") 4 4, pointer;
+    --cursor:
+      url('data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2732%27 height=%2732%27 viewBox=%270 0 32 32%27%3E%3Cpath d=%27M3 2.5 L27 15.5 L16 18.8 L11.5 29.5 Z%27 fill=%27%231b1917%27 stroke=%27%23fbf8f2%27 stroke-width=%272%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E')
+        3 3,
+      auto;
+    --cursor-action:
+      url('data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2732%27 height=%2732%27 viewBox=%270 0 32 32%27%3E%3Cpath d=%27M3 2.5 L27 15.5 L16 18.8 L11.5 29.5 Z%27 fill=%27%23c9993f%27 stroke=%27%232b2013%27 stroke-width=%272%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E')
+        3 3,
+      pointer;
+    --cursor-key:
+      url('data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2732%27 height=%2732%27 viewBox=%270 0 32 32%27%3E%3Cg fill=%27none%27 stroke-linecap=%27round%27 stroke=%27%232b2013%27 stroke-width=%276%27%3E%3Cpath d=%27M4 4 L18 18 M8.5 8.5 L5 12 M12 12 L8.5 15.5%27/%3E%3Ccircle cx=%2722%27 cy=%2722%27 r=%275%27/%3E%3C/g%3E%3Cg fill=%27none%27 stroke-linecap=%27round%27 stroke=%27%23e3b964%27 stroke-width=%273%27%3E%3Cpath d=%27M4 4 L18 18 M8.5 8.5 L5 12 M12 12 L8.5 15.5%27/%3E%3Ccircle cx=%2722%27 cy=%2722%27 r=%275%27/%3E%3C/g%3E%3C/svg%3E')
+        4 4,
+      pointer;
   }
 
   :root[data-theme='dark'] {
-    --cursor: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2732%27 height=%2732%27 viewBox=%270 0 32 32%27%3E%3Cpath d=%27M3 2.5 L27 15.5 L16 18.8 L11.5 29.5 Z%27 fill=%27%23fbf8f2%27 stroke=%27%231b1917%27 stroke-width=%272%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E") 3 3, auto;
+    --cursor:
+      url('data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2732%27 height=%2732%27 viewBox=%270 0 32 32%27%3E%3Cpath d=%27M3 2.5 L27 15.5 L16 18.8 L11.5 29.5 Z%27 fill=%27%23fbf8f2%27 stroke=%27%231b1917%27 stroke-width=%272%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E')
+        3 3,
+      auto;
   }
 
   html {

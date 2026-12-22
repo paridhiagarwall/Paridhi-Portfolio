@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useRef, useState, type MouseEvent, type PointerEvent } from 'react';
+import { useRef, useState, type MouseEvent } from 'react';
 import Door from './Door';
 import { workItems } from './Work';
 import { capabilities } from '@/content/skills';
@@ -26,10 +26,9 @@ const DOORS = [
 ];
 type DoorEntry = (typeof DOORS)[number];
 
-// Key turn, door swing, then walk-through. Keep in step with the unlock timings in globals.css.
-const WALK_MS = 1550;
-const stepButton =
-  'min-h-11 w-24 rounded-full border border-ink/25 font-medium transition-opacity disabled:opacity-35';
+// Door swing, then walk-through. Keep in step with the unlock timings in globals.css.
+const WALK_MS = 950;
+const stepButton = 'min-h-11 w-24 rounded-full border border-ink/25 font-medium transition-opacity disabled:opacity-35';
 
 function Notes({ door }: { door: DoorEntry }) {
   return (
@@ -38,7 +37,14 @@ function Notes({ door }: { door: DoorEntry }) {
         <li key={note} className="flex items-center gap-3">
           <svg aria-hidden viewBox="0 0 20 20" className="h-5 w-5 shrink-0">
             <circle cx="10" cy="10" r="10" fill={door.paint} />
-            <path d="m6 10.3 2.7 2.7L14 7.6" fill="none" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+            <path
+              d="m6 10.3 2.7 2.7L14 7.6"
+              fill="none"
+              stroke="#fff"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
           </svg>
           {note}
         </li>
@@ -70,13 +76,6 @@ export default function SkillDoors() {
     track.current!.scrollTo({ left: index * doorStep(), behavior: reduced ? 'auto' : 'smooth' });
   };
 
-  // Keeps the "Click to enter" label on the mouse.
-  function follow(e: PointerEvent<HTMLAnchorElement>) {
-    const box = e.currentTarget.getBoundingClientRect();
-    e.currentTarget.style.setProperty('--x', `${e.clientX - box.left}px`);
-    e.currentTarget.style.setProperty('--y', `${e.clientY - box.top}px`);
-  }
-
   function enter(e: MouseEvent<HTMLAnchorElement>, id: string, href: string) {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -91,7 +90,9 @@ export default function SkillDoors() {
     <section id="skills" className="bg-wall pt-14 transition-colors duration-400 md:pt-28">
       <div className="mx-auto max-w-6xl px-6 md:px-10 xl:px-0">
         <h2 className="wipe text-4xl font-semibold tracking-tight md:text-6xl">What I bring to a team.</h2>
-        <p className="mt-4 text-lg text-soft">Five skills and the things I built. Open a door to see the work behind each one.</p>
+        <p className="mt-4 text-lg text-soft">
+          Five skills and the things I built. Open a door to see the work behind each one.
+        </p>
       </div>
 
       <div
@@ -107,7 +108,6 @@ export default function SkillDoors() {
                 data-door
                 data-open={walk?.id === c.id}
                 onClick={(e) => enter(e, c.id, c.href)}
-                onPointerMove={follow}
                 className="relative flex w-48 flex-col lg:w-36 xl:w-40"
               >
                 <Door title={c.title} paint={c.paint} />
@@ -115,10 +115,7 @@ export default function SkillDoors() {
                   Click to enter
                 </span>
               </Link>
-              <div
-                aria-hidden
-                className={`door-notes ${i < 2 ? 'left-[calc(100%+3rem)]' : 'right-[calc(100%+3rem)]'}`}
-              >
+              <div aria-hidden className={`door-notes ${i < 2 ? 'left-[calc(100%+3rem)]' : 'right-[calc(100%+3rem)]'}`}>
                 <p className="text-3xl font-semibold tracking-tight">{c.title}</p>
                 <Notes door={c} />
               </div>
