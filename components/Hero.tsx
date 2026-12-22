@@ -45,10 +45,15 @@ export default function Hero() {
           <SkillCard className="absolute bottom-8 left-0 rounded-full border border-line bg-surface/90 px-5 py-2.5 text-sm font-medium shadow-lg transition-colors hover:border-ink lg:-left-4 xl:left-2" />
         </div>
       </div>
-      <div className="relative mx-auto flex max-w-6xl flex-wrap justify-between gap-x-8 gap-y-1 py-4 text-sm text-soft">
-        <p>Available for work anywhere</p>
-        <p>Remote-first, worldwide</p>
-        <p>B2B and B2C AI SaaS</p>
+      <div className="relative mx-auto grid max-w-6xl gap-y-1 py-4 text-sm tracking-wide text-soft uppercase md:grid-cols-3 md:items-center">
+        <p>Available for work</p>
+        <p className="md:text-center">Onsite, hybrid, remote, worldwide</p>
+        <a href="#skills" className="flex items-center gap-2 hover:text-ink md:justify-end">
+          Scroll down to explore
+          <svg aria-hidden viewBox="0 0 16 16" className="h-3.5 w-3.5">
+            <path d="M8 2v11M3.5 8.5 8 13l4.5-4.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </a>
       </div>
     </section>
   );
