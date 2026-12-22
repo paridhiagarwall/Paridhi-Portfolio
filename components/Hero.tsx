@@ -26,7 +26,7 @@ export default function Hero() {
             <FlipPad />
           </div>
           <p className="mt-10 max-w-lg text-lg leading-relaxed text-soft lg:mt-[min(2.5rem,4svh)]">
-            <Highlight text="Today I’m a Product Manager at Geta AI Labs, building AI products for web, WhatsApp, and voice. I set the strategy, own the roadmap, and lead a team of seven that has shipped 15+ features." />
+            <Highlight text="Product Manager with 4.5+ years across AI SaaS, e-commerce, education, and BFSI lending. I take products from discovery to launch and have delivered 60+ features, from lending platforms to voice AI and AI agents. Today I lead a team of seven." />
           </p>
           <div className="mt-8 flex flex-wrap gap-3 lg:mt-[min(2rem,3.5svh)]">
             <a href="#contact" className="group flex items-center gap-4 rounded-full bg-ink py-1.5 pr-1.5 pl-6 font-medium text-paper">
