@@ -42,7 +42,7 @@ export default function Nav({ initial = '#top' }: { initial?: string }) {
 
   return (
     <>
-      <ThemePull className="fixed top-0 right-5 z-[60] hidden xl:block" />
+      <ThemePull />
       <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-paper/90 px-6 backdrop-blur-md transition-colors duration-400 md:px-10">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6">
           <nav aria-label="Main" className="hidden gap-6 lg:flex">
@@ -68,6 +68,7 @@ export default function Nav({ initial = '#top' }: { initial?: string }) {
             <div className="hidden items-center gap-3 lg:flex">
               <LocalTime dateClassName="hidden min-[1160px]:flex" />
               <a
+                data-cord-anchor
                 href={facts.resumeHref}
                 target="_blank"
                 rel="noopener"
@@ -75,7 +76,6 @@ export default function Nav({ initial = '#top' }: { initial?: string }) {
               >
                 Resume
               </a>
-            <ThemeButton className="rounded-full border border-line px-3 py-2 text-sm whitespace-nowrap xl:hidden" />
             </div>
 
             <button
