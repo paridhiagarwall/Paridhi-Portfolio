@@ -73,19 +73,12 @@ const CONTINENTS: [number, number][][] = [
   ],
   // North America
   [
-    [70, -160],
-    [68, -130],
-    [60, -95],
-    [49, -95],
-    [30, -97],
-    [25, -97],
-    [18, -95],
-    [15, -92],
-    [25, -110],
-    [32, -117],
-    [40, -124],
-    [55, -130],
-    [65, -150],
+    [70, -160], [71, -156], [70, -140], [69, -120], [72, -95], [68, -80], [62, -75], [60, -65],
+    [52, -56], [47, -53], [45, -62], [42, -70], [35, -76], [30, -81], [25, -80], [29, -83],
+    [30, -89], [29, -95], [26, -97], [21, -97], [19, -96], [18, -92], [21, -87], [16, -88],
+    [15, -84], [9, -83], [8, -77], [7, -80], [10, -86], [13, -88], [15, -93], [18, -103],
+    [23, -106], [31, -113], [32, -117], [34, -120], [40, -124], [48, -125], [55, -132],
+    [60, -146], [58, -156], [60, -165], [65, -168],
   ],
   // South America
   [
@@ -244,6 +237,14 @@ export default function DotGlobe() {
     let sinTilt = 0;
     let cosTilt = 1;
     let radius = 0;
+    // Drag to turn the globe: sideways spins it, up and down tips it. Let go and it coasts to a stop.
+    let dragSpin = 0;
+    let dragTilt = 0;
+    let velocity = 0;
+    let dragging = false;
+    let recentre = false;
+    let lastX = 0;
+    let lastY = 0;
 
     /** Screen position of a [lat, lon] in radians, lifted off the surface by `lift`, or null on the far side. */
     function project(lat: number, lon: number, lift = 1) {
@@ -406,11 +407,11 @@ export default function DotGlobe() {
       if (!ctx) return;
       const k = ease(blend);
       const zoom = VIEWS.india.zoom + (VIEWS.world.zoom - VIEWS.india.zoom) * k;
-      const tilt = VIEWS.india.tilt + (VIEWS.world.tilt - VIEWS.india.tilt) * k;
+      const tilt = VIEWS.india.tilt + (VIEWS.world.tilt - VIEWS.india.tilt) * k + dragTilt;
       sinTilt = Math.sin(tilt);
       cosTilt = Math.cos(tilt);
       const indiaSpin = INDIA_FACING + SWAY * Math.sin(clock * SWAY_PER_MS);
-      spin = indiaSpin + k * wrap(worldSpin - indiaSpin);
+      spin = indiaSpin + k * wrap(worldSpin - indiaSpin) + dragSpin;
       radius = Math.min(width, height) * zoom;
 
       ctx.clearRect(0, 0, width, height);
@@ -445,6 +446,17 @@ export default function DotGlobe() {
       if (blend < goal) blend = Math.min(goal, blend + dt / BLEND_MS);
       else if (blend > goal) blend = Math.max(goal, blend - dt / BLEND_MS);
       worldSpin = WORLD_FACING + WORLD_SWAY * Math.sin(clock * WORLD_SWAY_PER_MS);
+      if (!dragging) {
+        dragSpin += velocity;
+        velocity *= 0.94;
+        if (Math.abs(velocity) < 1e-4) velocity = 0;
+      }
+      // After a view button is pressed, ease back so the chosen view lines up again.
+      if (recentre && !dragging) {
+        dragSpin = wrap(dragSpin) * 0.88;
+        dragTilt *= 0.88;
+        if (Math.abs(dragSpin) + Math.abs(dragTilt) < 1e-3) dragSpin = dragTilt = 0;
+      }
       draw();
       frame = requestAnimationFrame(tick);
     }
@@ -477,16 +489,59 @@ export default function DotGlobe() {
     visible.observe(canvas);
     canvas.addEventListener('globe:redraw', redrawStill);
 
+    function onDown(e: PointerEvent) {
+      dragging = true;
+      recentre = false;
+      velocity = 0;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      canvas!.setPointerCapture(e.pointerId);
+      setAuto(false);
+    }
+    function onMove(e: PointerEvent) {
+      if (!dragging) return;
+      const per = 1 / Math.max(radius, 1); // so the surface follows the cursor
+      const dx = (e.clientX - lastX) * per;
+      dragSpin += dx;
+      velocity = dx;
+      if (e.pointerType === 'mouse') dragTilt = Math.max(-0.6, Math.min(0.6, dragTilt - (e.clientY - lastY) * per));
+      lastX = e.clientX;
+      lastY = e.clientY;
+      if (still) draw();
+    }
+    function onUp() {
+      dragging = false;
+      if (still) velocity = 0;
+    }
+    const onRecentre = () => {
+      recentre = true;
+      if (still) {
+        dragSpin = dragTilt = 0;
+        draw();
+      }
+    };
+    canvas.addEventListener('pointerdown', onDown);
+    canvas.addEventListener('pointermove', onMove);
+    canvas.addEventListener('pointerup', onUp);
+    canvas.addEventListener('pointercancel', onUp);
+    canvas.addEventListener('globe:recentre', onRecentre);
+
     return () => {
       cancelAnimationFrame(frame);
       resize.disconnect();
       visible.disconnect();
       canvas.removeEventListener('globe:redraw', redrawStill);
+      canvas.removeEventListener('pointerdown', onDown);
+      canvas.removeEventListener('pointermove', onMove);
+      canvas.removeEventListener('pointerup', onUp);
+      canvas.removeEventListener('pointercancel', onUp);
+      canvas.removeEventListener('globe:recentre', onRecentre);
     };
   }, []);
 
   function choose(next: View) {
     setAuto(false);
+    ref.current?.dispatchEvent(new Event('globe:recentre'));
     setView(next);
     viewRef.current = next;
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) ref.current?.dispatchEvent(new Event('globe:redraw'));
@@ -522,8 +577,9 @@ export default function DotGlobe() {
             : 'Globe with lines from Pune to cities on every continent: open to work anywhere'
         }
         role="img"
-        className="mt-2 h-[360px] w-full [mask-image:radial-gradient(closest-side,#000_86%,transparent)] md:h-[440px]"
+        className="mt-2 h-[360px] w-full cursor-grab touch-pan-y active:cursor-grabbing [mask-image:radial-gradient(closest-side,#000_86%,transparent)] md:h-[440px]"
       />
+      <p className="mt-1 text-center text-xs text-soft">Drag the globe to look around</p>
     </div>
   );
 }
