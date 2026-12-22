@@ -149,7 +149,7 @@ input:focus-visible + span {
   /* Kept flat: Safari does not update a :has() nested inside :not() on hover. */
   .doors:has(a:hover) li:not(:hover) a,
   .doors:has(a:focus-visible) li:not(:focus-within) a {
-    opacity: 0.04;
+    opacity: 0;
     filter: grayscale(1);
   }
 
